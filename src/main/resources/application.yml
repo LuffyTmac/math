@@ -2,22 +2,31 @@ server:
   port: 8080
   servlet:
     context-path: /
+    session:
+      timeout: 7d
+      cookie:
+        max-age: 7d
 
 spring:
   # ---------- MySQL 数据源 ----------
   # 本地默认连接，请根据本地实际情况修改 url / username / password
   datasource:
-    url: jdbc:mysql://tramway.proxy.rlwy.net:44207/math?useUnicode=true&characterEncoding=utf8&useSSL=true&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    # 远程库（Railway 代理）建议显式设置 connectTimeout / socketTimeout / tcpKeepAlive，
+    # 避免 TCP 空闲被代理断开后，连接一直挂到超时。
+    url: jdbc:mysql://tramway.proxy.rlwy.net:44207/math?useUnicode=true&characterEncoding=utf8&useSSL=true&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&connectTimeout=10000&socketTimeout=60000&tcpKeepAlive=true
     username: root
     password: ODYkMmgQTiSgNPsQAIkbqqRcIGiBInKH
     driver-class-name: com.mysql.cj.jdbc.Driver
-    # 连接池（HikariCP，Spring Boot 默认）
+    # 连接池（HikariCP）：远程代理会主动断开空闲 TCP，
+    # 关键是 keepalive-time（定期 ping 保活）+ 更短的 max-lifetime（主动淘汰旧连接）。
     hikari:
-      minimum-idle: 5
-      maximum-pool-size: 15
-      idle-timeout: 30000
-      max-lifetime: 1800000
-      connection-timeout: 30000
+      minimum-idle: 1
+      maximum-pool-size: 6
+      idle-timeout: 120000          # 2 分钟
+      max-lifetime: 300000          # 5 分钟，短于常见代理空闲上限，避免用到“半死”连接
+      keepalive-time: 30000          # 每 30 秒给空闲连接发一次心跳（Hikari 要求 ≥30s）
+      connection-timeout: 15000
+      validation-timeout: 3000
 
   # ---------- Thymeleaf 模板 ----------
   thymeleaf:

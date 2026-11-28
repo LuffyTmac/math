@@ -65,12 +65,7 @@ public class VariationStudentController {
                         .orderByAsc(VariationQuestion::getSortOrder)
                         .orderByDesc(VariationQuestion::getId)
                         .last("LIMIT " + COLUMN_SIZE));
-        List<VariationQuestion> choice = questionMapper.selectList(
-                new LambdaQueryWrapper<VariationQuestion>()
-                        .eq(VariationQuestion::getType, "CHOICE")
-                        .orderByAsc(VariationQuestion::getSortOrder)
-                        .orderByDesc(VariationQuestion::getId)
-                        .last("LIMIT " + COLUMN_SIZE));
+
         // 该学生已提交过的题目 id，前端据此显示「已提交答案」
         SysUser me = currentUser(principal);
         Set<Long> submittedIds = new HashSet<>();
@@ -87,9 +82,7 @@ public class VariationStudentController {
             for (VariationQuestion q : judge) {
                 questionOf.put(q.getId(), q);
             }
-            for (VariationQuestion q : choice) {
-                questionOf.put(q.getId(), q);
-            }
+
             for (VariationAnswer a : mine) {
                 if (myAnswers.containsKey(a.getQuestionId())) {
                     continue;
@@ -103,25 +96,23 @@ public class VariationStudentController {
                     myAnswers.put(a.getQuestionId(), String.join("、", parseAnswers(a.getAnswer())));
                 } else if ("JUDGE".equals(q.getType())) {
                     myAnswers.put(a.getQuestionId(), VariationValidator.judgeText(a.getAnswer()));
-                } else if ("CHOICE".equals(q.getType())) {
-                    myAnswers.put(a.getQuestionId(), choiceAnswerText(q, a.getAnswer()));
                 }
+            }
+        }
+
+        // 判断题需要先完成填空题
+        boolean fillAllDone = true;
+        for (VariationQuestion q : fill) {
+            if (!submittedIds.contains(q.getId())) {
+                fillAllDone = false;
+                break;
             }
         }
 
         model.addAttribute("fillQuestions", fill);
         model.addAttribute("judgeQuestions", judge);
-        Map<Long, List<String>> choiceOptions = new HashMap<>();
-        for (VariationQuestion q : choice) {
-            ChoiceAnswer choiceAnswer = VariationChoiceCodec.decode(q.getAnswer());
-            List<String> labels = new ArrayList<>();
-            for (List<String> values : choiceAnswer.getOptions()) {
-                labels.add(VariationChoiceCodec.optionText(values));
-            }
-            choiceOptions.put(q.getId(), labels);
-        }
-        model.addAttribute("choiceQuestions", choice);
-        model.addAttribute("choiceOptions", choiceOptions);
+        model.addAttribute("judgeUnlocked", fillAllDone);
+
         model.addAttribute("submittedIds", submittedIds);
         model.addAttribute("myAnswers", myAnswers);
         return "variation/learn";

@@ -34,55 +34,15 @@
     var lastActiveAt = Date.now();
     var LONG_IDLE_MS = 20 * 60 * 1000; // 20 分钟没有任何操作，视为“可能过期”
 
-    /* ==================== 校验（与服务端同一套规则） ==================== */
-
-    function normalize(raw) {
-        var s = raw == null ? '' : String(raw);
-        if (s.normalize) {
-            try { s = s.normalize('NFKC'); } catch (e) { /* 老浏览器忽略 */ }
-        }
-        s = s.replace(/[×✕✖xX∗]/g, '*')
-             .replace(/[−﹣–—]/g, '-')
-             .replace(/＋/g, '+')
-             .replace(/（/g, '(')
-             .replace(/）/g, ')');
-        return s.replace(/[\s\u00A0\u3000]+/g, '');
-    }
-
-    function bracketsBalanced(s) {
-        var depth = 0;
-        for (var i = 0; i < s.length; i++) {
-            if (s.charAt(i) === '(') depth++;
-            else if (s.charAt(i) === ')') { depth--; if (depth < 0) return false; }
-        }
-        return depth === 0;
-    }
+    /* ==================== 校验：只要求非空 ==================== */
 
     function validate(raw) {
-        var s = normalize(raw);
-        if (!s) return { ok: false, msg: '先写一个算式吧～' };
-        if (s.length > 200) return { ok: false, msg: '算式太长啦，简单一点哦～' };
-        if (!/^[0-9+\-*()]+$/.test(s)) return { ok: false, msg: '只能用数字和 + - × ( ) 哦～' };
-        if (s.indexOf('*') < 0) return { ok: false, msg: '分配律里要出现乘号 × 哦～' };
-        if (!bracketsBalanced(s)) return { ok: false, msg: '括号要成对出现，像这样：(4+5)' };
-
-        if (/^\d+\*\(\d+[+-]\d+\)$/.test(s)) return { ok: true, expr: s };
-
-        var m = /^(\d+)\*(\d+)([+-])(\d+)\*(\d+)$/.exec(s);
-        if (m) {
-            if (Number(m[1]) !== Number(m[4]) && Number(m[2]) !== Number(m[5])) {
-                return { ok: false, msg: '两个乘法要有一个相同的数，比如 3×4＋3×5 里的 3 哦～' };
-            }
-            return { ok: true, expr: s };
+        var s = raw == null ? '' : String(raw).trim();
+        if (!s) {
+            return { ok: false, msg: '先写一个算式吧～' };
         }
-
-        var inner = /\(([^()]*)\)/.exec(s);
-        if (inner && !/^\d+[+-]\d+$/.test(inner[1])) {
-            return { ok: false, msg: '括号里写成「4+5」这样就好啦～' };
-        }
-        return { ok: false, msg: '试试写成 3×(4+5) 或 3×4＋3×5 吧～' };
+        return { ok: true, expr: s };
     }
-
     /* ==================== 居中提示框 ==================== */
 
     function reloadPage() {
@@ -265,6 +225,16 @@
                 var go = card.querySelector('.qgo');
                 if (go) go.textContent = '继续提交';
                 showMsg('success', data.message || '太棒了！已经交给老师啦～', { autoClose: 2600 });
+
+                // 所有题都答完后，回到我的旅程
+                var cards = document.querySelectorAll('.qcard');
+                var allDone = cards.length > 0;
+                Array.prototype.forEach.call(cards, function (c) {
+                    if (!c.classList.contains('done')) allDone = false;
+                });
+                if (allDone) {
+                    setTimeout(function () { window.location.href = ctx + 'journey'; }, 1400);
+                }
                 return;
             }
 
@@ -334,6 +304,11 @@
             e.preventDefault();
             input.value += e.key;
         }
+    });
+
+    // 已答过的卡片显示“继续提交”
+    document.querySelectorAll('.qcard.done .qgo').forEach(function (go) {
+        go.textContent = '继续提交';
     });
 
     buildKeypad();

@@ -70,6 +70,10 @@ public class JourneyController {
                     new LambdaQueryWrapper<>());
             Set<Long> allIds = new HashSet<>();
             for (VariationQuestion q : questions) {
+                // 选择题已从学生端移除，不参与完成度统计
+                if ("CHOICE".equals(q.getType())) {
+                    continue;
+                }
                 allIds.add(q.getId());
             }
             variationTotal = allIds.size();
@@ -98,6 +102,12 @@ public class JourneyController {
         model.addAttribute("variationDone", variationDone);
         model.addAttribute("doneCount", doneCount);
         model.addAttribute("allDone", doneCount == 4);
+
+        // 顺序解锁：只有前一步完成后，下一步的「去练一练」才可点
+        model.addAttribute("unlocked1", true);
+        model.addAttribute("unlocked2", stepDistributive);
+        model.addAttribute("unlocked3", stepDistributive && stepEquation);
+        model.addAttribute("unlocked4", stepDistributive && stepEquation && stepVariation);
         return "student/journey";
     }
 

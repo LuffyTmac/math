@@ -11,36 +11,30 @@
 <body>
 
 <!-- ========== 侧边栏：参数 active 标识当前菜单 ========== -->
-<nav class="sidebar" th:fragment="sidebar(active)">
+<nav class="sidebar" th:fragment="sidebar(active)"
+     th:classappend="${#authorization.expression('hasRole(''STUDENT'')')} ? 'sidebar-student' : ''">
     <div class="sidebar-logo">🧮 数学乐园</div>
     <ul class="menu">
-        <!-- 学习之旅分组：仅学生可见（管理员/教师只保留管理后台） -->
-        <li sec:authorize="hasRole('STUDENT')" class="menu-section" onclick="toggleMenuGroup(this)">
+        <!-- 学习之旅分组：学生端暂时隐藏，学生只能从「我的旅程」进入各页面 -->
+        <li th:if="false" class="menu-section" onclick="toggleMenuGroup(this)">
             <span class="menu-arrow">▾</span> 🧭 学习之旅
         </li>
-        <li sec:authorize="hasRole('STUDENT')" class="menu-sub">
+        <li th:if="false" class="menu-sub">
             <a th:href="@{/distributive/learn}" class="menu-item" th:classappend="${active == 'distributive-learn'} ? 'active' : ''">
-                <span class="mi">✖️</span> 分配律列算式
+                <span class="mi">🖼️</span> 看图列式
             </a>
             <a th:href="@{/learn/equation}" class="menu-item" th:classappend="${active == 'equation'} ? 'active' : ''">
-                <span class="mi">✍️</span> 自定义等式
-            </a>
-            <a th:href="@{/learn/bookshelf}" class="menu-item" th:classappend="${active == 'bookshelf'} ? 'active' : ''">
-                <span class="mi">📚</span> 自定义书架
+                <span class="mi">✍️</span> 仿写等式
             </a>
             <a th:href="@{/variation/learn}" class="menu-item" th:classappend="${active == 'variation'} ? 'active' : ''">
-                <span class="mi">🔁</span> 变式练习
+                <span class="mi">🔁</span> 精准辨析
             </a>
-            <a th:href="@{/learn/area}" class="menu-item" th:classappend="${active == 'area'} ? 'active' : ''">
-                <span class="mi">📐</span> 面积割补
-            </a>
-        </li>
+            <a th:href="@{/learn/bookshelf}" class="menu-item" th:classappend="${active == 'bookshelf'} ? 'active' : ''">
+                <span class="mi">📚</span> 智慧改造
+            </a>        </li>
 
-        <!-- 旅程看板：一级分组，下面挂「我的旅程」，仅学生可见 -->
-        <li sec:authorize="hasRole('STUDENT')" class="menu-section" onclick="toggleMenuGroup(this)">
-            <span class="menu-arrow">▾</span> 🗺️ 旅程看板
-        </li>
-        <li sec:authorize="hasRole('STUDENT')" class="menu-sub">
+        <!-- 我的旅程：学生端唯一入口 -->
+        <li sec:authorize="hasRole('STUDENT')" class="menu-standalone">
             <a th:href="@{/journey}" class="menu-item" th:classappend="${active == 'journey'} ? 'active' : ''">
                 <span class="mi">🧭</span> 我的旅程
             </a>
@@ -50,9 +44,6 @@
             <span class="menu-arrow">▾</span> 📊 看板
         </li>
         <li sec:authorize="hasAnyRole('ADMIN','TEACHER')" class="menu-sub">
-            <a th:href="@{/distributive/admin/list}" class="menu-item" th:classappend="${active == 'distributive-board'} ? 'active' : ''">
-                <span class="mi">🧩</span> 分配律看板
-            </a>
             <a th:href="@{/equation/admin/board}" class="menu-item" th:classappend="${active == 'equation-board'} ? 'active' : ''">
                 <span class="mi">✍️</span> 自定义等式看板
             </a>
@@ -75,12 +66,12 @@
                 <span class="mi">📚</span> 悬赏管理
             </a>
             -->
-            <!-- 乘法分配律管理：ADMIN + TEACHER 可见 -->
-            <a th:href="@{/distributive/admin/manage}" class="menu-item" th:classappend="${active == 'distributive-admin'} ? 'active' : ''">
-                <span class="mi">✖️</span> 分配律管理
+            <!-- 看图列式看板：ADMIN + TEACHER 可见 -->
+            <a th:href="@{/distributive/admin/list}" class="menu-item" th:classappend="${active == 'distributive-board'} ? 'active' : ''">
+                <span class="mi">🖼️</span> 看图列式看板
             </a>
             <a th:href="@{/variation/admin/list}" class="menu-item" th:classappend="${active == 'variation-admin'} ? 'active' : ''">
-                <span class="mi">🔁</span> 变式练习管理
+                <span class="mi">🔁</span> 精准辨析
             </a>
             <a th:href="@{/shelf/admin/list}" class="menu-item" th:classappend="${active == 'shelf-admin'} ? 'active' : ''">
                 <span class="mi">📚</span> 自定义书架
@@ -89,9 +80,9 @@
     </ul>
     <!-- 侧边栏底部：当前用户角色标识（管理员/教师/学生 区分一目了然） -->
     <div class="sidebar-footer" sec:authorize="isAuthenticated()">
-        <span sec:authorize="hasRole('ADMIN')" class="role-badge role-admin">🔑 管理员</span>
-        <span sec:authorize="hasRole('TEACHER')" class="role-badge role-teacher">🎓 教师</span>
-        <span sec:authorize="hasRole('STUDENT')" class="role-badge role-student">🎒 学生</span>
+        <span sec:authorize="hasRole('ADMIN')" class="role-badge role-admin">🔑 管理员 · <span class="uname" sec:authentication="principal.nickname">admin</span></span>
+        <span sec:authorize="hasRole('TEACHER')" class="role-badge role-teacher">🎓 教师 · <span class="uname" sec:authentication="principal.nickname">teacher</span></span>
+        <span sec:authorize="hasRole('STUDENT')" class="role-badge role-student">🎒 学生 · <span class="uname" sec:authentication="principal.nickname">student</span></span>
     </div>
     <div class="sidebar-footer" sec:authorize="!isAuthenticated()">
         <a th:href="@{/login}" class="role-badge role-guest">🔐 点击登录</a>
@@ -134,11 +125,12 @@
     </div>
     <div class="user-area">
         <span sec:authorize="isAuthenticated()" class="who">👤 <span sec:authentication="name">用户</span></span>
-        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="logout-form">
+        <form sec:authorize="hasAnyRole('ADMIN','TEACHER')" th:action="@{/logout}" method="post" class="logout-form">
             <button type="submit" class="logout-btn">退出</button>
         </form>
         <a sec:authorize="!isAuthenticated()" th:href="@{/login}" class="header-login-btn">登录</a>
     </div>
+    <script th:src="@{/js/form-guard.js}"></script>
     <script>
         // 侧边栏整体折叠/展开（含 localStorage 记忆用户偏好）
         function toggleSidebar() {
@@ -150,6 +142,9 @@
         }
         // 页面加载恢复折叠状态（保持跨页面/刷新后一致）
         (function () {
+            if (document.querySelector('.sidebar-student')) {
+                document.body.classList.add('student-mode');
+            }
             try {
                 if (localStorage.getItem('math-sidebar-collapsed') === '1') {
                     document.body.classList.add('sidebar-collapsed');

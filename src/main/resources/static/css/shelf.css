@@ -773,3 +773,99 @@
     transform: none;
     box-shadow: 0 4px 0 #7f5f40;
 }
+
+/* ---------- 智慧改造：格子渲染 ---------- */
+.shelf-page .books-container {
+    flex-wrap: nowrap;
+    gap: 2px;
+    align-items: stretch;
+}
+.cell {
+    flex: 1 1 0;
+    min-width: 0;
+    align-self: stretch;
+    margin: 2px 0;
+    border-radius: 3px;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .12);
+}
+.left-shelf .cell {
+    background: linear-gradient(180deg, #e6cba6, #cfa87a);
+    border: 1px solid #a8845b;
+}
+.right-shelf .cell {
+    background: linear-gradient(180deg, #d3b48f, #b59b7e);
+    border: 1px solid #8a6f50;
+}
+
+/* ---------- 智慧改造：固定格宽、底部对齐、单侧调整 ---------- */
+.columns-wrapper {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 22px;
+}
+.column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 auto;
+}
+.shelf-card {
+    width: fit-content;
+    margin-top: auto;
+}
+.shelf-visual,
+.shelf-row {
+    width: fit-content;
+}
+.shelf-page .books-container {
+    flex: 0 0 auto;
+    gap: 2px;
+    width: calc(var(--cells, 27) * 9px + (var(--cells, 27) - 1) * 2px);
+    max-width: none;
+}
+.cell {
+    flex: 0 0 9px;
+    width: 9px;
+    min-width: 9px;
+}
+
+/* 我要调整 */
+.edit-toggle {
+    margin-left: 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #d8c3a3;
+    background: #fffaf2;
+    color: #8a5a2b;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+.edit-toggle:hover { background: #fff3df; }
+.edit-toggle:disabled {
+    background: #e6ebf1;
+    border-color: #dbe3ec;
+    color: #9aa7b6;
+    cursor: not-allowed;
+}
+
+/* 未在调整的一侧整体变灰 */
+.control-card.locked {
+    opacity: .55;
+}
+.control-card.locked .value-display {
+    background: #e9edf2;
+    color: #9aa7b6;
+    border-color: #dde5ee;
+}
+
+/* 书架宽度按格子数收缩（覆盖原来的 width:100%） */
+.shelf-card.left-shelf,
+.shelf-card.right-shelf {
+    width: fit-content;
+}
+.control-card {
+    width: fit-content;
+}

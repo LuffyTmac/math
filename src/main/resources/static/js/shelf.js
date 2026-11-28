@@ -5,16 +5,30 @@
                 return isNaN(v) ? fallback : v;
             }
 
+            const editButtons = {
+                left: document.getElementById('leftEditBtn'),
+                right: document.getElementById('rightEditBtn')
+            };
+            const controlCards = {
+                left: document.querySelector('.left-control'),
+                right: document.querySelector('.right-control')
+            };
+            const sideControls = {
+                left: ['leftLayersMinus', 'leftLayersPlus', 'leftBooksMinus', 'leftBooksPlus'],
+                right: ['rightLayersMinus', 'rightLayersPlus', 'rightBooksMinus', 'rightBooksPlus']
+            };
+            let editing = null;
+
             const state = {
-                leftLayers: initNum('left-layers', 3),
-                leftBooks: initNum('left-books', 10),
-                rightLayers: initNum('right-layers', 3),
-                rightBooks: initNum('right-books', 5)
+                leftLayers: initNum('left-layers', 4),
+                leftBooks: initNum('left-books', 27),
+                rightLayers: initNum('right-layers', 6),
+                rightBooks: initNum('right-books', 23)
             };
 
             const LIMITS = {
                 layers: { min: 1, max: 10 },
-                books: { min: 1, max: Infinity }
+                books: { min: 1, max: 27 }
             };
 
             const leftLayersVal = document.getElementById('leftLayersVal');
@@ -35,6 +49,29 @@
                 return Math.min(max, Math.max(min, value));
             }
 
+            function updateEditingUI() {
+                ['left', 'right'].forEach(function (side) {
+                    const locked = editing !== null && editing !== side;
+                    const editable = editing === side;
+                    if (controlCards[side]) controlCards[side].classList.toggle('locked', !editable);
+                    sideControls[side].forEach(function (id) {
+                        const el = document.getElementById(id);
+                        if (el) el.disabled = !editable;
+                    });
+                    if (editButtons[side]) {
+                        editButtons[side].disabled = locked || editable;
+                        editButtons[side].textContent = editable ? '调整中' : '我要调整';
+                    }
+                });
+                updateButtons();
+            }
+
+            function chooseEdit(side) {
+                if (editing !== null) return;
+                editing = side;
+                updateEditingUI();
+            }
+
             function updateButtons() {
                 document.getElementById('leftLayersMinus').disabled = state.leftLayers <= LIMITS.layers.min;
                 document.getElementById('leftLayersPlus').disabled = state.leftLayers >= LIMITS.layers.max;
@@ -42,9 +79,18 @@
                 document.getElementById('rightLayersPlus').disabled = state.rightLayers >= LIMITS.layers.max;
 
                 document.getElementById('leftBooksMinus').disabled = state.leftBooks <= LIMITS.books.min;
-                document.getElementById('leftBooksPlus').disabled = false;
+                document.getElementById('leftBooksPlus').disabled = state.leftBooks >= LIMITS.books.max;
                 document.getElementById('rightBooksMinus').disabled = state.rightBooks <= LIMITS.books.min;
-                document.getElementById('rightBooksPlus').disabled = false;
+                document.getElementById('rightBooksPlus').disabled = state.rightBooks >= LIMITS.books.max;
+
+                // 只有被选中的书架可以调整
+                ['left', 'right'].forEach(function (side) {
+                    var editable = editing === side;
+                    sideControls[side].forEach(function (id) {
+                        var el = document.getElementById(id);
+                        if (el && !editable) el.disabled = true;
+                    });
+                });
             }
 
             function updateValueDisplays() {
@@ -54,18 +100,20 @@
                 rightBooksVal.textContent = state.rightBooks;
             }
 
-            function generateBooksHTML(bookCount) {
-                if (bookCount <= 0) return '<span class="empty-message">📭 这一层没有书</span>';
-                let booksHtml = '';
-                for (let i = 0; i < bookCount; i++) {
-                    booksHtml += `<div class="book" title="一本书"></div>`;
+            function generateCellsHTML(cellCount) {
+                if (cellCount <= 0) return '<span class="empty-message">📭 这一层没有格子</span>';
+                let cellsHtml = '';
+                for (let i = 0; i < cellCount; i++) {
+                    cellsHtml += `<div class="cell" title="一个格子"></div>`;
                 }
-                return booksHtml;
+                return cellsHtml;
             }
 
-            function renderShelf(container, layers, booksPerLayer, badgeEl) {
+            function renderShelf(container, layers, cellsPerLayer, badgeEl) {
                 container.innerHTML = '';
-                for (let layer = 1; layer <= layers; layer++) {
+                container.style.setProperty('--cells', cellsPerLayer);
+                // 从上往下渲染：层数增加时新的一层出现在最上面
+                for (let layer = layers; layer >= 1; layer--) {
                     const rowDiv = document.createElement('div');
                     rowDiv.className = 'shelf-row';
 
@@ -74,15 +122,15 @@
                     layerBadge.className = 'layer-badge';
                     layerBadge.textContent = `第${layer}层`;
 
-                    const booksContainer = document.createElement('div');
-                    booksContainer.className = 'books-container';
-                    booksContainer.innerHTML = generateBooksHTML(booksPerLayer);
+                    const cellsContainer = document.createElement('div');
+                    cellsContainer.className = 'books-container';
+                    cellsContainer.innerHTML = generateCellsHTML(cellsPerLayer);
 
                     rowDiv.appendChild(layerBadge);
-                    rowDiv.appendChild(booksContainer);
+                    rowDiv.appendChild(cellsContainer);
                     container.appendChild(rowDiv);
                 }
-                badgeEl.textContent = `${layers}层 · 每层${booksPerLayer}本`;
+                badgeEl.textContent = `${layers}层 · 每层${cellsPerLayer}格`;
             }
 
             function renderAll() {
@@ -166,8 +214,11 @@
                                 latestEl.appendChild(detail);
                             }
                             detail.textContent = ' · 最近一次：左 ' + state.leftLayers + '层×' + state.leftBooks
-                                + '本，右 ' + state.rightLayers + '层×' + state.rightBooks + '本';
+                                + '格，右 ' + state.rightLayers + '层×' + state.rightBooks + '格';
                         }
+                        setTimeout(function () {
+                            window.location.href = ctx + 'journey';
+                        }, 1200);
                     } else {
                         showToast((data && data.message) || '提交失败，再试一次吧～', false);
                     }
@@ -180,6 +231,9 @@
                 });
             });
 
+            editButtons.left.addEventListener('click', function () { chooseEdit('left'); });
+            editButtons.right.addEventListener('click', function () { chooseEdit('right'); });
+
             setupStepper('leftLayersMinus', 'leftLayers', -1);
             setupStepper('leftLayersPlus', 'leftLayers', 1);
             setupStepper('leftBooksMinus', 'leftBooks', -1);
@@ -190,4 +244,5 @@
             setupStepper('rightBooksPlus', 'rightBooks', 1);
 
             renderAll();
+            updateEditingUI();
         })();

@@ -117,7 +117,7 @@ body.sidebar-collapsed .main { margin-left: 0; }
 
 /* ---------- 顶部栏 ---------- */
 .header {
-    height: 60px;
+    height: 46px;
     background: #fff;
     box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
     display: flex;
@@ -818,4 +818,79 @@ body.sidebar-collapsed .sidebar-toggle .ic-unfold { display: inline-block; }
     margin-top: 8px;
     padding-top: 8px;
     border-top: 1px solid rgba(255, 255, 255, .10);
+}
+
+/* ---------- 学生端：收窄侧边栏 ---------- */
+.sidebar.sidebar-student {
+    width: 176px;
+}
+.sidebar.sidebar-student .sidebar-logo {
+    padding: 14px 12px;
+    font-size: 15px;
+}
+.sidebar.sidebar-student .menu-section {
+    padding: 9px 12px;
+    font-size: 12.5px;
+}
+.sidebar.sidebar-student .menu-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    gap: 6px;
+}
+.sidebar.sidebar-student .sidebar-footer {
+    padding: 10px;
+}
+body.student-mode .main {
+    margin-left: 176px;
+}
+body.student-mode.sidebar-collapsed .main {
+    margin-left: 0;
+}
+
+/* logo 垂直居中修正 */
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    padding: 0 22px;
+    line-height: normal;
+}
+.sidebar.sidebar-student .sidebar-logo {
+    height: 52px;
+    padding: 0 12px;
+    font-size: 15px;
+}
+
+/* 全局：提交按钮禁用态 */
+button:disabled,
+input[type="submit"]:disabled,
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+    transform: none;
+    box-shadow: none;
+}
+button.is-submitting {
+    pointer-events: none;
+}
+
+/* 侧边栏角色徽标里的名字 */
+.role-badge .uname {
+    font-weight: 600;
+    opacity: .9;
+}
+.role-badge {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sidebar.sidebar-student .role-badge {
+    font-size: 11.5px;
+}
+
+/* 学生侧边栏角色徽标：缩小一点，尽量完整显示名字 */
+.sidebar.sidebar-student .role-badge {
+    padding: 5px 8px;
+    font-size: 10.5px;
 }

@@ -33,7 +33,7 @@ public class ShelfController {
     private static final int MAX_LAYERS = 10;
     /** 允许的每层书本数范围（前端不设上限，这里给一个合理上限） */
     private static final int MIN_BOOKS = 1;
-    private static final int MAX_BOOKS = 100;
+    private static final int MAX_BOOKS = 27;
 
     @Autowired
     private ShelfAnswerMapper answerMapper;
@@ -55,6 +55,12 @@ public class ShelfController {
         return "student/bookshelf";
     }
 
+    /** 智慧改造 new：纯前端展示页（暂未接后台） */
+    @GetMapping("/learn/shelf-new")
+    public String shelfNew() {
+        return "student/shelf_new";
+    }
+
     @PostMapping("/learn/bookshelf/submit")
     @ResponseBody
     public Map<String, Object> submit(@RequestParam(required = false) Integer leftLayers,
@@ -66,7 +72,7 @@ public class ShelfController {
                 || !validBooks(leftBooks) || !validBooks(rightBooks)) {
             Map<String, Object> result = new HashMap<>();
             result.put("success", false);
-            result.put("message", "层数要 1-10 层、每层 1-100 本哦～");
+            result.put("message", "层数要 1-10 层、每层 1-27 格哦～");
             return result;
         }
 
@@ -85,7 +91,7 @@ public class ShelfController {
         Map<String, Object> result = new HashMap<>();
         result.put("success", true);
         result.put("message", "✅ 已保存：左 " + leftLayers + "层×" + leftBooks
-                + "本，右 " + rightLayers + "层×" + rightBooks + "本");
+                + "本，右 " + rightLayers + "层×" + rightBooks + "格");
         result.put("id", answer.getId());
         result.put("totalBooks", leftLayers * leftBooks + rightLayers * rightBooks);
         return result;

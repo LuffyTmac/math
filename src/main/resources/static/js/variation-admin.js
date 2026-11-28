@@ -24,7 +24,11 @@
     if (delButtons.length) {
         delButtons.forEach(function (btn) {
             btn.addEventListener('click', function () {
+                if (btn.disabled) return;
                 if (!window.confirm('确定删除这道题吗？')) return;
+                btn.disabled = true;
+                var oldText = btn.textContent;
+                btn.textContent = '删除中…';
                 var id = Number(btn.getAttribute('data-id'));
                 fetch(ctx + 'variation/admin/delete', {
                     method: 'POST',
@@ -38,9 +42,15 @@
                           if (row) row.parentNode.removeChild(row);
                       } else {
                           alert((data && data.message) || '删除失败');
+                          btn.disabled = false;
+                          btn.textContent = oldText;
                       }
                   })
-                  .catch(function () { alert('删除失败，稍后再试～'); });
+                  .catch(function () {
+                      alert('删除失败，稍后再试～');
+                      btn.disabled = false;
+                      btn.textContent = oldText;
+                  });
             });
         });
     }
@@ -442,6 +452,7 @@
 
     if (btnSave) {
         btnSave.addEventListener('click', function () {
+            if (btnSave.disabled) return;
             if (!state.type) {
                 showModal('😯', '请先选择题目类型～');
                 return;

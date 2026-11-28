@@ -59,16 +59,94 @@
         if (kpMask) {
             kpMask.classList.add('open');
             kpMask.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('keypad-open');
         }
+        updateKpAction();
     }
     function closeKeypad() {
         if (kpMask) {
             kpMask.classList.remove('open');
             kpMask.setAttribute('aria-hidden', 'true');
         }
+        document.body.classList.remove('keypad-open');
         activeInput = null;
     }
-    if (kpClose) kpClose.addEventListener('click', closeKeypad);
+    function activeCardInputs() {
+        if (!activeInput) return [];
+        var card = activeInput.closest ? activeInput.closest('.var-card') : null;
+        return card ? Array.prototype.slice.call(card.querySelectorAll('.blank')) : [];
+    }
+
+    function allInputsFilled(inputs) {
+        return inputs.length > 0 && inputs.every(function (i) {
+            return (i.value || '').trim() !== '';
+        });
+    }
+
+    function updateKpAction() {
+        if (!kpClose) return;
+        var inputs = activeCardInputs();
+        if (!inputs.length) {
+            kpClose.textContent = '完成';
+            return;
+        }
+        if (inputs.length === 1) {
+            kpClose.textContent = '提交答案';
+            return;
+        }
+        kpClose.textContent = allInputsFilled(inputs) ? '提交答案' : '完成';
+    }
+
+    function submitActiveCard() {
+        if (!activeInput) return;
+        var card = activeInput.closest ? activeInput.closest('.var-card') : null;
+        if (!card) return;
+        var btn = card.querySelector('.var-submit');
+        closeKeypad();
+        if (btn) btn.click();
+    }
+
+    function handleKpAction() {
+        var inputs = activeCardInputs();
+        if (!inputs.length) {
+            closeKeypad();
+            return;
+        }
+
+        // 单空：直接提交
+        if (inputs.length === 1) {
+            submitActiveCard();
+            return;
+        }
+
+        // 多空且还有空未填：跳到下一个空
+        if (!allInputsFilled(inputs)) {
+            var idx = inputs.indexOf(activeInput);
+            var next = null;
+            for (var i = idx + 1; i < inputs.length; i++) {
+                if (!(inputs[i].value || '').trim()) { next = inputs[i]; break; }
+            }
+            if (!next) {
+                for (var j = 0; j < inputs.length; j++) {
+                    if (!(inputs[j].value || '').trim()) { next = inputs[j]; break; }
+                }
+            }
+            if (next) {
+                activeInput = next;
+                if (next.scrollIntoView) {
+                    try { next.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* 忽略 */ }
+                }
+            }
+            if (kpDisplay) kpDisplay.textContent = activeInput && activeInput.value ? activeInput.value : '—';
+            updateKpAction();
+            return;
+        }
+
+        // 全部填完：提交
+        submitActiveCard();
+    }
+
+    if (kpClose) kpClose.addEventListener('click', handleKpAction);
     if (kpMask) {
         kpMask.addEventListener('click', function (e) {
             if (e.target === kpMask) closeKeypad();
@@ -90,6 +168,7 @@
                 activeInput.value += key;
             }
             if (kpDisplay) kpDisplay.textContent = activeInput.value || '—';
+            updateKpAction();
         });
     }
 
@@ -120,21 +199,50 @@
         });
     });
 
-    // 选择题题干：□ 渲染成静态方框
-    document.querySelectorAll('.choice-line').forEach(function (line) {
-        var content = line.getAttribute('data-content') || '';
-        var parts = content.split('□');
-        line.innerHTML = '';
-        parts.forEach(function (part, i) {
-            line.appendChild(document.createTextNode(part));
-            if (i < parts.length - 1) {
-                var box = document.createElement('span');
-                box.className = 'blank-static';
-                line.appendChild(box);
-            }
+    /* ==================== 页签切换 ==================== */
+    var tabs = document.querySelectorAll('.var-tab');
+    var panels = document.querySelectorAll('.var-panel');
+    var judgeTab = document.querySelector('.var-tab[data-tab="JUDGE"]');
+    var judgePanel = document.querySelector('.var-panel[data-panel="JUDGE"]');
+
+    function switchTab(name) {
+        tabs.forEach(function (tab) {
+            tab.classList.toggle('active', tab.getAttribute('data-tab') === name);
+        });
+        panels.forEach(function (panel) {
+            panel.hidden = panel.getAttribute('data-panel') !== name;
+        });
+    }
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            switchTab(tab.getAttribute('data-tab'));
         });
     });
+    if (judgePanel) {
+        judgePanel.addEventListener('click', function () {
+            if (judgePanel.classList.contains('locked')) {
+                showModal('😯', '先完成上面的填空题，判断题就会解锁哦～');
+            }
+        });
+    }
 
+    function unlockJudgeIfReady() {
+        if (!judgeTab || judgeTab.getAttribute('data-locked') !== 'true') return false;
+        var fills = document.querySelectorAll('.var-panel[data-panel="FILL"] .var-card');
+        if (!fills.length) return false;
+        var allDone = true;
+        fills.forEach(function (c) { if (!isSubmitted(c)) allDone = false; });
+        if (!allDone) return false;
+
+        judgeTab.setAttribute('data-locked', 'false');
+        judgeTab.classList.remove('locked');
+        var lockIcon = judgeTab.querySelector('.vt-lock');
+        if (lockIcon) lockIcon.remove();
+        if (judgePanel) judgePanel.classList.remove('locked');
+        var tip = document.querySelector('.var-lock-tip');
+        if (tip) tip.remove();
+        return true;
+    }
     /* ==================== 提交 ==================== */
     function isSubmitted(card) {
         return card.getAttribute('data-submitted') === 'true';
@@ -165,15 +273,7 @@
             });
         }
 
-        if (type === 'CHOICE') {
-            var choiceButtons = card.querySelectorAll('.choice-btn');
-            choiceButtons.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    choiceButtons.forEach(function (b) { b.classList.remove('active'); });
-                    btn.classList.add('active');
-                });
-            });
-        }
+
 
         if (!submitBtn) return;
 
@@ -200,20 +300,13 @@
                     return;
                 }
                 payload.answers = answers;
-            } else if (type === 'JUDGE') {
+            } else {
                 var active = card.querySelector('.judge-btn.active');
                 if (!active) {
                     showModal('😯', '先选「正确」或「错误」哦～');
                     return;
                 }
                 payload.judgeAnswer = active.getAttribute('data-answer');
-            } else {
-                var picked = card.querySelector('.choice-btn.active');
-                if (!picked) {
-                    showModal('😯', '先选一个答案哦～');
-                    return;
-                }
-                payload.choiceAnswer = Number(picked.getAttribute('data-index'));
             }
 
             var oldLabel = submitBtn.textContent;
@@ -234,7 +327,19 @@
             }).then(function (data) {
                 if (data && data.success) {
                     markSubmitted(card, submitBtn);
-                    showModal('🎉', data.message || '提交成功！');
+                    var justUnlocked = unlockJudgeIfReady();
+                    showModal('🎉', justUnlocked ? '填空题全部完成，判断题解锁啦！' : (data.message || '提交成功！'));
+
+                    var allCards = document.querySelectorAll('.var-card');
+                    var allSubmitted = allCards.length > 0;
+                    Array.prototype.forEach.call(allCards, function (c) {
+                        if (!isSubmitted(c)) allSubmitted = false;
+                    });
+                    if (allSubmitted) {
+                        setTimeout(function () {
+                            window.location.href = ctx + 'journey';
+                        }, 1500);
+                    }
                 } else {
                     showModal('😯', (data && data.message) || '提交失败，再试一次吧～');
                 }

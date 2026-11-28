@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>智慧改造new - 数学乐园</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+    <link rel="stylesheet" th:href="@{/css/shelf-new.css}"/>
+</head>
+<body>
+<div class="layout">
+    <nav th:replace="layout/common :: sidebar('shelf-new')"></nav>
+    <div class="main">
+        <header th:replace="layout/common :: header('智慧改造new')"></header>
+
+        <div class="content sn-page">
+
+            <!-- 问题 -->
+            <section class="sn-question">
+                <span class="sn-badge">🧠 想一想</span>
+                <p>更换其中一个柜子，让这组书架也能够用两种方法进行计算？选一选，哪种符合你心中的思考（　　）</p>
+            </section>
+
+            <div class="sn-board">
+                <!-- 左：题目大图 -->
+                <section class="sn-main">
+                    <button type="button" class="sn-zoom sn-main-zoom" data-zoom
+                            data-src="https://bee-reg-ab.imagency.cn/mr/202611/29/6b0b1233de827.jpg"
+                            data-label="题目图片">
+                        <img src="https://bee-reg-ab.imagency.cn/mr/202611/29/6b0b1233de827.jpg"
+                             alt="书架题目图片"/>
+                    </button>
+                    <p class="sn-hint">🔍 点击图片可以看大图</p>
+                </section>
+
+                <!-- 右：四个选项 -->
+                <section class="sn-options">
+                    <h2>选一选（可以多选）</h2>
+                    <div class="sn-grid">
+
+                        <div class="sn-option">
+                            <div class="sn-opt-head"><span class="sn-letter">A</span> 方案 A</div>
+                            <button type="button" class="sn-zoom sn-thumb" data-zoom
+                                    data-src="https://bee-reg-ab.imagency.cn/mr/202611/29/6b0b004a49045.png"
+                                    data-label="方案 A">
+                                <img src="https://bee-reg-ab.imagency.cn/mr/202611/29/6b0b004a49045.png" alt="方案 A"/>
+                            </button>
+                            <label class="sn-check">
+                                <input type="checkbox" value="A"/>
+                                <span>选择 A</span>
+                            </label>
+                        </div>
+
+                        <div class="sn-option">
+                            <div class="sn-opt-head"><span class="sn-letter">B</span> 方案 B</div>
+                            <button type="button" class="sn-zoom sn-thumb" data-zoom
+                                    data-src="https://bee-reg-ab.imagency.cn/mr/202611/29/6b0b004a89dec.png"
+                                    data-label="方案 B">
+                                <img src="https://bee-reg-ab.imagency.cn/mr/202611/29/6b0b004a89dec.png" alt="方案 B"/>
+                            </button>
+                            <label class="sn-check">
+                                <input type="checkbox" value="B"/>
+                                <span>选择 B</span>
+                            </label>
+                        </div>
+
+                        <div class="sn-option">
+                            <div class="sn-opt-head"><span class="sn-letter">C</span> 方案 C</div>
+                            <button type="button" class="sn-zoom sn-thumb" data-zoom
+                                    data-src="https://bee-reg-ab.imagency.cn/mr/202611/29/6b0b004a4b414.png"
+                                    data-label="方案 C">
+                                <img src="https://bee-reg-ab.imagency.cn/mr/202611/29/6b0b004a4b414.png" alt="方案 C"/>
+                            </button>
+                            <label class="sn-check">
+                                <input type="checkbox" value="C"/>
+                                <span>选择 C</span>
+                            </label>
+                        </div>
+
+                        <div class="sn-option">
+                            <div class="sn-opt-head"><span class="sn-letter">D</span> 方案 D</div>
+                            <button type="button" class="sn-zoom sn-thumb" data-zoom
+                                    data-src="https://bee-reg-ab.imagency.cn/mr/202611/29/6b0b004a7bb5c.png"
+                                    data-label="方案 D">
+                                <img src="https://bee-reg-ab.imagency.cn/mr/202611/29/6b0b004a7bb5c.png" alt="方案 D"/>
+                            </button>
+                            <label class="sn-check">
+                                <input type="checkbox" value="D"/>
+                                <span>选择 D</span>
+                            </label>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+
+            <!-- 提交 -->
+            <div class="sn-actions">
+                <span class="sn-selected" id="snSelected">已选 0 项</span>
+                <button type="button" class="sn-submit" id="snSubmit">提交我的选择</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 看大图 -->
+<div class="sn-lightbox" id="snLightbox" aria-hidden="true">
+    <div class="sn-lightbox-inner">
+        <button type="button" class="sn-lightbox-close" id="snLightboxClose">✕</button>
+        <img id="snLightboxImg" alt="大图"/>
+        <p class="sn-lightbox-label" id="snLightboxLabel"></p>
+    </div>
+</div>
+
+<!-- 本地提示（暂未接后台） -->
+<div class="sn-modal-mask" id="snModalMask" aria-hidden="true">
+    <div class="sn-modal" role="dialog" aria-modal="true">
+        <div class="sn-modal-emoji" id="snModalEmoji">🎉</div>
+        <p class="sn-modal-text" id="snModalText"></p>
+        <button type="button" class="sn-modal-btn" id="snModalOk">好的</button>
+    </div>
+</div>
+
+<script th:src="@{/js/shelf-new.js}"></script>
+</body>
+</html>

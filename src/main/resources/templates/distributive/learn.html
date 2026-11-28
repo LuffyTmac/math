@@ -33,6 +33,7 @@
         <main class="pad-main">
             <div class="qgrid" th:if="${questions != null and !questions.isEmpty()}">
                 <div class="qcard" th:each="q : ${questions}"
+                     th:classappend="${answeredIds != null and answeredIds.contains(q.id)} ? 'done' : ''"
                      th:attr="data-qid=${q.id},data-img=${q.imageUrl != null ? q.imageUrl : ''}"
                      tabindex="0" role="button" aria-label="点击列算式">
                     <div class="qframe">
@@ -56,6 +57,7 @@
                 <button type="button" class="sheet-close" id="sheetClose" aria-label="关闭">✕</button>
                 <div class="sheet-art">
                     <img id="sheetImg" alt=""/>
+                    <p class="sheet-caption">一共可以摆放多少本书？</p>
                 </div>
                 <div class="sheet-main">
                     <input type="text" class="expr-input" id="exprInput" readonly="readonly"

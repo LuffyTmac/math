@@ -104,6 +104,8 @@ function initRichEditor(editorId, hiddenInputId) {
  */
 function uploadImage(file, editor, btn) {
     if (!file) return;
+    if (uploadImage._busy) return;
+    uploadImage._busy = true;
     // 简单的前端校验
     if (file.size > 5 * 1024 * 1024) {
         alert('图片不能超过 5MB 哦～');
@@ -164,5 +166,7 @@ function uploadImage(file, editor, btn) {
         var ph = document.getElementById(placeholderId);
         if (ph) ph.parentNode.removeChild(ph);
         alert('图片上传失败：' + err.message);
+    }).finally(function () {
+        uploadImage._busy = false;
     });
 }

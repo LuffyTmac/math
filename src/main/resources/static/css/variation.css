@@ -1090,3 +1090,125 @@
     height: 34px;
     border-radius: 8px;
 }
+
+/* ---------- 精准辨析：填空/判断页签 ---------- */
+.var-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.var-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 2px solid #dbe6f4;
+    border-radius: 999px;
+    background: #fff;
+    color: #4b5b6e;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.var-tab.active {
+    border-color: transparent;
+    background: linear-gradient(135deg, #4A90E2, #6fb1f5);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(74, 144, 226, .28);
+}
+.var-tab[data-tab="JUDGE"].active {
+    background: linear-gradient(135deg, #e8823f, #f0a679);
+    box-shadow: 0 6px 16px rgba(232, 130, 63, .28);
+}
+.var-tab.locked {
+    background: #f2f5f9;
+    border-color: #e4ebf3;
+    color: #9aa7b6;
+    cursor: default;
+}
+.var-tab .vt-count {
+    min-width: 20px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #eef3fa;
+    color: #5b6c80;
+    font-size: 12px;
+    text-align: center;
+}
+.var-tab.active .vt-count {
+    background: rgba(255, 255, 255, .28);
+    color: #fff;
+}
+.var-tab .vt-lock { font-size: 12px; }
+
+.var-panel-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+.var-panel.locked .var-card {
+    opacity: .5;
+    pointer-events: none;
+}
+.var-lock-tip {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+    padding: 10px 14px;
+    border: 1px solid #ffe2b8;
+    border-radius: 12px;
+    background: #fff7e8;
+    color: #b4762f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* 精准辨析：每道题单独一行 */
+.var-panel-body {
+    grid-template-columns: 1fr;
+}
+
+/* ---------- 答题键盘：右侧抽屉（更小，避免遮挡题目） ---------- */
+.var-keypad-mask {
+    align-items: stretch;
+    justify-content: flex-end;
+    background: rgba(15, 23, 42, .18);
+}
+.var-keypad-sheet {
+    width: 300px;
+    max-width: 82vw;
+    height: 100%;
+    max-height: none;
+    padding: 14px 14px 18px;
+    border-radius: 18px 0 0 18px;
+    box-shadow: -12px 0 30px rgba(0, 0, 0, .18);
+    animation: kpSlideRight .2s ease;
+    overflow-y: auto;
+}
+@keyframes kpSlideRight {
+    from { transform: translateX(100%); }
+    to   { transform: none; }
+}
+.var-keypad-sheet .kp-head { margin-bottom: 8px; }
+.var-keypad-sheet .kp-display {
+    min-height: 32px;
+    padding: 5px 10px;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+.var-keypad-sheet .kp-grid { gap: 6px; }
+.var-keypad-sheet .kp-grid button {
+    height: 44px;
+    font-size: 17px;
+    border-radius: 10px;
+}
+.var-keypad-sheet .kp-grid .fn { font-size: 13px; }
+.var-keypad-sheet .kp-grid .zero { grid-column: span 4; }
+
+/* 抽屉打开时内容整体左让，题目不被挡住 */
+.var-learn { transition: padding-right .2s ease; }
+@media (min-width: 760px) {
+    body.keypad-open .var-learn { padding-right: 316px; }
+}

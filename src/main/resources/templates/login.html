@@ -131,6 +131,15 @@
             box-shadow: 0 8px 18px rgba(255, 107, 107, 0.35);
         }
         .btn:active { transform: translateY(0); }
+        .btn:disabled,
+        .btn.is-submitting {
+            background: linear-gradient(135deg, #c7d0da 0%, #aab6c2 100%);
+            cursor: not-allowed;
+            pointer-events: none;
+            transform: none;
+            box-shadow: none;
+            opacity: .85;
+        }
 
         .footer-tip {
             margin-top: 18px;
@@ -174,23 +183,12 @@
                 <span class="input-icon">🔑</span>
                 <input type="password" name="password" placeholder="秘密密码" required="required"/>
             </div>
-            <button type="submit" class="btn" id="loginBtn">🚀 开始探险</button>
+            <button type="submit" class="btn" id="loginBtn" data-loading-text="⏳ 登录中…">🚀 开始探险</button>
         </form>
 
         <div class="footer-tip">小学数学 · 快乐学习</div>
 
-    <script>
-        (function () {
-            var form = document.querySelector('form');
-            var btn = document.getElementById('loginBtn');
-            if (!form || !btn) return;
-            form.addEventListener('submit', function () {
-                if (btn.disabled) return;
-                btn.disabled = true;
-                btn.textContent = '⏳ 登录中…';
-            });
-        })();
-    </script>
+    <script th:src="@{/js/form-guard.js}"></script>
     </div>
 
 </body>

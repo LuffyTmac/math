@@ -7,7 +7,6 @@ import com.math.entity.SysUser;
 import com.math.mapper.DistributiveAnswerMapper;
 import com.math.mapper.DistributiveQuestionMapper;
 import com.math.mapper.SysUserMapper;
-import com.math.util.ExpressionValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.util.StringUtils;
@@ -20,8 +19,10 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import java.security.Principal;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * 乘法分配律 · 学生端控制器
@@ -47,7 +48,7 @@ public class DistributiveController {
 
     /** 分配律学习页（Pad 版式，游客/学生均可访问） */
     @GetMapping("/learn")
-    public String learn(Model model) {
+    public String learn(Model model, Principal principal) {
         // 卡片页默认最多展示 4 道题，按 sort_order 升序
         List<DistributiveQuestion> questions = questionMapper.selectList(
                 new LambdaQueryWrapper<DistributiveQuestion>()
@@ -55,7 +56,20 @@ public class DistributiveController {
                         .orderByAsc(DistributiveQuestion::getSortOrder)
                         .orderByAsc(DistributiveQuestion::getId)
                         .last("LIMIT " + BOARD_SIZE));
+        // 该学生已经答过的题目
+        Set<Long> answeredIds = new HashSet<>();
+        SysUser me = getCurrentUser(principal);
+        if (me != null) {
+            List<DistributiveAnswer> mine = answerMapper.selectList(
+                    new LambdaQueryWrapper<DistributiveAnswer>()
+                            .eq(DistributiveAnswer::getStudentId, me.getId()));
+            for (DistributiveAnswer a : mine) {
+                answeredIds.add(a.getQuestionId());
+            }
+        }
+
         model.addAttribute("questions", questions);
+        model.addAttribute("answeredIds", answeredIds);
         return "distributive/learn";
     }
 
@@ -76,9 +90,13 @@ public class DistributiveController {
             return fail("题目不存在或已下架，刷新页面再试试吧～");
         }
 
-        ExpressionValidator.Result check = ExpressionValidator.validate(expression);
-        if (!check.isValid()) {
-            return fail(check.getMessage());
+        // 只要求非空：学生写了内容就可以提交
+        String expr = expression == null ? "" : expression.trim();
+        if (expr.isEmpty()) {
+            return fail("先写一个算式吧～");
+        }
+        if (expr.length() > 255) {
+            expr = expr.substring(0, 255);
         }
 
         SysUser me = getCurrentUser(principal);
@@ -86,7 +104,7 @@ public class DistributiveController {
         DistributiveAnswer answer = new DistributiveAnswer();
         answer.setQuestionId(questionId);
         // 入库时用真实的乘号「×」展示（校验内部仍是 * 写法）
-        answer.setExpression(check.getNormalized().replace('*', '×'));
+        answer.setExpression(expr.replace('*', '×'));
         if (me != null) {
             answer.setStudentId(me.getId());
             answer.setStudentName(StringUtils.hasText(me.getNickname()) ? me.getNickname() : me.getUsername());

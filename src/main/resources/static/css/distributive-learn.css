@@ -441,3 +441,30 @@ body.pad-shell.learn-embed {
 }
 .learn-embed .pad-main { height: 100%; }
 .learn-embed .deco-layer { display: none; }
+
+/* 答题弹层：图片更大 + 底部问题文案 */
+.sheet {
+    width: min(1160px, 97vw);
+    grid-template-columns: 1.3fr .9fr;
+}
+.sheet-art {
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px;
+}
+.sheet-art img {
+    max-height: 70vh;
+    width: auto;
+    max-width: 100%;
+}
+.sheet-caption {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #2f6fb5;
+    text-align: center;
+}
+@media (max-width: 860px) {
+    .sheet { grid-template-columns: 1fr; }
+    .sheet-art img { max-height: 40vh; }
+}

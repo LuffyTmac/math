@@ -26,7 +26,7 @@ public class ShelfAdminController {
     private static final int PAGE_SIZE = 4;
 
     /** 单层最多画多少本书，超出用 +N 表示 */
-    private static final int MAX_BOOKS_DRAW = 24;
+    private static final int MAX_BOOKS_DRAW = 27;
 
     @Autowired
     private ShelfAnswerMapper answerMapper;

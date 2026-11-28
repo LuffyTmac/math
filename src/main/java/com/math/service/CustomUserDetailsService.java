@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.math.entity.SysUser;
 import com.math.mapper.SysUserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import com.math.security.LoginUser;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -36,11 +37,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         //   STUDENT → ROLE_STUDENT （仅学习天地）
         // status：1 启用，0 禁用；禁用账号设置 disabled=true，Spring Security 认证时会抛 DisabledException
         boolean enabled = user.getStatus() != null && user.getStatus() == 1;
-        return User.builder()
-                .username(user.getUsername())
-                .password(user.getPassword())
-                .roles(user.getRole())
-                .disabled(!enabled)
-                .build();
+        return new LoginUser(user.getUsername(), user.getPassword(), enabled,
+                user.getRole(), user.getNickname());
     }
 }

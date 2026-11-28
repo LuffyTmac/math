@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="_csrf" th:content="${_csrf.token}"/>
     <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
-    <title>变式练习 - 数学乐园</title>
+    <title>精准辨析 - 数学乐园</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}"/>
     <link rel="stylesheet" th:href="@{/css/variation.css}"/>
 </head>
@@ -14,105 +14,76 @@
 <div class="layout">
     <nav th:replace="layout/common :: sidebar('variation')"></nav>
     <div class="main">
-        <header th:replace="layout/common :: header('变式练习')"></header>
+        <header th:replace="layout/common :: header('精准辨析')"></header>
 
         <div class="content var-learn">
-            <div class="var-columns">
 
-                <!-- 左：填空（蓝色模块） -->
-                <section class="var-module fill">
-                    <header class="var-module-head">
-                        <span class="var-module-emoji">✏️</span>
-                        <h2>填空题</h2>
-                        <span class="var-module-tip">把方框里的数字或符号填上</span>
-                    </header>
-
-                    <div class="var-module-body">
-                        <article class="var-card" th:each="q,st : ${fillQuestions}"
-                                 th:attr="data-qid=${q.id},data-type=FILL,data-submitted=${submittedIds != null and submittedIds.contains(q.id)}">
-                            <span class="var-index" th:text="${st.count}">1</span>
-                            <div class="fill-line" th:attr="data-content=${q.content}"></div>
-                            <div class="var-card-foot">
-                                <button type="button" class="var-btn primary var-submit fill-submit" th:text="${submittedIds != null and submittedIds.contains(q.id)} ? '已提交答案' : '提交答案'">提交答案</button>
-                                <span class="var-mine" th:if="${myAnswers != null and myAnswers.containsKey(q.id)}"
-                                      th:text="'你提交的答案：' + ${myAnswers.get(q.id)}">你提交的答案：</span>
-                            </div>
-                        </article>
-
-                        <p class="var-empty" th:if="${fillQuestions == null or fillQuestions.isEmpty()}">
-                            还没有填空题，等老师出题后再来吧～
-                        </p>
-                    </div>
-                </section>
-
-                <!-- 右：判断（橙色模块） -->
-                <section class="var-module judge">
-                    <header class="var-module-head">
-                        <span class="var-module-emoji">✅</span>
-                        <h2>判断题</h2>
-                        <span class="var-module-tip">判断这个算式是对还是错</span>
-                    </header>
-
-                    <div class="var-module-body">
-                        <article class="var-card" th:each="q,st : ${judgeQuestions}"
-                                 th:attr="data-qid=${q.id},data-type=JUDGE,data-submitted=${submittedIds != null and submittedIds.contains(q.id)}">
-                            <span class="var-index" th:text="${st.count}">1</span>
-                            <div class="judge-line" th:text="${q.content}">3×(4+5)=3×4+3×5</div>
-                            <div class="judge-row">
-                                <div class="judge-choices">
-                                    <button type="button" class="judge-btn" data-answer="TRUE">✅ 正确</button>
-                                    <button type="button" class="judge-btn" data-answer="FALSE">❌ 错误</button>
-                                </div>
-                                <button type="button" class="var-btn primary var-submit judge-submit" th:text="${submittedIds != null and submittedIds.contains(q.id)} ? '已提交答案' : '提交答案'">提交答案</button>
-                                <span class="var-mine" th:if="${myAnswers != null and myAnswers.containsKey(q.id)}"
-                                      th:text="'你提交的答案：' + ${myAnswers.get(q.id)}">你提交的答案：</span>
-                            </div>
-                        </article>
-
-                        <p class="var-empty" th:if="${judgeQuestions == null or judgeQuestions.isEmpty()}">
-                            还没有判断题，等老师出题后再来吧～
-                        </p>
-                    </div>
-                </section>
-
-                <!-- 下：选择（绿色模块） -->
-                <section class="var-module choice">
-                    <header class="var-module-head">
-                        <span class="var-module-emoji">🔤</span>
-                        <h2>选择题</h2>
-                        <span class="var-module-tip">选出方框里应该填的答案</span>
-                    </header>
-
-                    <div class="var-module-body choice-body">
-                        <article class="var-card" th:each="q,st : ${choiceQuestions}"
-                                 th:attr="data-qid=${q.id},data-type=CHOICE,data-submitted=${submittedIds != null and submittedIds.contains(q.id)}">
-                            <span class="var-index" th:text="${st.count}">1</span>
-                            <div class="choice-line" th:attr="data-content=${q.content}"></div>
-
-                            <div class="choice-options">
-                                <button type="button" class="choice-btn"
-                                        th:each="opt,oi : ${choiceOptions.get(q.id)}"
-                                        th:attr="data-index=${oi.index}">
-                                    <span class="opt-letter"
-                                          th:text="${#strings.substring('ABCDEF', oi.index, oi.index + 1)}">A</span>
-                                    <span class="opt-text" th:text="${opt}">4</span>
-                                </button>
-                            </div>
-
-                            <div class="var-card-foot">
-                                <button type="button" class="var-btn primary var-submit choice-submit"
-                                        th:text="${submittedIds != null and submittedIds.contains(q.id)} ? '已提交答案' : '提交答案'">提交答案</button>
-                                <span class="var-mine" th:if="${myAnswers != null and myAnswers.containsKey(q.id)}"
-                                      th:text="'你的答案：' + ${myAnswers.get(q.id)}">你的答案：</span>
-                            </div>
-                        </article>
-
-                        <p class="var-empty" th:if="${choiceQuestions == null or choiceQuestions.isEmpty()}">
-                            还没有选择题，等老师出题后再来吧～
-                        </p>
-                    </div>
-                </section>
+            <!-- 两个可切换的页签：先填空，再判断 -->
+            <div class="var-tabs">
+                <button type="button" class="var-tab active" data-tab="FILL">
+                    <span class="vt-emoji">✏️</span> 填空题
+                    <span class="vt-count" th:text="${fillQuestions != null ? fillQuestions.size() : 0}">3</span>
+                </button>
+                <button type="button" class="var-tab" data-tab="JUDGE"
+                        th:classappend="${!judgeUnlocked} ? 'locked' : ''"
+                        th:attr="data-locked=${!judgeUnlocked}">
+                    <span class="vt-emoji">✅</span> 判断题
+                    <span class="vt-lock" th:if="${!judgeUnlocked}">🔒</span>
+                    <span class="vt-count" th:text="${judgeQuestions != null ? judgeQuestions.size() : 0}">3</span>
+                </button>
             </div>
+
+            <!-- 填空面板 -->
+            <section class="var-panel" data-panel="FILL">
+                <div class="var-panel-body">
+                    <article class="var-card" th:each="q,st : ${fillQuestions}"
+                             th:attr="data-qid=${q.id},data-type=FILL,data-submitted=${submittedIds != null and submittedIds.contains(q.id)}">
+                        <span class="var-index" th:text="${st.count}">1</span>
+                        <div class="fill-line" th:attr="data-content=${q.content}"></div>
+                        <div class="var-card-foot">
+                            <button type="button" class="var-btn primary var-submit fill-submit"
+                                    th:text="${submittedIds != null and submittedIds.contains(q.id)} ? '已提交答案' : '提交答案'">提交答案</button>
+                            <span class="var-mine" th:if="${myAnswers != null and myAnswers.containsKey(q.id)}"
+                                  th:text="'你提交的答案是：' + ${myAnswers.get(q.id)}">你提交的答案是：</span>
+                        </div>
+                    </article>
+
+                    <p class="var-empty" th:if="${fillQuestions == null or fillQuestions.isEmpty()}">
+                        还没有填空题，等老师出题后再来吧～
+                    </p>
+                </div>
+            </section>
+
+            <!-- 判断面板：填空全部完成前锁定 -->
+            <section class="var-panel" data-panel="JUDGE" hidden
+                     th:classappend="${!judgeUnlocked} ? 'locked' : ''">
+                <div class="var-panel-body">
+                    <p class="var-lock-tip" th:if="${!judgeUnlocked}">
+                        🔒 先完成上面的填空题，判断题就会自动解锁哦～
+                    </p>
+
+                    <article class="var-card" th:each="q,st : ${judgeQuestions}"
+                             th:attr="data-qid=${q.id},data-type=JUDGE,data-submitted=${submittedIds != null and submittedIds.contains(q.id)}">
+                        <span class="var-index" th:text="${st.count}">1</span>
+                        <div class="judge-line" th:text="${q.content}">3×(4+5)=3×4+3×5</div>
+                        <div class="judge-row">
+                            <div class="judge-choices">
+                                <button type="button" class="judge-btn" data-answer="TRUE">✅ 正确</button>
+                                <button type="button" class="judge-btn" data-answer="FALSE">❌ 错误</button>
+                            </div>
+                            <button type="button" class="var-btn primary var-submit judge-submit"
+                                    th:text="${submittedIds != null and submittedIds.contains(q.id)} ? '已提交答案' : '提交答案'">提交答案</button>
+                            <span class="var-mine" th:if="${myAnswers != null and myAnswers.containsKey(q.id)}"
+                                  th:text="'你提交的答案是：' + ${myAnswers.get(q.id)}">你提交的答案是：</span>
+                        </div>
+                    </article>
+
+                    <p class="var-empty" th:if="${judgeQuestions == null or judgeQuestions.isEmpty()}">
+                        还没有判断题，等老师出题后再来吧～
+                    </p>
+                </div>
+            </section>
+
         </div>
     </div>
 </div>
