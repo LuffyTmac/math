@@ -1,6 +1,8 @@
 package com.math.controller;
 
 import org.springframework.boot.web.servlet.error.ErrorController;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,10 +18,20 @@ import javax.servlet.http.HttpServletRequest;
 @Controller
 public class CustomErrorController implements ErrorController {
 
+    private static final Logger log = LoggerFactory.getLogger(CustomErrorController.class);
+
     @RequestMapping("/error")
     public String handleError(HttpServletRequest request, Model model) {
         Object statusObj = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
         int code = (statusObj != null) ? Integer.parseInt(statusObj.toString()) : 500;
+
+        Object errorEx = request.getAttribute(RequestDispatcher.ERROR_EXCEPTION);
+        String errorUri = (String) request.getAttribute(RequestDispatcher.ERROR_REQUEST_URI);
+        if (errorEx instanceof Throwable) {
+            log.error("请求 {} 失败，状态码 {}", errorUri, code, (Throwable) errorEx);
+        } else {
+            log.warn("请求 {} 失败，状态码 {}", errorUri, code);
+        }
 
         String emoji;
         String title;
@@ -39,7 +51,7 @@ public class CustomErrorController implements ErrorController {
             case 500:
                 emoji = "🤖";
                 title = "服务器打盹了！";
-                message = "哎呀，计算器突然罢工了，小管理员正在修理，稍后再来看看吧！";
+                message = "服务器暂时开小差了，但你的登录状态还在。返回上一页再试一次即可～";
                 break;
             default:
                 emoji = "❓";

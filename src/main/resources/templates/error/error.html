@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>出错了 - 数学乐园</title>
@@ -137,6 +138,24 @@
         /* 退出表单做成内联按钮样式 */
         .logout-form { display: inline-flex; flex: 1; margin: 0; }
         .logout-form .btn { width: 100%; }
+
+        .status-tip {
+            margin: 16px 0 6px;
+            font-size: 13px;
+            color: #2e9e5b;
+            font-weight: 700;
+        }
+        .logout-inline {
+            margin: 0;
+        }
+        .logout-inline button {
+            border: none;
+            background: none;
+            color: #9aa7b6;
+            font-size: 12.5px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -157,11 +176,16 @@
         <div class="message" th:text="${message}">好像遇到了一点小问题～</div>
 
         <div class="btn-group">
-            <a th:href="@{/login}" class="btn btn-primary">🏠 回到登录页</a>
-            <form th:action="@{/logout}" method="post" class="logout-form">
-                <button type="submit" class="btn btn-secondary">🚪 安全退出</button>
-            </form>
+            <button type="button" class="btn btn-primary" onclick="if (history.length > 1) { history.back(); } else { location.href = '/index'; }">↩️ 返回上一页</button>
+            <a sec:authorize="hasAnyRole('ADMIN','TEACHER')" th:href="@{/index}" class="btn btn-secondary">🏠 回到首页</a>
+            <a sec:authorize="hasRole('STUDENT')" th:href="@{/journey}" class="btn btn-secondary">🧭 回到旅程</a>
+            <a sec:authorize="!isAuthenticated()" th:href="@{/login}" class="btn btn-secondary">🏠 回到登录页</a>
         </div>
+
+        <p sec:authorize="isAuthenticated()" class="status-tip">你仍然是登录状态，不需要重新登录。</p>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="logout-inline">
+            <button type="submit">退出登录</button>
+        </form>
 
         <div class="footer-tip">三年级数学 · 快乐学习</div>
     </div>

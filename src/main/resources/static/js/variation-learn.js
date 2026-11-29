@@ -52,6 +52,7 @@
     var kpGrid = document.getElementById('kpGrid');
     var kpClose = document.getElementById('kpClose');
     var activeInput = null;
+    var submitting = false;
 
     function setActiveInput(input) {
         document.querySelectorAll('.blank.active').forEach(function (b) {
@@ -269,6 +270,21 @@
         return true;
     }
     /* ==================== 提交 ==================== */
+    function setOtherSubmitsLocked(locked, currentBtn) {
+        document.querySelectorAll('.var-submit').forEach(function (b) {
+            if (b === currentBtn) return;
+            if (locked) {
+                b.setAttribute('data-was-disabled', b.disabled ? '1' : '0');
+                b.disabled = true;
+                b.classList.add('locked-wait');
+            } else {
+                b.disabled = b.getAttribute('data-was-disabled') === '1';
+                b.removeAttribute('data-was-disabled');
+                b.classList.remove('locked-wait');
+            }
+        });
+    }
+
     function isSubmitted(card) {
         return card.getAttribute('data-submitted') === 'true';
     }
@@ -307,7 +323,7 @@
                 showModal('😯', '你已经提交过这道题啦～');
                 return;
             }
-            if (submitBtn.disabled) return;
+            if (submitBtn.disabled || submitting) return;
 
             var payload = { questionId: qid };
 
@@ -334,6 +350,8 @@
                 payload.judgeAnswer = active.getAttribute('data-answer');
             }
 
+            submitting = true;
+            setOtherSubmitsLocked(true, submitBtn);
             var oldLabel = submitBtn.textContent;
             submitBtn.disabled = true;
             submitBtn.classList.add('loading');
@@ -371,6 +389,8 @@
             }).catch(function () {
                 showModal('😯', '提交失败，检查网络后再试～');
             }).finally(function () {
+                submitting = false;
+                setOtherSubmitsLocked(false, submitBtn);
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('loading');
                 // 已提交的题保持「已提交答案」，不要被恢复成「提交答案」
