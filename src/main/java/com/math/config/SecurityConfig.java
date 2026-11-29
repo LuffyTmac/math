@@ -1,6 +1,7 @@
 package com.math.config;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -9,6 +10,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import com.math.handler.CustomAuthenticationSuccessHandler;
+import com.math.service.CustomUserDetailsService;
 
 /**
  * Spring Security 配置
@@ -34,6 +36,12 @@ public class SecurityConfig {
 
     @Autowired
     private CustomAuthenticationSuccessHandler authenticationSuccessHandler;
+
+    @Autowired
+    private CustomUserDetailsService customUserDetailsService;
+
+    @Value("${app.remember-me.key}")
+    private String rememberMeKey;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -92,6 +100,13 @@ public class SecurityConfig {
                 .invalidateHttpSession(true)
                 .deleteCookies("JSESSIONID")
                 .permitAll()
+            .and()
+            // 30 天免登录：即使服务重启、Session 丢失，也能靠 remember-me Cookie 自动恢复登录
+            .rememberMe()
+                .key(rememberMeKey)
+                .tokenValiditySeconds(30 * 24 * 60 * 60)
+                .alwaysRemember(true)
+                .userDetailsService(customUserDetailsService)
             .and()
             // CSRF：/hello 是公开展示页；/distributive/submit 虽需登录，但学生页可能长时间停留，
             // 学生页可能长时间停留在 Pad 上，session 过期/服务重启后页面里的旧 token 会失效，

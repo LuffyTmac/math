@@ -3,9 +3,13 @@ server:
   servlet:
     context-path: /
     session:
-      timeout: 7d
+      timeout: 30d
       cookie:
-        max-age: 7d
+        max-age: 30d
+
+app:
+  remember-me:
+    key: 08a294bf91bd8ed2c2446175623d04708ab53f5bde5aaf0f1e9f6092db56769c
 
 spring:
   # ---------- MySQL 数据源 ----------
@@ -20,8 +24,10 @@ spring:
     # 连接池（HikariCP）：远程代理会主动断开空闲 TCP，
     # 关键是 keepalive-time（定期 ping 保活）+ 更短的 max-lifetime（主动淘汰旧连接）。
     hikari:
-      minimum-idle: 1
-      maximum-pool-size: 6
+      # 50 人左右并发：连接池不必等于并发数，短查询用 20 个连接足够
+      # 多实例部署时注意：总连接数 = 实例数 × 20，需低于数据库 max_connections（当前 151）
+      minimum-idle: 5
+      maximum-pool-size: 20
       idle-timeout: 120000          # 2 分钟
       max-lifetime: 300000          # 5 分钟，短于常见代理空闲上限，避免用到“半死”连接
       keepalive-time: 30000          # 每 30 秒给空闲连接发一次心跳（Hikari 要求 ≥30s）
