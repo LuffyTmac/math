@@ -64,6 +64,7 @@ public class SecurityConfig {
                 .antMatchers("/equation/admin/**").hasAnyRole("ADMIN", "TEACHER")
                 // 自定义书架查看：ADMIN + TEACHER
                 .antMatchers("/shelf/admin/**").hasAnyRole("ADMIN", "TEACHER")
+                .antMatchers("/shelf-new/admin/**").hasAnyRole("ADMIN", "TEACHER")
                 // 后台首页与用户管理：仅 ADMIN 角色（管理员唯一，默认只有一个）
                 .antMatchers("/index").hasAnyRole("ADMIN", "TEACHER")
                 .antMatchers("/user/**").hasRole("ADMIN")
@@ -95,7 +96,7 @@ public class SecurityConfig {
             // CSRF：/hello 是公开展示页；/distributive/submit 虽需登录，但学生页可能长时间停留，
             // 学生页可能长时间停留在 Pad 上，session 过期/服务重启后页面里的旧 token 会失效，
             // 继续校验只会让小朋友看到 403（该接口无登录态、无敏感操作，放行不影响安全）。
-            .csrf().ignoringAntMatchers("/hello", "/distributive/submit", "/learn/equation/submit", "/learn/bookshelf/submit", "/variation/submit");
+            .csrf().ignoringAntMatchers("/hello", "/distributive/submit", "/learn/equation/submit", "/learn/bookshelf/submit", "/variation/submit", "/learn/shelf-new/submit");
 
         return http.build();
     }

@@ -40,18 +40,18 @@
 
                     <div class="ms-shelf">
                         <div class="ms-side">
-                            <div class="ms-row" th:each="l : ${#numbers.sequence(1, s.leftLayers)}">
+                            <div class="ms-row" th:each="l : ${#numbers.sequence(s.leftLayers, 1)}">
                                 <span class="ms-layer" th:text="${l}">1</span>
-                                <div class="ms-books">
+                                <div class="ms-books" th:style="'--cells:' + ${s.leftShow}">
                                     <i class="ms-book" th:each="j : ${#numbers.sequence(1, s.leftShow)}"></i>
                                     <span class="ms-more" th:if="${s.leftMore > 0}" th:text="'+' + ${s.leftMore}">+0</span>
                                 </div>
                             </div>
                         </div>
                         <div class="ms-side right">
-                            <div class="ms-row" th:each="l : ${#numbers.sequence(1, s.rightLayers)}">
+                            <div class="ms-row" th:each="l : ${#numbers.sequence(s.rightLayers, 1)}">
                                 <span class="ms-layer" th:text="${l}">1</span>
-                                <div class="ms-books">
+                                <div class="ms-books" th:style="'--cells:' + ${s.rightShow}">
                                     <i class="ms-book" th:each="j : ${#numbers.sequence(1, s.rightShow)}"></i>
                                     <span class="ms-more" th:if="${s.rightMore > 0}" th:text="'+' + ${s.rightMore}">+0</span>
                                 </div>

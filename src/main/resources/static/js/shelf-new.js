@@ -29,11 +29,46 @@
         lightbox.setAttribute('aria-hidden', 'true');
     }
 
-    document.querySelectorAll('[data-zoom]').forEach(function (btn) {
+    // 题目大图：整屏大图
+    document.querySelectorAll('.sn-main-zoom').forEach(function (btn) {
         btn.addEventListener('click', function () {
             openLightbox(btn);
         });
     });
+
+    // 选项缩略图：只在右侧栏内放大，方便和左侧题目图对比
+    var inlineZoom = document.getElementById('snInlineZoom');
+    var inlineImg = document.getElementById('snInlineImg');
+    var inlineLabel = document.getElementById('snInlineLabel');
+    var inlineClose = document.getElementById('snInlineClose');
+
+    function openInline(btn) {
+        var src = btn.getAttribute('data-src');
+        if (!src || !inlineZoom) return;
+        inlineImg.src = src;
+        inlineLabel.textContent = btn.getAttribute('data-label') || '';
+        inlineZoom.classList.add('open');
+        inlineZoom.setAttribute('aria-hidden', 'false');
+    }
+    function closeInline() {
+        if (!inlineZoom) return;
+        inlineZoom.classList.remove('open');
+        inlineZoom.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.sn-thumb').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            openInline(btn);
+        });
+    });
+    if (inlineClose) inlineClose.addEventListener('click', closeInline);
+    // 点抽屉外关闭（点另一个缩略图则切换内容，不关闭）
+    document.addEventListener('pointerdown', function (e) {
+        if (!inlineZoom || !inlineZoom.classList.contains('open')) return;
+        if (inlineZoom.contains(e.target)) return;
+        if (e.target.closest && e.target.closest('.sn-thumb')) return;
+        closeInline();
+    }, true);
 
     if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
     if (lightbox) {
@@ -42,7 +77,9 @@
         });
     }
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+        if (e.key !== 'Escape') return;
+        if (lightbox.classList.contains('open')) closeLightbox();
+        closeInline();
     });
 
     function checkedValues() {
@@ -80,12 +117,39 @@
 
     if (submitBtn) {
         submitBtn.addEventListener('click', function () {
+            if (submitBtn.disabled) return;
             var values = checkedValues();
             if (!values.length) {
                 showModal('😯', '先选一个你心中的答案哦～');
                 return;
             }
-            showModal('🎉', '你选择了：' + values.join('、') + '（演示版，暂未保存到后台）');
+
+            var ctx = document.body.getAttribute('data-ctx') || '/';
+            if (ctx.charAt(ctx.length - 1) !== '/') ctx += '/';
+
+            var oldText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = '提交中…';
+
+            fetch(ctx + 'learn/shelf-new/submit', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+                body: JSON.stringify({ choices: values })
+            }).then(function (resp) {
+                return resp.json();
+            }).then(function (data) {
+                if (data && data.success) {
+                    showModal('🎉', data.message || ('已提交：' + values.join('、')));
+                } else {
+                    showModal('😯', (data && data.message) || '提交失败，再试一次吧～');
+                }
+            }).catch(function () {
+                showModal('😯', '提交没成功，检查网络后再试试～');
+            }).finally(function () {
+                submitBtn.disabled = false;
+                submitBtn.textContent = oldText;
+            });
         });
     }
 

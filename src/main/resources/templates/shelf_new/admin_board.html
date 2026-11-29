@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>智慧改造new看板 - 数学乐园</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+    <link rel="stylesheet" th:href="@{/css/shelf-new-board.css}"/>
+</head>
+<body class="sidebar-collapsed board-immersive">
+<div class="layout">
+    <nav th:replace="layout/common :: sidebar('shelf-new-admin')"></nav>
+    <div class="main">
+        <header th:replace="layout/common :: header('智慧改造new · 选择看板')"></header>
+
+        <div class="content snb-page">
+
+            <section class="snb-hero">
+                <div class="snb-hero-text">
+                    <h1>学生选择汇总</h1>
+                    <p>按选择组合统计，每个组合单独一块</p>
+                </div>
+                <div class="snb-stats">
+                    <div class="snb-stat">
+                        <span>提交次数</span>
+                        <b th:text="${total}">0</b>
+                    </div>
+                    <div class="snb-stat">
+                        <span>参与学生</span>
+                        <b th:text="${studentCount}">0</b>
+                    </div>
+                    <div class="snb-stat hot">
+                        <span>最受欢迎</span>
+                        <b th:text="${topLabel}">—</b>
+                        <i th:text="${topCount} + ' 人'">0 人</i>
+                    </div>
+                </div>
+                <a class="snb-back" th:href="@{/index}">🏠 返回首页</a>
+            </section>
+
+            <div class="snb-grid">
+                <article class="snb-card" th:each="c : ${combos}"
+                         th:classappend="'size-' + ${#lists.size(c.letters)} + (${c.count == 0} ? ' empty' : '')">
+                    <header class="snb-card-head">
+                        <div class="snb-chips">
+                            <span class="snb-chip" th:each="l : ${c.letters}"
+                                  th:classappend="'chip-' + ${l}" th:text="${l}">A</span>
+                        </div>
+                        <span class="snb-count"><b th:text="${c.count}">0</b> 人</span>
+                    </header>
+
+                    <div class="snb-combo" th:text="${c.label}">A+B</div>
+
+                    <div class="snb-bar">
+                        <i th:style="'width:' + ${c.percent} + '%'"></i>
+                    </div>
+                    <div class="snb-meta">
+                        <span th:text="${c.percent} + '%'">0%</span>
+                        <span th:text="${c.nameCount} + ' 次提交'">0 次提交</span>
+                    </div>
+
+                    <p class="snb-names" th:if="${c.nameCount > 0}">
+                        <span th:each="n : ${c.names}" th:text="${n}">学生</span>
+                        <em th:if="${c.moreNames > 0}" th:text="'等 ' + ${c.nameCount} + ' 人'">等</em>
+                    </p>
+                    <p class="snb-none" th:if="${c.nameCount == 0}">还没有人这样选</p>
+                </article>
+            </div>
+
+            <p class="snb-foot" th:if="${total == 0}">还没有学生提交，等学生完成后再来看吧～</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

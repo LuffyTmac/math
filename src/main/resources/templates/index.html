@@ -6,12 +6,65 @@
     <title>后台首页 - 数学乐园</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}"/>
     <style>
-        .quick-card .qd {
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
             margin-top: 4px;
-            font-size: 12.5px;
-            color: #8a99aa;
         }
-    </style>
+        .home-card {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            border: none;
+            border-radius: 18px;
+            background: #f5f8fc;
+            text-decoration: none;
+            color: #1f2d3d;
+            text-align: center;
+            transition: transform .15s ease, background .15s ease;
+        }
+        .home-card:hover {
+            transform: translateY(-3px);
+        }
+        .home-card.c1 { background: #eef6ff; }
+        .home-card.c1:hover { background: #e2f0ff; }
+        .home-card.c2 { background: #fff6e8; }
+        .home-card.c2:hover { background: #ffefd8; }
+        .home-card.c3 { background: #eaf7f0; }
+        .home-card.c3:hover { background: #ddf3e7; }
+        .home-card.c4 { background: #f4efff; }
+        .home-card.c4:hover { background: #ece2ff; }
+        .home-card.c5 { background: #ffeef0; }
+        .home-card.c5:hover { background: #ffe2e6; }
+
+        .home-icon {
+            width: 58px;
+            height: 58px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .72);
+            font-size: 30px;
+        }
+        .home-title {
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .home-desc {
+            font-size: 11.5px;
+            color: #7b8a9c;
+            line-height: 1.45;
+            max-width: 150px;
+        }
+        @media (max-width: 640px) {
+            .home-grid { grid-template-columns: repeat(2, 1fr); }
+        }    </style>
 </head>
 <body>
 <div class="layout">
@@ -21,20 +74,50 @@
         <header th:replace="layout/common :: header('后台首页')"></header>
 
         <div class="content">
-            <!-- 快捷入口 -->
             <div class="card">
-                <div class="card-title">快捷入口</div>
-                <div class="quick-grid">
-                    <a th:href="@{/distributive/admin/list}" class="quick-card">
-                        <div class="qi">🧩</div>
-                        <div class="qt">看图列式看板</div>
-                        <div class="qd">题目卡片 + 学生算式归类</div>
+                <div class="card-title">功能入口</div>
+                <div class="home-grid">
+
+                    <a th:href="@{/distributive/admin/list}" class="home-card c1">
+                        <div class="home-icon">🖼️</div>
+                        <div>
+                            <div class="home-title">看图列式</div>
+                            <div class="home-desc">查看学生提交的算式，归类整理</div>
+                        </div>
                     </a>
-                    <a th:href="@{/equation/admin/board}" class="quick-card">
-                        <div class="qi">✍️</div>
-                        <div class="qt">自定义等式看板</div>
-                        <div class="qd">查看学生提交的等式</div>
+
+                    <a th:href="@{/equation/admin/board}" class="home-card c2">
+                        <div class="home-icon">✍️</div>
+                        <div>
+                            <div class="home-title">仿写等式</div>
+                            <div class="home-desc">学生仿写的等式看板</div>
+                        </div>
                     </a>
+
+                    <a th:href="@{/variation/admin/board}" class="home-card c3">
+                        <div class="home-icon">🔁</div>
+                        <div>
+                            <div class="home-title">精准辨析</div>
+                            <div class="home-desc">填空题 / 判断题作答与答案分布</div>
+                        </div>
+                    </a>
+
+                    <a th:href="@{/shelf-new/admin/board}" class="home-card c4">
+                        <div class="home-icon">📚</div>
+                        <div>
+                            <div class="home-title">智慧改造</div>
+                            <div class="home-desc">A/B/C/D 组合选择汇总</div>
+                        </div>
+                    </a>
+
+                    <a th:href="@{/user/list}" class="home-card c5">
+                        <div class="home-icon">👥</div>
+                        <div>
+                            <div class="home-title">学生管理</div>
+                            <div class="home-desc">学生账号与基本信息</div>
+                        </div>
+                    </a>
+
                 </div>
             </div>
         </div>

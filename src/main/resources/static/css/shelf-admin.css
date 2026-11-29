@@ -232,3 +232,73 @@
 @media (max-width: 900px) {
     .shelf-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- 自定义书架管理：仿学生端格子书架 ---------- */
+.shelf-grid { grid-template-columns: 1fr; }
+.shelf-item { padding: 14px 18px 16px; }
+
+.ms-shelf {
+    align-items: flex-end;
+    gap: 16px;
+    width: fit-content;
+    margin: 0 auto;
+}
+.ms-side { justify-content: flex-end; }
+.ms-row { width: fit-content; }
+
+.ms-books {
+    --cell-w: 8px;
+    --cell-gap: 2px;
+    flex: 0 0 auto;
+    width: calc(var(--cells) * var(--cell-w) + (var(--cells) - 1) * var(--cell-gap));
+    gap: var(--cell-gap);
+    overflow: visible;
+}
+.ms-book {
+    flex: 0 0 var(--cell-w);
+    width: var(--cell-w);
+    max-width: none;
+    height: 16px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #e6cba6, #cfa87a);
+    border: 1px solid #a8845b;
+    box-shadow: none;
+}
+.ms-side.right .ms-book {
+    background: linear-gradient(180deg, #d3b48f, #b59b7e);
+    border-color: #8a6f50;
+}
+.ms-layer { width: 14px; font-size: 8px; }
+
+/* 放大弹框里的格子 */
+.shelf-modal .ms-books {
+    --cell-w: 13px;
+    --cell-gap: 3px;
+}
+.shelf-modal .ms-book {
+    flex-basis: var(--cell-w);
+    width: var(--cell-w);
+    height: 28px;
+    border-radius: 4px;
+}
+.shelf-modal .ms-row { min-height: 36px; }
+
+/* 左右书架分开，避免不同格数时挤在一起 */
+.shelf-item .ms-shelf,
+.shelf-modal .ms-shelf {
+    gap: 24px;
+    align-items: flex-end;
+    width: fit-content;
+    margin: 0 auto;
+}
+.shelf-item .ms-side,
+.shelf-modal .ms-side {
+    flex: 0 0 auto;
+    min-width: 0;
+    justify-content: flex-end;
+}
+.shelf-item .ms-side.right,
+.shelf-modal .ms-side.right {
+    padding-left: 22px;
+    border-left: 1px dashed rgba(120, 85, 45, .28);
+}

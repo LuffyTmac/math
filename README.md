@@ -231,6 +231,10 @@ math/
 | `/variation/admin/delete` | ADMIN/TEACHER | 删除题目（POST，`@RequestBody`） |
 | `/equation/admin/board` | ADMIN/TEACHER | 自定义等式看板（漂浮 + 整理） |
 | `/shelf/admin/list` | ADMIN/TEACHER | 自定义书架提交（渲染书架，点击放大） |
+| `/learn/shelf-new` | STUDENT | 智慧改造new（多选图片，可提交） |
+| `/learn/shelf-new/submit` | STUDENT | 提交选择（JSON，CSRF 放行） |
+| `/shelf-new/admin/board` | ADMIN/TEACHER | 智慧改造new选择汇总看板 |
+| `/variation/admin/board` | ADMIN/TEACHER | 精准辨析作答看板（填空/判断、答案分布） |
 | `/learn/area` | 登录用户 | 面积割补（拖动长/宽/中线实时看面积） |
 | `/login` | 公开 | 登录页（卡通风格） |
 | `/hello` | 公开 | 测试页 |

@@ -282,3 +282,139 @@
     .sn-board { grid-template-columns: 1fr; }
     .sn-main-zoom img { max-height: 300px; }
 }
+
+/* ---------- 整体缩小，保证平板一屏看到提交 ---------- */
+.sn-page { padding: 10px 14px 12px; }
+.sn-question { padding: 8px 14px; margin-bottom: 8px; border-radius: 14px; }
+.sn-question p { font-size: 13.5px; line-height: 1.5; }
+.sn-badge { padding: 3px 10px; font-size: 12px; }
+
+.sn-board { gap: 10px; grid-template-columns: 1.1fr 1fr; }
+.sn-main { padding: 8px; gap: 4px; border-radius: 16px; }
+.sn-main-zoom img { max-height: 300px; }
+.sn-hint { font-size: 11px; }
+
+.sn-options { padding: 8px 10px; border-radius: 16px; position: relative; overflow: hidden; }
+.sn-options h2 { margin: 0 0 6px; font-size: 13px; }
+.sn-grid { gap: 8px; }
+.sn-option { padding: 6px; gap: 4px; border-radius: 12px; }
+.sn-opt-head { font-size: 12px; }
+.sn-letter { width: 19px; height: 19px; font-size: 11px; }
+.sn-thumb { height: 92px; border-radius: 8px; }
+.sn-check { font-size: 12px; padding-top: 2px; }
+.sn-check input { width: 16px; height: 16px; }
+
+.sn-actions { margin-top: 8px; gap: 10px; }
+.sn-selected { font-size: 12.5px; }
+.sn-submit { height: 40px; padding: 0 24px; font-size: 14px; }
+
+/* 右侧内嵌放大层 */
+.sn-inline-zoom {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px 10px;
+    border-radius: 16px;
+    background: #fff;
+    z-index: 6;
+}
+.sn-inline-zoom.open { display: flex; }
+.sn-inline-zoom img {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-width: 100%;
+    object-fit: contain;
+}
+.sn-inline-label {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #4b5b6e;
+}
+.sn-inline-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: #eef3fa;
+    color: #5b6c80;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+    .sn-board { grid-template-columns: 1fr; }
+    .sn-main-zoom img { max-height: 260px; }
+}
+
+/* 选项放大：右侧抽屉（左侧区域不受影响） */
+.sn-inline-zoom {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(460px, 46vw);
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 18px;
+    background: #fff;
+    border-radius: 22px 0 0 22px;
+    box-shadow: -18px 0 44px rgba(0, 0, 0, .20);
+    z-index: 550;
+}
+.sn-inline-zoom.open {
+    display: flex;
+    animation: snDrawerIn .22s ease;
+}
+@keyframes snDrawerIn {
+    from { transform: translateX(100%); }
+    to { transform: none; }
+}
+.sn-inline-zoom img {
+    max-width: 100%;
+    max-height: calc(100vh - 110px);
+    object-fit: contain;
+    border-radius: 12px;
+    background: #fff;
+}
+.sn-inline-label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #4b5b6e;
+}
+.sn-inline-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #eef3fa;
+    color: #5b6c80;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* 覆盖旧 inset，确保抽屉贴右 */
+.sn-inline-zoom {
+    left: auto;
+    bottom: auto;
+}
+
+/* 抽屉从问题条下方开始，避免遮住题目文字 */
+.sn-inline-zoom {
+    top: 118px;
+    height: calc(100% - 118px);
+    border-radius: 20px 0 0 20px;
+}

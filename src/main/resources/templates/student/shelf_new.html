@@ -8,7 +8,7 @@
     <link rel="stylesheet" th:href="@{/css/admin.css}"/>
     <link rel="stylesheet" th:href="@{/css/shelf-new.css}"/>
 </head>
-<body>
+<body th:attr="data-ctx=@{/}">
 <div class="layout">
     <nav th:replace="layout/common :: sidebar('shelf-new')"></nav>
     <div class="main">
@@ -92,6 +92,7 @@
                         </div>
 
                     </div>
+
                 </section>
             </div>
 
@@ -102,6 +103,13 @@
             </div>
         </div>
     </div>
+</div>
+
+<!-- 右侧抽屉：放大 ABCD 选项，左侧题目图保持可见 -->
+<div class="sn-inline-zoom" id="snInlineZoom" aria-hidden="true">
+    <button type="button" class="sn-inline-close" id="snInlineClose">✕</button>
+    <img id="snInlineImg" alt="放大图"/>
+    <p class="sn-inline-label" id="snInlineLabel"></p>
 </div>
 
 <!-- 看大图 -->

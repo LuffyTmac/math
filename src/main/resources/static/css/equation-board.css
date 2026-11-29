@@ -138,3 +138,110 @@
     z-index: 5;
     animation: eqPop .8s cubic-bezier(.34, 1.4, .64, 1), eqGlow 1.6s ease-out;
 }
+
+/* 等式看板顶部：左整理、右返回 */
+.eq-board-head { align-items: center; }
+.eq-board-center { flex: 1; text-align: center; }
+.eq-board-center h2 { margin: 0; }
+.eq-board-center p { margin: 4px 0 0; }
+.eq-board-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #dbe6f4;
+    color: #4b5b6e;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.eq-board-back:hover { background: #f4f9ff; border-color: #9cc6f0; }
+
+/* 等式看板：沉浸式全屏 */
+body.board-immersive { background: #071423; }
+body.board-immersive .header { display: none; }
+body.board-immersive .main { margin-left: 0; }
+body.board-immersive .eq-board-content {
+    padding: 0;
+    height: 100vh;
+    box-sizing: border-box;
+}
+body.board-immersive .eq-board-card {
+    height: 100vh;
+    box-sizing: border-box;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+}
+body.board-immersive .eq-board-stage {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    border-radius: 0;
+}
+.eq-board-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.eq-board-count-text {
+    font-size: 13px;
+    color: #6b7a8d;
+}
+.eq-board-count-text b {
+    color: #2f6fb5;
+    font-size: 16px;
+}
+
+/* 仿写等式：工具栏与画板融为一体、铺满全屏 */
+body.board-immersive { background: #071423; }
+body.board-immersive .eq-board-content {
+    padding: 0;
+    height: 100vh;
+    background: #071423;
+}
+body.board-immersive .eq-board-card {
+    padding: 0;
+    height: 100vh;
+    background: #071423;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+body.board-immersive .eq-board-head {
+    margin: 0;
+    padding: 10px 16px;
+    background: linear-gradient(180deg, #0d2136, #0a1a2e);
+    border-bottom: 1px solid rgba(62, 230, 255, .18);
+}
+body.board-immersive .eq-board-btn {
+    background: linear-gradient(135deg, #1c7ed6, #22b8cf);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(34, 184, 207, .32);
+}
+body.board-immersive .eq-board-back {
+    background: rgba(9, 26, 46, .9);
+    border-color: rgba(62, 230, 255, .35);
+    color: #d8f7ff;
+}
+body.board-immersive .eq-board-back:hover {
+    background: rgba(20, 48, 80, .95);
+    border-color: rgba(62, 230, 255, .6);
+}
+body.board-immersive .eq-board-count-text {
+    color: #8fb3cc;
+}
+body.board-immersive .eq-board-count-text b {
+    color: #5ee6ff;
+}
+body.board-immersive .eq-board-stage {
+    margin: 0;
+    width: 100%;
+    height: auto;
+    flex: 1 1 auto;
+    border: none;
+    border-radius: 0;
+}

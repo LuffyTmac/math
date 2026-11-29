@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>精准辨析看板 - 数学乐园</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+    <link rel="stylesheet" th:href="@{/css/variation-board.css}"/>
+</head>
+<body class="sidebar-collapsed board-immersive">
+<div class="layout">
+    <nav th:replace="layout/common :: sidebar('variation-board')"></nav>
+    <div class="main">
+        <header th:replace="layout/common :: header('精准辨析 · 作答看板')"></header>
+
+        <div class="content vb-page">
+
+            <div class="vb-tabs">
+                <button type="button" class="vb-tab active" data-tab="FILL">
+                    ✏️ 填空题 <span class="vb-tab-count" th:text="${fillRows != null ? fillRows.size() : 0}">3</span>
+                </button>
+                <button type="button" class="vb-tab" data-tab="JUDGE">
+                    ✅ 判断题 <span class="vb-tab-count" th:text="${judgeRows != null ? judgeRows.size() : 0}">3</span>
+                </button>
+                <a class="vb-back" th:href="@{/index}">🏠 返回首页</a>
+            </div>
+
+            <!-- 填空：三道题 = 左中右三条甬道 -->
+            <section class="vb-panel" data-panel="FILL">
+                <div class="vb-columns fill-cols">
+                    <article class="vb-col" th:each="r,st : ${fillRows}">
+                        <div class="vb-col-head">
+                            <span class="vb-col-index" th:text="'第 ' + ${st.count} + ' 题'">第 1 题</span>
+                            <span class="vb-col-type">填空</span>
+                        </div>
+                        <a class="vb-col-q" th:href="@{/variation/admin/detail(id=${r.id})}">
+                            <span class="vb-stem" th:attr="data-stem=${r.content}">15×8+15×□=15×(8+2)</span>
+                        </a>
+                        <div class="vb-col-answer">正确答案：<b th:text="${r.answerText}">2</b></div>
+
+                        <div class="vb-col-stats">
+                            <div class="vb-mini">
+                                <span>作答</span><b th:text="${r.total}">0</b>
+                            </div>
+                            <div class="vb-mini ok">
+                                <span>正确</span><b th:text="${r.correct}">0</b>
+                            </div>
+                            <div class="vb-mini bad">
+                                <span>错误</span><b th:text="${r.wrong}">0</b>
+                            </div>
+                            <div class="vb-mini rate">
+                                <span>准确率</span><b th:text="${r.accuracy} + '%'">0.00%</b>
+                            </div>
+                        </div>
+
+                        <div class="vb-chart">
+                            <div class="vb-chart-head">
+                                <span>答案分布</span>
+                                <small th:text="'共 ' + ${r.total} + ' 人'">共 0 人</small>
+                            </div>
+                            <div class="vb-chart-body">
+                                <div class="vb-bars">
+                                    <div class="vb-bar-item" th:each="d : ${r.distribution}">
+                                        <span class="vb-bar-value" th:text="${d.count}">0</span>
+                                        <div class="vb-bar-track">
+                                            <i th:style="'height:' + ${d.percent} + '%'"></i>
+                                        </div>
+                                        <span class="vb-bar-label" th:text="${d.label}" th:title="${d.label}">2</span>
+                                    </div>
+                                </div>
+                                <p class="vb-chart-empty" th:if="${r.distribution == null or r.distribution.isEmpty()}">
+                                    还没有同学作答
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 完整分布（点击柱状图弹框用） -->
+                        <div class="vb-all-source" hidden th:attr="data-title=${r.content}">
+                            <div class="vb-all-bars">
+                                <div class="vb-all-bar" th:each="d : ${r.allDistribution}">
+                                    <span class="vb-all-value" th:text="${d.count}">0</span>
+                                    <div class="vb-all-track">
+                                        <i th:style="'height:' + ${d.percent} + '%'"></i>
+                                    </div>
+                                    <span class="vb-all-label" th:utext="${#strings.replace(d.label, '、', '、<wbr/>')}" th:title="${d.label}">2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="vb-empty" th:if="${fillRows == null or fillRows.isEmpty()}">还没有填空题～</p>
+            </section>
+
+            <!-- 判断：三道题 = 左中右三条甬道 -->
+            <section class="vb-panel" data-panel="JUDGE" hidden>
+                <div class="vb-columns judge-cols">
+                    <article class="vb-col judge" th:each="r,st : ${judgeRows}">
+                        <div class="vb-col-head">
+                            <span class="vb-col-index" th:text="'第 ' + ${st.count} + ' 题'">第 1 题</span>
+                            <span class="vb-col-type">判断</span>
+                        </div>
+                        <a class="vb-col-q" th:href="@{/variation/admin/detail(id=${r.id})}">
+                            <span class="vb-stem" th:attr="data-stem=${r.content}">3×(4+5)=3×4+3×5</span>
+                        </a>
+                        <div class="vb-col-answer">正确答案：<b th:text="${r.answerText}">正确</b></div>
+
+                        <div class="vb-col-stats">
+                            <div class="vb-mini">
+                                <span>作答</span><b th:text="${r.total}">0</b>
+                            </div>
+                            <div class="vb-mini ok">
+                                <span>正确</span><b th:text="${r.correct}">0</b>
+                            </div>
+                            <div class="vb-mini bad">
+                                <span>错误</span><b th:text="${r.wrong}">0</b>
+                            </div>
+                            <div class="vb-mini rate">
+                                <span>准确率</span><b th:text="${r.accuracy} + '%'">0.00%</b>
+                            </div>
+                        </div>
+
+                        <div class="vb-chart">
+                            <div class="vb-chart-head">
+                                <span>答案分布</span>
+                                <small th:text="'共 ' + ${r.total} + ' 人'">共 0 人</small>
+                            </div>
+                            <div class="vb-chart-body">
+                                <div class="vb-bars">
+                                    <div class="vb-bar-item" th:each="d : ${r.distribution}">
+                                        <span class="vb-bar-value" th:text="${d.count}">0</span>
+                                        <div class="vb-bar-track judge">
+                                            <i th:style="'height:' + ${d.percent} + '%'"></i>
+                                        </div>
+                                        <span class="vb-bar-label" th:text="${d.label}" th:title="${d.label}">正确</span>
+                                    </div>
+                                </div>
+                                <p class="vb-chart-empty" th:if="${r.distribution == null or r.distribution.isEmpty()}">
+                                    还没有同学作答
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 完整分布（点击柱状图弹框用） -->
+                        <div class="vb-all-source" hidden th:attr="data-title=${r.content}">
+                            <div class="vb-all-bars">
+                                <div class="vb-all-bar" th:each="d : ${r.allDistribution}">
+                                    <span class="vb-all-value" th:text="${d.count}">0</span>
+                                    <div class="vb-all-track">
+                                        <i th:style="'height:' + ${d.percent} + '%'"></i>
+                                    </div>
+                                    <span class="vb-all-label" th:utext="${#strings.replace(d.label, '、', '、<wbr/>')}" th:title="${d.label}">2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="vb-empty" th:if="${judgeRows == null or judgeRows.isEmpty()}">还没有判断题～</p>
+            </section>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var tabs = document.querySelectorAll('.vb-tab');
+        var panels = document.querySelectorAll('.vb-panel');
+        tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                var name = tab.getAttribute('data-tab');
+                tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+                panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== name; });
+            });
+        });
+    })();
+</script>
+<script th:src="@{/js/variation-stem.js}"></script>
+
+<!-- 柱状图弹框：展示全部答案分布 -->
+<div class="vb-modal-mask" id="vbModal" aria-hidden="true">
+    <div class="vb-modal" role="dialog" aria-modal="true">
+        <button type="button" class="vb-modal-close" id="vbModalClose">✕</button>
+        <div class="vb-modal-head">
+            <span>答案分布（全部）</span>
+            <span class="vb-modal-stem" id="vbModalTitle"></span>
+        </div>
+        <div class="vb-modal-chart" id="vbModalChart"></div>
+    </div>
+</div>
+<script>
+    (function () {
+        var modal = document.getElementById('vbModal');
+        var modalChart = document.getElementById('vbModalChart');
+        var modalTitle = document.getElementById('vbModalTitle');
+        var modalClose = document.getElementById('vbModalClose');
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        function renderStem(el, content) {
+            el.innerHTML = '';
+            var parts = (content || '').split('□');
+            parts.forEach(function (part, i) {
+                if (part) el.appendChild(document.createTextNode(part));
+                if (i < parts.length - 1) {
+                    var box = document.createElement('span');
+                    box.className = 'stem-blank';
+                    el.appendChild(box);
+                }
+            });
+        }
+
+        document.querySelectorAll('.vb-chart').forEach(function (chart) {
+            chart.addEventListener('click', function () {
+                var col = chart.closest('.vb-col');
+                var src = col ? col.querySelector('.vb-all-source') : null;
+                if (!src) return;
+                var bars = src.querySelector('.vb-all-bars');
+                if (!bars) return;
+                modalChart.innerHTML = '';
+                modalChart.appendChild(bars.cloneNode(true));
+                renderStem(modalTitle, src.getAttribute('data-title') || '');
+
+                // 根据答案数量动态调整弹框宽度（全部展示，不出现横向滚动）
+                var count = modalChart.querySelectorAll('.vb-all-bar').length;
+                var maxWidth = window.innerWidth * 0.96;
+                var wantWidth = Math.max(420, count * 72 + 80);
+                document.querySelector('.vb-modal').style.width =
+                    Math.min(maxWidth, wantWidth) + 'px';
+
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        if (modalClose) modalClose.addEventListener('click', closeModal);
+        if (modal) {
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) closeModal();
+            });
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+    })();
+</script>
+</body>
+</html>

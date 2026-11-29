@@ -55,11 +55,6 @@ public class ShelfController {
         return "student/bookshelf";
     }
 
-    /** 智慧改造 new：纯前端展示页（暂未接后台） */
-    @GetMapping("/learn/shelf-new")
-    public String shelfNew() {
-        return "student/shelf_new";
-    }
 
     @PostMapping("/learn/bookshelf/submit")
     @ResponseBody

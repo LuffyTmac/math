@@ -114,6 +114,88 @@ public class VariationAdminController {
         return "variation/admin_list";
     }
 
+    /** 精准辨析看板：填空 / 判断两栏，展示作答与答案分布 */
+    @GetMapping("/board")
+    public String board(Model model) {
+        List<VariationQuestion> fill = questionMapper.selectList(
+                new LambdaQueryWrapper<VariationQuestion>()
+                        .eq(VariationQuestion::getType, "FILL")
+                        .orderByAsc(VariationQuestion::getSortOrder)
+                        .orderByDesc(VariationQuestion::getId));
+        List<VariationQuestion> judge = questionMapper.selectList(
+                new LambdaQueryWrapper<VariationQuestion>()
+                        .eq(VariationQuestion::getType, "JUDGE")
+                        .orderByAsc(VariationQuestion::getSortOrder)
+                        .orderByDesc(VariationQuestion::getId));
+
+        model.addAttribute("fillRows", buildBoardRows(fill));
+        model.addAttribute("judgeRows", buildBoardRows(judge));
+        return "variation/admin_board";
+    }
+
+    private List<Map<String, Object>> buildBoardRows(List<VariationQuestion> questions) {
+        List<Map<String, Object>> rows = new ArrayList<>();
+        for (VariationQuestion q : questions) {
+            List<VariationAnswer> answers = answerMapper.selectList(
+                    new LambdaQueryWrapper<VariationAnswer>()
+                            .eq(VariationAnswer::getQuestionId, q.getId())
+                            .orderByDesc(VariationAnswer::getId));
+
+            int total = answers.size();
+            int correct = 0;
+            Map<String, Integer> counts = new HashMap<>();
+            for (VariationAnswer a : answers) {
+                if (a.getCorrect() != null && a.getCorrect() == 1) {
+                    correct++;
+                }
+                String label = studentAnswerText(a, q);
+                if (label == null || label.trim().isEmpty()) {
+                    label = "（空）";
+                }
+                counts.merge(label, 1, Integer::sum);
+            }
+
+            List<Map<String, Object>> dist = new ArrayList<>();
+            for (Map.Entry<String, Integer> e : counts.entrySet()) {
+                Map<String, Object> d = new HashMap<>();
+                d.put("label", e.getKey());
+                d.put("count", e.getValue());
+                d.put("percent", total == 0 ? 0.0 : Math.round(e.getValue() * 1000.0 / total) / 10.0);
+                dist.add(d);
+            }
+            dist.sort((a, b) -> Integer.compare((Integer) b.get("count"), (Integer) a.get("count")));
+
+            // 完整分布（弹框用）
+            List<Map<String, Object>> allDist = new ArrayList<>(dist);
+
+            // 柱状图最多 5 根：超过 5 类时保留前 4 类，其余合并为「其他」
+            if (dist.size() > 5) {
+                int rest = 0;
+                for (int i = 4; i < dist.size(); i++) {
+                    rest += (Integer) dist.get(i).get("count");
+                }
+                dist = new ArrayList<>(dist.subList(0, 4));
+                Map<String, Object> other = new HashMap<>();
+                other.put("label", "其他");
+                other.put("count", rest);
+                other.put("percent", total == 0 ? 0.0 : Math.round(rest * 1000.0 / total) / 10.0);
+                dist.add(other);
+            }
+
+            Map<String, Object> row = new HashMap<>();
+            row.put("id", q.getId());
+            row.put("content", q.getContent());
+            row.put("answerText", answerText(q));
+            row.put("total", total);
+            row.put("correct", correct);
+            row.put("wrong", total - correct);
+            row.put("accuracy", total == 0 ? "0.00" : String.format("%.2f", correct * 100.0 / total));
+            row.put("distribution", dist);
+            row.put("allDistribution", allDist);
+            rows.add(row);
+        }
+        return rows;
+    }
     @GetMapping("/add")
     public String addForm(Model model) {
         model.addAttribute("question", null);

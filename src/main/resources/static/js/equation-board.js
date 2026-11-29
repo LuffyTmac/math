@@ -118,7 +118,7 @@
         organized = true;
         stop();
         arrangeSlots();
-        btn.textContent = '🌪️ 重新飘散';
+        btn.textContent = '🧩 重新整理';
     }
 
     function scatter() {
@@ -149,11 +149,7 @@
     }
 
     btn.addEventListener('click', function () {
-        if (organized) {
-            scatter();
-        } else {
-            organize();
-        }
+        organize();
     });
 
     // ---------- 自动拉取新提交 ----------
