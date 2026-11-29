@@ -29,6 +29,9 @@ public class ShelfAnswer {
     /** 右书架每层书本数 */
     private Integer rightBooks;
 
+    /** 学生写出的算式 */
+    private String expression;
+
     /** 提交学生 id */
     private Long studentId;
 

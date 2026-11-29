@@ -245,3 +245,185 @@ body.board-immersive .eq-board-stage {
     border: none;
     border-radius: 0;
 }
+
+/* ---------- 等式生成按钮 ---------- */
+body.board-immersive .eq-board-btn.gen {
+    background: linear-gradient(135deg, #e09500, #f2b53c);
+    box-shadow: 0 0 14px rgba(242, 181, 60, .35);
+}
+
+.eq-bubble.generated {
+    border-color: rgba(94, 255, 190, .7);
+    color: #d9fff2;
+    box-shadow: 0 0 14px rgba(94, 255, 190, .25);
+}
+
+/* ---------- 整理后的三条甬道 ---------- */
+.eq-board-stage.laned {
+    padding: 12px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.eq-board-stage.laned .eq-board-empty { display: none; }
+
+.eq-lanes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    height: 100%;
+}
+.eq-lane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: rgba(255, 255, 255, .035);
+    border: 1px solid rgba(62, 230, 255, .16);
+    border-radius: 14px;
+    overflow: hidden;
+}
+.eq-lane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: rgba(8, 28, 47, .88);
+    border-bottom: 1px solid rgba(62, 230, 255, .18);
+    color: #d8f7ff;
+    font-size: 13px;
+    font-weight: 700;
+}
+.eq-lane-count {
+    min-width: 26px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(62, 230, 255, .16);
+    color: #7fe9ff;
+    text-align: center;
+    font-size: 11.5px;
+}
+.eq-lane-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 9px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 6px;
+}
+
+.lane-bubble {
+    position: relative !important;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 1px;
+    max-width: 100%;
+    padding: 5px 9px;
+    border-radius: 9px;
+    background: rgba(10, 35, 58, .92);
+    border: 1px solid rgba(62, 230, 255, .28);
+    color: #e6fbff;
+    transform: none !important;
+}
+.lane-bubble.ok {
+    border-color: rgba(94, 230, 150, .45);
+    color: #dcffe9;
+}
+.lane-bubble.bad {
+    border-color: rgba(255, 154, 104, .45);
+    color: #ffe9d8;
+}
+.lane-bubble.generated {
+    background: rgba(9, 55, 47, .92);
+    border-color: rgba(94, 255, 190, .6);
+    color: #d9fff2;
+}
+.lane-bubble .eq-b-expr {
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.lane-bubble .eq-b-who {
+    font-size: 9px;
+    opacity: .6;
+}
+.lane-pop {
+    animation: lanePop .45s cubic-bezier(.34, 1.4, .64, 1);
+}
+@keyframes lanePop {
+    0% { transform: scale(.4); opacity: 0; }
+    70% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* 生成等式：第一甬道从底部向上冒泡 */
+.lane-bubble.generated .eq-b-who:empty { display: none; }
+.lane-bubble .eq-b-expr {
+    white-space: normal;
+    word-break: break-all;
+}
+.lane-rise {
+    animation: laneRise .75s cubic-bezier(.22, .85, .32, 1);
+}
+@keyframes laneRise {
+    0% { transform: translateY(110px) scale(.55); opacity: 0; }
+    55% { transform: translateY(-6px) scale(1.04); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* 生成等式：从底部带横向摆动冒泡升起 */
+.lane-rise {
+    animation: laneRise 1.1s cubic-bezier(.22, .85, .32, 1);
+    z-index: 2;
+}
+@keyframes laneRise {
+    0% {
+        transform: translate(var(--sway, 0px), var(--rise, 160px)) scale(.35) rotate(var(--rot, 0deg));
+        opacity: 0;
+    }
+    55% {
+        transform: translate(calc(var(--sway, 0px) * -.25), -8px) scale(1.07) rotate(calc(var(--rot, 0deg) * -.3));
+        opacity: 1;
+    }
+    100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* 甬道：一行一条算式，字号适配教室大屏 */
+.eq-lane-body {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-content: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+}
+.lane-bubble {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 14px;
+    border-radius: 11px;
+}
+.lane-bubble .eq-b-expr {
+    font-size: clamp(16px, 1.25vw, 24px);
+    line-height: 1.4;
+    letter-spacing: .3px;
+}
+.lane-bubble .eq-b-who {
+    font-size: clamp(9px, .62vw, 12px);
+    margin-top: 2px;
+}
+.eq-lane-head {
+    padding: 10px 14px;
+    font-size: clamp(15px, 1.05vw, 20px);
+}
+.eq-lane-count {
+    font-size: clamp(11px, .75vw, 15px);
+    min-width: 30px;
+    padding: 2px 9px;
+}
+
+/* 删除甬道描述后，数量靠右 */
+.eq-lane-head { justify-content: flex-end; }

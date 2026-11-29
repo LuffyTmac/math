@@ -12,22 +12,17 @@
 <div class="layout">
     <nav th:replace="layout/common :: sidebar('variation-board')"></nav>
     <div class="main">
-        <header th:replace="layout/common :: header('精准辨析 · 作答看板')"></header>
+        <header th:replace="layout/common :: header(${pageTitle})"></header>
 
         <div class="content vb-page">
 
-            <div class="vb-tabs">
-                <button type="button" class="vb-tab active" data-tab="FILL">
-                    ✏️ 填空题 <span class="vb-tab-count" th:text="${fillRows != null ? fillRows.size() : 0}">3</span>
-                </button>
-                <button type="button" class="vb-tab" data-tab="JUDGE">
-                    ✅ 判断题 <span class="vb-tab-count" th:text="${judgeRows != null ? judgeRows.size() : 0}">3</span>
-                </button>
+            <div class="vb-toolbar">
                 <a class="vb-back" th:href="@{/index}">🏠 返回首页</a>
+                <span class="vb-toolbar-title" th:text="${pageTitle}">填一填 · 作答看板</span>
             </div>
 
             <!-- 填空：三道题 = 左中右三条甬道 -->
-            <section class="vb-panel" data-panel="FILL">
+            <section class="vb-panel" data-panel="FILL" th:if="${mode == 'FILL'}">
                 <div class="vb-columns fill-cols">
                     <article class="vb-col" th:each="r,st : ${fillRows}">
                         <div class="vb-col-head">
@@ -94,7 +89,7 @@
             </section>
 
             <!-- 判断：三道题 = 左中右三条甬道 -->
-            <section class="vb-panel" data-panel="JUDGE" hidden>
+            <section class="vb-panel" data-panel="JUDGE" th:if="${mode == 'JUDGE'}">
                 <div class="vb-columns judge-cols">
                     <article class="vb-col judge" th:each="r,st : ${judgeRows}">
                         <div class="vb-col-head">

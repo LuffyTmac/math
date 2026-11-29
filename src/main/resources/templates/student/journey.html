@@ -40,93 +40,85 @@
             <!-- 流程时间线 -->
             <section class="journey-timeline">
 
-                <!-- 第 1 站 -->
-                <article class="jstep" th:classappend="${stepDistributive} ? 'done' : ''" th:attr="data-goto=@{/distributive/learn}">
+                <!-- 第 1 站：写一写 -->
+                <article class="jstep" th:classappend="${stepEquation} ? 'done' : ''"
+                         th:attr="data-goto=@{/learn/equation}">
                     <div class="jdot">1</div>
                     <div class="jcard">
                         <div class="jcard-head">
-                            <span class="jemoji">🖼️</span>
-                            <h2>看图列式</h2>
-                            <span class="jtag done" th:if="${stepDistributive}">已完成</span>
-                            <a class="jgo" th:if="${!stepDistributive}"
-                               th:href="@{/distributive/learn}">去练一练</a>
+                            <span class="jemoji">✍️</span>
+                            <h2>写一写</h2>
+                            <span class="jtag done" th:if="${stepEquation}">已完成</span>
+                            <a class="jgo" th:if="${!stepEquation}"
+                               th:href="@{/learn/equation}">去练一练</a>
                         </div>
-                        <p class="jdesc">看图片，列出一道乘法分配律算式。</p>
                     </div>
                 </article>
 
-                <!-- 第 2 站 -->
-                <article class="jstep" th:classappend="${stepEquation} ? 'done' : ''" th:attr="data-goto=@{/learn/equation}">
+                <!-- 第 2 站：填一填 -->
+                <article class="jstep" th:classappend="${stepFill} ? 'done' : ''"
+                         th:attr="data-goto=@{/variation/learn(tab='FILL')}">
                     <div class="jdot">2</div>
                     <div class="jcard">
                         <div class="jcard-head">
-                            <span class="jemoji">✍️</span>
-                            <h2>仿写等式</h2>
-                            <span class="jtag done" th:if="${stepEquation}">已完成</span>
-                            <a class="jgo" th:if="${!stepEquation and unlocked2}"
-                               th:href="@{/learn/equation}">去练一练</a>
-                            <button type="button" class="jgo locked" th:if="${!stepEquation and !unlocked2}"
-                                    data-need="先完成第 1 步「看图列式」哦～">去练一练</button>
+                            <span class="jemoji">✏️</span>
+                            <h2>填一填</h2>
+                            <span class="jtag done" th:if="${stepFill}">已完成</span>
+                            <a class="jgo" th:if="${!stepFill and unlocked2}"
+                               th:href="@{/variation/learn(tab='FILL')}">去练一练</a>
+                            <button type="button" class="jgo locked" th:if="${!stepFill and !unlocked2}"
+                                    data-need="先完成第 1 步「写一写」哦～">去练一练</button>
                         </div>
-                        <p class="jdesc">照着分配律的样子，自己仿写一道等式。</p>
-                    </div>
-                </article>
-
-                <!-- 第 3 站 -->
-                <article class="jstep" th:classappend="${stepVariation} ? 'done' : ''" th:attr="data-goto=@{/variation/learn}">
-                    <div class="jdot">3</div>
-                    <div class="jcard">
-                        <div class="jcard-head">
-                            <span class="jemoji">🔁</span>
-                            <h2>精准辨析</h2>
-                            <span class="jtag done" th:if="${stepVariation}">已完成</span>
-                            <a class="jgo" th:if="${!stepVariation and unlocked3}"
-                               th:href="@{/variation/learn}">去练一练</a>
-                            <button type="button" class="jgo locked" th:if="${!stepVariation and !unlocked3}"
-                                    data-need="先完成前面两步「看图列式」「仿写等式」哦～">去练一练</button>
-                        </div>
-                        <p class="jdesc">换数字、换说法，辨一辨哪个对、哪个错。</p>
-                        <p class="jprogress" th:if="${!stepVariation and variationTotal > 0}">
-                            已提交 <b th:text="${variationDone}">0</b> / <b th:text="${variationTotal}">0</b> 题
+                        <p class="jprogress" th:if="${!stepFill and fillTotal > 0}">
+                            已填 <b th:text="${fillDone}">0</b> / <b th:text="${fillTotal}">0</b> 题
                         </p>
                     </div>
                 </article>
 
-                <!-- 第 4 站 -->
-                <article class="jstep" th:classappend="${stepShelf} ? 'done' : ''" th:attr="data-goto=@{/learn/bookshelf}">
+                <!-- 第 3 站：辨一辨 -->
+                <article class="jstep" th:classappend="${stepJudge} ? 'done' : ''"
+                         th:attr="data-goto=@{/variation/learn(tab='JUDGE')}">
+                    <div class="jdot">3</div>
+                    <div class="jcard">
+                        <div class="jcard-head">
+                            <span class="jemoji">✅</span>
+                            <h2>辨一辨</h2>
+                            <span class="jtag done" th:if="${stepJudge}">已完成</span>
+                            <a class="jgo" th:if="${!stepJudge and unlocked3}"
+                               th:href="@{/variation/learn(tab='JUDGE')}">去练一练</a>
+                            <button type="button" class="jgo locked" th:if="${!stepJudge and !unlocked3}"
+                                    data-need="先完成前面两步「写一写」「填一填」哦～">去练一练</button>
+                        </div>
+                        <p class="jprogress" th:if="${!stepJudge and judgeTotal > 0}">
+                            已判 <b th:text="${judgeDone}">0</b> / <b th:text="${judgeTotal}">0</b> 题
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 第 4 站：改一改 -->
+                <article class="jstep" th:classappend="${stepShelf} ? 'done' : ''"
+                         th:attr="data-goto=@{/learn/bookshelf}">
                     <div class="jdot">4</div>
                     <div class="jcard">
                         <div class="jcard-head">
                             <span class="jemoji">📚</span>
-                            <h2>智慧改造</h2>
+                            <h2>改一改</h2>
                             <span class="jtag done" th:if="${stepShelf}">已完成</span>
                             <a class="jgo" th:if="${!stepShelf and unlocked4}"
                                th:href="@{/learn/bookshelf}">去练一练</a>
                             <button type="button" class="jgo locked" th:if="${!stepShelf and !unlocked4}"
-                                    data-need="先完成前面三步「看图列式」「仿写等式」「精准辨析」哦～">去练一练</button>
+                                    data-need="先完成前面三步「写一写」「填一填」「辨一辨」哦～">去练一练</button>
                         </div>
-                        <p class="jdesc">动手改造自己的小书架，把知识整理清楚。</p>
-                    </div>
-                </article>
-
-                <!-- 第 5 个入口：智慧改造new（不计入 N/4） -->
-                <article class="jstep extra">
-                    <div class="jdot extra">＋</div>
-                    <div class="jcard extra-card">
-                        <div class="jcard-head">
-                            <span class="jemoji">🆕</span>
-                            <h2>智慧改造new</h2>
-                            <a class="jgo" th:href="@{/learn/shelf-new}">去试一试</a>
-                        </div>
-                        <p class="jdesc">换一个柜子，让书架也能用两种方法计算。</p>
                     </div>
                 </article>
 
             </section>
+
             <p class="journey-tip" th:unless="${allDone}">完成全部四站，就能点亮一枚勋章哦～</p>
         </div>
     </div>
 </div>
+
 <div class="journey-toast" id="journeyToast" role="status"></div>
 <script>
     (function () {

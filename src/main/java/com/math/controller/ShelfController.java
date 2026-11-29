@@ -16,24 +16,13 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.security.Principal;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
- * 自定义书架 · 学生端
- *
- * <p>学生在页面上调整左右书架的层数与每层书本数后提交，
- * 后台把这两组配置和提交人一起入库；同一学生可以多次提交。</p>
+ * 改一改 · 学生端：调整左右书架，写出算式并提交。
  */
 @Controller
 public class ShelfController {
-
-    /** 允许的层数范围（与前端一致） */
-    private static final int MIN_LAYERS = 1;
-    private static final int MAX_LAYERS = 10;
-    /** 允许的每层书本数范围（前端不设上限，这里给一个合理上限） */
-    private static final int MIN_BOOKS = 1;
-    private static final int MAX_BOOKS = 27;
 
     @Autowired
     private ShelfAnswerMapper answerMapper;
@@ -44,17 +33,9 @@ public class ShelfController {
     @GetMapping("/learn/bookshelf")
     public String page(Principal principal, Model model) {
         SysUser me = currentUser(principal);
-        long count = 0L;
-        if (me != null) {
-            Long total = answerMapper.selectCount(new LambdaQueryWrapper<ShelfAnswer>()
-                    .eq(ShelfAnswer::getStudentId, me.getId()));
-            count = total == null ? 0L : total;
-        }
         model.addAttribute("me", me);
-        model.addAttribute("submitCount", count);
         return "student/bookshelf";
     }
-
 
     @PostMapping("/learn/bookshelf/submit")
     @ResponseBody
@@ -62,13 +43,18 @@ public class ShelfController {
                                       @RequestParam(required = false) Integer leftBooks,
                                       @RequestParam(required = false) Integer rightLayers,
                                       @RequestParam(required = false) Integer rightBooks,
+                                      @RequestParam(required = false) String expression,
                                       Principal principal) {
-        if (!validLayers(leftLayers) || !validLayers(rightLayers)
-                || !validBooks(leftBooks) || !validBooks(rightBooks)) {
-            Map<String, Object> result = new HashMap<>();
-            result.put("success", false);
-            result.put("message", "层数要 1-10 层、每层 1-27 格哦～");
-            return result;
+        if (!validCount(leftLayers) || !validCount(rightLayers)
+                || !validCount(leftBooks) || !validCount(rightBooks)) {
+            return fail("书架层数和每层格数都要大于 0 哦～");
+        }
+        String expr = expression == null ? "" : expression.trim();
+        if (!StringUtils.hasText(expr)) {
+            return fail("先写出你的算式再提交吧～");
+        }
+        if (expr.length() > 500) {
+            return fail("算式太长了，精简一点吧～");
         }
 
         SysUser me = currentUser(principal);
@@ -77,6 +63,7 @@ public class ShelfController {
         answer.setLeftBooks(leftBooks);
         answer.setRightLayers(rightLayers);
         answer.setRightBooks(rightBooks);
+        answer.setExpression(expr);
         if (me != null) {
             answer.setStudentId(me.getId());
             answer.setStudentName(StringUtils.hasText(me.getNickname()) ? me.getNickname() : me.getUsername());
@@ -85,19 +72,22 @@ public class ShelfController {
 
         Map<String, Object> result = new HashMap<>();
         result.put("success", true);
-        result.put("message", "✅ 已保存：左 " + leftLayers + "层×" + leftBooks
-                + "本，右 " + rightLayers + "层×" + rightBooks + "格");
+        result.put("message", "提交成功！");
         result.put("id", answer.getId());
+        result.put("expression", expr);
         result.put("totalBooks", leftLayers * leftBooks + rightLayers * rightBooks);
         return result;
     }
 
-    private boolean validLayers(Integer value) {
-        return value != null && value >= MIN_LAYERS && value <= MAX_LAYERS;
+    private boolean validCount(Integer value) {
+        return value != null && value >= 1;
     }
 
-    private boolean validBooks(Integer value) {
-        return value != null && value >= MIN_BOOKS && value <= MAX_BOOKS;
+    private Map<String, Object> fail(String message) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("success", false);
+        result.put("message", message);
+        return result;
     }
 
     private SysUser currentUser(Principal principal) {

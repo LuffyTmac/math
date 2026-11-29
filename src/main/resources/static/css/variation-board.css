@@ -551,3 +551,36 @@ body.board-immersive .vb-page {
 }
 
 .vb-all-label { min-height: 0; }
+
+/* 精准辨析看板：顶部整行工具条 */
+body.board-immersive .vb-page { padding: 0 14px 14px; }
+.vb-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    margin: 0 -14px 12px;
+    padding: 9px 16px;
+    background: linear-gradient(135deg, #0b2a4a 0%, #154a78 60%, #1b6199 100%);
+    border-bottom: 1px solid rgba(120, 190, 255, .35);
+    box-shadow: 0 4px 14px rgba(8, 32, 56, .18);
+}
+.vb-toolbar .vb-back {
+    margin-left: 0;
+    height: 38px;
+    background: rgba(255, 255, 255, .12);
+    border-color: rgba(255, 255, 255, .35);
+    color: #eaf7ff;
+}
+.vb-toolbar .vb-back:hover {
+    background: rgba(255, 255, 255, .22);
+    border-color: rgba(255, 255, 255, .55);
+}
+.vb-toolbar-title {
+    margin-left: auto;
+    color: #d7ecff;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}

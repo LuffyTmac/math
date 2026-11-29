@@ -58,7 +58,7 @@
         resultBox.textContent = (ok ? '🎉 ' : '🤔 ') + text;
     }
 
-    function addHistory(expression, correct) {
+    function addHistory(expression) {
         if (!list) {
             return;
         }
@@ -66,17 +66,12 @@
             empty.style.display = 'none';
         }
         var li = document.createElement('li');
-        li.className = 'eq-item ' + (correct ? 'ok' : 'bad');
-
-        var mark = document.createElement('span');
-        mark.className = 'eq-mark';
-        mark.textContent = correct ? '✓' : '✗';
+        li.className = 'eq-item';
 
         var expr = document.createElement('span');
         expr.className = 'eq-expr';
         expr.textContent = expression;
 
-        li.appendChild(mark);
         li.appendChild(expr);
         list.insertBefore(li, list.firstChild);
         while (list.children.length > HISTORY_LIMIT) {
@@ -116,11 +111,12 @@
             return resp.json();
         }).then(function (data) {
             if (!data || !data.success) {
-                showResult(false, (data && data.message) || '提交失败，再试一次吧～');
+                showResult(false, '提交失败，再试一次吧～');
                 return;
             }
-            showResult(!!data.correct, data.message);
-            addHistory(data.expression, !!data.correct);
+            // 学生端只提示提交成功，不展示算式/对错
+            showResult(true, '提交成功！');
+            addHistory(data.expression);
             input.value = '';
         }).catch(function () {
             showResult(false, '提交没成功，检查一下网络再试试吧～');

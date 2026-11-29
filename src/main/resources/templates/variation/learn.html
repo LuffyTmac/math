@@ -14,27 +14,15 @@
 <div class="layout">
     <nav th:replace="layout/common :: sidebar('variation')"></nav>
     <div class="main">
-        <header th:replace="layout/common :: header('精准辨析')"></header>
+        <header th:replace="layout/common :: header(${pageTitle})"></header>
 
         <div class="content var-learn">
 
-            <!-- 两个可切换的页签：先填空，再判断 -->
-            <div class="var-tabs">
-                <button type="button" class="var-tab active" data-tab="FILL">
-                    <span class="vt-emoji">✏️</span> 填空题
-                    <span class="vt-count" th:text="${fillQuestions != null ? fillQuestions.size() : 0}">3</span>
-                </button>
-                <button type="button" class="var-tab" data-tab="JUDGE"
-                        th:classappend="${!judgeUnlocked} ? 'locked' : ''"
-                        th:attr="data-locked=${!judgeUnlocked}">
-                    <span class="vt-emoji">✅</span> 判断题
-                    <span class="vt-lock" th:if="${!judgeUnlocked}">🔒</span>
-                    <span class="vt-count" th:text="${judgeQuestions != null ? judgeQuestions.size() : 0}">3</span>
-                </button>
-            </div>
-
+            <!-- 当前模式说明（替代页签） -->
+            <div class="var-intro" th:classappend="${mode == 'JUDGE'} ? 'judge' : ''"
+                 th:utext="${introText}">根据算式，运用分配律填空。</div>
             <!-- 填空面板 -->
-            <section class="var-panel" data-panel="FILL">
+            <section class="var-panel" data-panel="FILL" th:if="${mode == 'FILL'}">
                 <div class="var-panel-body">
                     <article class="var-card" th:each="q,st : ${fillQuestions}"
                              th:attr="data-qid=${q.id},data-type=FILL,data-submitted=${submittedIds != null and submittedIds.contains(q.id)}">
@@ -55,7 +43,7 @@
             </section>
 
             <!-- 判断面板：填空全部完成前锁定 -->
-            <section class="var-panel" data-panel="JUDGE" hidden
+            <section class="var-panel" data-panel="JUDGE" th:if="${mode == 'JUDGE'}"
                      th:classappend="${!judgeUnlocked} ? 'locked' : ''">
                 <div class="var-panel-body">
                     <p class="var-lock-tip" th:if="${!judgeUnlocked}">
@@ -104,7 +92,7 @@
             <span>填写答案</span>
             <button type="button" class="kp-close" id="kpClose">完成</button>
         </div>
-        <div class="kp-display" id="kpDisplay">—</div>
+        <div class="kp-display" id="kpDisplay"></div>
         <div class="kp-grid" id="kpGrid">
             <button type="button" data-key="1">1</button>
             <button type="button" data-key="2">2</button>
@@ -128,6 +116,8 @@
 
             <button type="button" class="zero" data-key="0">0</button>
         </div>
+
+        <button type="button" class="kp-dismiss" id="kpDismiss">关闭</button>
     </div>
 </div>
 

@@ -1,13 +1,11 @@
 package com.math.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.math.entity.DistributiveAnswer;
 import com.math.entity.EquationAnswer;
 import com.math.entity.ShelfAnswer;
 import com.math.entity.SysUser;
 import com.math.entity.VariationAnswer;
 import com.math.entity.VariationQuestion;
-import com.math.mapper.DistributiveAnswerMapper;
 import com.math.mapper.EquationAnswerMapper;
 import com.math.mapper.ShelfAnswerMapper;
 import com.math.mapper.SysUserMapper;
@@ -24,16 +22,13 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * 「我的旅程」：按四个模块的完成情况展示进度。
+ * 「我的旅程」：四步 —— 写一写、填一填、辨一辨、改一改。
  *
- * <p>分配律 / 自定义等式 / 自定义书架：有提交即完成；
- * 变式练习：需要把所有题目都提交过才算完成。</p>
+ * <p>写一写 / 改一改：有提交即完成；
+ * 填一填：所有填空题都提交过；辨一辨：所有判断题都提交过。</p>
  */
 @Controller
 public class JourneyController {
-
-    @Autowired
-    private DistributiveAnswerMapper distributiveAnswerMapper;
 
     @Autowired
     private EquationAnswerMapper equationAnswerMapper;
@@ -54,68 +49,78 @@ public class JourneyController {
     public String journey(Principal principal, Model model) {
         SysUser me = currentUser(principal);
 
-        boolean stepDistributive = false;
         boolean stepEquation = false;
+        boolean stepFill = false;
+        boolean stepJudge = false;
         boolean stepShelf = false;
-        boolean stepVariation = false;
-        int variationTotal = 0;
-        int variationDone = 0;
+        int fillTotal = 0;
+        int fillDone = 0;
+        int judgeTotal = 0;
+        int judgeDone = 0;
 
         if (me != null) {
-            stepDistributive = countDistributive(me.getId()) > 0;
             stepEquation = countEquation(me.getId()) > 0;
             stepShelf = countShelf(me.getId()) > 0;
 
-            List<VariationQuestion> questions = variationQuestionMapper.selectList(
-                    new LambdaQueryWrapper<>());
-            Set<Long> allIds = new HashSet<>();
-            for (VariationQuestion q : questions) {
-                // 选择题已从学生端移除，不参与完成度统计
-                if ("CHOICE".equals(q.getType())) {
-                    continue;
-                }
-                allIds.add(q.getId());
+            List<VariationQuestion> fillQuestions = variationQuestionMapper.selectList(
+                    new LambdaQueryWrapper<VariationQuestion>()
+                            .eq(VariationQuestion::getType, "FILL"));
+            List<VariationQuestion> judgeQuestions = variationQuestionMapper.selectList(
+                    new LambdaQueryWrapper<VariationQuestion>()
+                            .eq(VariationQuestion::getType, "JUDGE"));
+
+            Set<Long> fillIds = new HashSet<>();
+            for (VariationQuestion q : fillQuestions) {
+                fillIds.add(q.getId());
             }
-            variationTotal = allIds.size();
+            Set<Long> judgeIds = new HashSet<>();
+            for (VariationQuestion q : judgeQuestions) {
+                judgeIds.add(q.getId());
+            }
+            fillTotal = fillIds.size();
+            judgeTotal = judgeIds.size();
 
             List<VariationAnswer> answers = variationAnswerMapper.selectList(
                     new LambdaQueryWrapper<VariationAnswer>()
                             .eq(VariationAnswer::getStudentId, me.getId()));
-            Set<Long> answeredIds = new HashSet<>();
+            Set<Long> answered = new HashSet<>();
             for (VariationAnswer a : answers) {
-                answeredIds.add(a.getQuestionId());
+                answered.add(a.getQuestionId());
             }
-            answeredIds.retainAll(allIds);
-            variationDone = answeredIds.size();
-            stepVariation = variationTotal > 0 && variationDone >= variationTotal;
+            for (Long id : answered) {
+                if (fillIds.contains(id)) {
+                    fillDone++;
+                }
+                if (judgeIds.contains(id)) {
+                    judgeDone++;
+                }
+            }
+
+            stepFill = fillTotal == 0 || fillDone >= fillTotal;
+            stepJudge = judgeTotal == 0 || judgeDone >= judgeTotal;
         }
 
-        int doneCount = (stepDistributive ? 1 : 0) + (stepEquation ? 1 : 0)
-                + (stepShelf ? 1 : 0) + (stepVariation ? 1 : 0);
+        int doneCount = (stepEquation ? 1 : 0) + (stepFill ? 1 : 0)
+                + (stepJudge ? 1 : 0) + (stepShelf ? 1 : 0);
 
         model.addAttribute("me", me);
-        model.addAttribute("stepDistributive", stepDistributive);
         model.addAttribute("stepEquation", stepEquation);
+        model.addAttribute("stepFill", stepFill);
+        model.addAttribute("stepJudge", stepJudge);
         model.addAttribute("stepShelf", stepShelf);
-        model.addAttribute("stepVariation", stepVariation);
-        model.addAttribute("variationTotal", variationTotal);
-        model.addAttribute("variationDone", variationDone);
+        model.addAttribute("fillTotal", fillTotal);
+        model.addAttribute("fillDone", fillDone);
+        model.addAttribute("judgeTotal", judgeTotal);
+        model.addAttribute("judgeDone", judgeDone);
         model.addAttribute("doneCount", doneCount);
         model.addAttribute("allDone", doneCount == 4);
 
-        // 顺序解锁：只有前一步完成后，下一步的「去练一练」才可点
+        // 顺序解锁：写一写 → 填一填 → 辨一辨 → 改一改
         model.addAttribute("unlocked1", true);
-        model.addAttribute("unlocked2", stepDistributive);
-        model.addAttribute("unlocked3", stepDistributive && stepEquation);
-        model.addAttribute("unlocked4", stepDistributive && stepEquation && stepVariation);
+        model.addAttribute("unlocked2", stepEquation);
+        model.addAttribute("unlocked3", stepEquation && stepFill);
+        model.addAttribute("unlocked4", stepEquation && stepFill && stepJudge);
         return "student/journey";
-    }
-
-    private long countDistributive(Long studentId) {
-        Long count = distributiveAnswerMapper.selectCount(
-                new LambdaQueryWrapper<DistributiveAnswer>()
-                        .eq(DistributiveAnswer::getStudentId, studentId));
-        return count == null ? 0L : count;
     }
 
     private long countEquation(Long studentId) {

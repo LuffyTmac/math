@@ -78,35 +78,49 @@
                 <div class="card-title">功能入口</div>
                 <div class="home-grid">
 
+                    <!-- 看图列式暂时下线，后续可能恢复
                     <a th:href="@{/distributive/admin/list}" class="home-card c1">
                         <div class="home-icon">🖼️</div>
                         <div>
                             <div class="home-title">看图列式</div>
-                            <div class="home-desc">查看学生提交的算式，归类整理</div>
                         </div>
                     </a>
+                    -->
 
-                    <a th:href="@{/equation/admin/board}" class="home-card c2">
+                    <a th:href="@{/equation/admin/board}" class="home-card c1">
                         <div class="home-icon">✍️</div>
                         <div>
-                            <div class="home-title">仿写等式</div>
-                            <div class="home-desc">学生仿写的等式看板</div>
+                            <div class="home-title">写一写</div>
                         </div>
                     </a>
 
-                    <a th:href="@{/variation/admin/board}" class="home-card c3">
-                        <div class="home-icon">🔁</div>
+                    <a th:href="@{/variation/admin/board(tab='FILL')}" class="home-card c2">
+                        <div class="home-icon">✏️</div>
                         <div>
-                            <div class="home-title">精准辨析</div>
-                            <div class="home-desc">填空题 / 判断题作答与答案分布</div>
+                            <div class="home-title">填一填</div>
                         </div>
                     </a>
 
+                    <a th:href="@{/variation/admin/board(tab='JUDGE')}" class="home-card c3">
+                        <div class="home-icon">✅</div>
+                        <div>
+                            <div class="home-title">辨一辨</div>
+                        </div>
+                    </a>
+
+                    <!-- 智慧改造暂时下线，后续可能恢复
                     <a th:href="@{/shelf-new/admin/board}" class="home-card c4">
                         <div class="home-icon">📚</div>
                         <div>
                             <div class="home-title">智慧改造</div>
-                            <div class="home-desc">A/B/C/D 组合选择汇总</div>
+                        </div>
+                    </a>
+                    -->
+
+                    <a th:href="@{/shelf/admin/list}" class="home-card c4">
+                        <div class="home-icon">📚</div>
+                        <div>
+                            <div class="home-title">改一改</div>
                         </div>
                     </a>
 
@@ -114,7 +128,6 @@
                         <div class="home-icon">👥</div>
                         <div>
                             <div class="home-title">学生管理</div>
-                            <div class="home-desc">学生账号与基本信息</div>
                         </div>
                     </a>
 

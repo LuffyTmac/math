@@ -894,3 +894,49 @@ button.is-submitting {
     padding: 5px 8px;
     font-size: 10.5px;
 }
+
+/* ---------- 学生端侧边栏字号 ---------- */
+.sidebar.sidebar-student .sidebar-logo {
+    font-size: 18px;
+}
+.sidebar.sidebar-student .menu-item {
+    font-size: 15px;
+}
+
+/* ---------- 顶部用户彩色头像 ---------- */
+.user-area .avatar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4A90E2, #9b6ef3);
+    border: 2px solid #fff;
+    box-shadow: 0 3px 10px rgba(74, 144, 226, .35);
+    font-size: 17px;
+    line-height: 1;
+    vertical-align: middle;
+}
+.user-area .who {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+/* 后台大屏适配：按屏幕宽度整体缩放 */
+body.admin-bigscreen { zoom: 1.15; }
+@media (min-width: 1600px) {
+    body.admin-bigscreen { zoom: 1.4; }
+}
+@media (min-width: 2200px) {
+    body.admin-bigscreen { zoom: 1.6; }
+}
+
+/* 精准辨析看板：顶部工具条 */
+.vb-toolbar {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 10px;
+}

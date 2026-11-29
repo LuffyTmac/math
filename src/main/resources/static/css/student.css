@@ -421,3 +421,72 @@
 .jstep.extra .jdesc {
     margin-top: 1px;
 }
+
+/* ---------- 我的旅程：整体放大 ---------- */
+.journey-content {
+    max-width: 1000px;
+    padding: 16px 20px 20px;
+}
+.journey-hero {
+    padding: 16px 22px;
+    margin-bottom: 14px;
+    border-radius: 20px;
+    gap: 20px;
+}
+.hero-emoji { font-size: 44px; }
+.journey-hero h1 { font-size: 24px; }
+.journey-hero p { font-size: 14px; }
+.hero-progress { padding: 10px 20px; font-size: 14px; }
+.hero-progress b { font-size: 28px; }
+
+.journey-timeline {
+    padding-left: 66px;
+    margin-top: 18px;
+}
+.journey-timeline::before {
+    left: 31px;
+    width: 5px;
+}
+.journey-timeline .jdot {
+    left: -68px;
+    width: 38px;
+    height: 38px;
+    top: 18px;
+    font-size: 15px;
+}
+.jstep { margin-bottom: 14px; }
+.jcard {
+    padding: 14px 18px;
+    border-radius: 16px;
+}
+.jcard-head { gap: 12px; }
+.jcard-head h2 { font-size: 20px; }
+.jemoji { font-size: 30px; }
+.jtag { font-size: 13px; padding: 4px 12px; }
+.jgo {
+    padding: 8px 18px;
+    font-size: 14px;
+}
+.jprogress { margin-top: 5px; font-size: 13.5px; }
+
+.journey-medal {
+    gap: 14px;
+    padding: 14px 20px;
+    margin-top: 14px;
+}
+.medal-emoji { font-size: 44px; }
+.medal-text b { font-size: 20px; }
+.medal-text span { font-size: 14px; }
+.journey-tip { margin-top: 10px; font-size: 13px; }
+
+
+/* 时间线竖线与步骤序号圆心对齐 */
+.journey-timeline::before {
+    left: 14.5px;
+    width: 5px;
+}
+
+/* 第一步序号与时间线顶部对齐 */
+.journey-timeline .jstep:first-child .jdot {
+    top: 12px;
+}

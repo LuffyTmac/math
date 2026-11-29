@@ -1,248 +1,313 @@
-        (function(){
-            const initEl = document.getElementById('shelfPage');
-            function initNum(name, fallback) {
-                const v = initEl ? parseInt(initEl.getAttribute('data-' + name), 10) : NaN;
-                return isNaN(v) ? fallback : v;
+(function () {
+    'use strict';
+
+    var page = document.getElementById('shelfPage');
+    function initNum(name, fallback) {
+        var v = page ? parseInt(page.getAttribute('data-' + name), 10) : NaN;
+        return isNaN(v) ? fallback : v;
+    }
+
+    var state = {
+        leftLayers: initNum('left-layers', 4),
+        leftBooks: initNum('left-books', 27),
+        rightLayers: initNum('right-layers', 6),
+        rightBooks: initNum('right-books', 23)
+    };
+
+    var editing = null;
+
+    // 页面初始层数/格数，取消调整时恢复
+    var initial = {
+        leftLayers: state.leftLayers,
+        leftBooks: state.leftBooks,
+        rightLayers: state.rightLayers,
+        rightBooks: state.rightBooks
+    };
+
+    var cards = {
+        left: document.getElementById('leftCard'),
+        right: document.getElementById('rightCard')
+    };
+    var editButtons = {
+        left: document.getElementById('leftEditBtn'),
+        right: document.getElementById('rightEditBtn')
+    };
+    var visuals = {
+        left: document.getElementById('leftShelfVisual'),
+        right: document.getElementById('rightShelfVisual')
+    };
+    var badges = {
+        left: document.getElementById('leftBadge'),
+        right: document.getElementById('rightBadge')
+    };
+    var controls = {
+        left: ['leftLayersMinus', 'leftLayersPlus', 'leftBooksMinus', 'leftBooksPlus'],
+        right: ['rightLayersMinus', 'rightLayersPlus', 'rightBooksMinus', 'rightBooksPlus']
+    };
+    var valueEls = {
+        leftLayers: document.getElementById('leftLayersVal'),
+        leftBooks: document.getElementById('leftBooksVal'),
+        rightLayers: document.getElementById('rightLayersVal'),
+        rightBooks: document.getElementById('rightBooksVal')
+    };
+
+    var submitBtn = document.getElementById('submitBtn');
+    var exprInput = document.getElementById('exprInput');
+    var exprPanel = document.getElementById('exprPanel');
+    var exprKeys = document.getElementById('exprKeys');
+    var exprDone = document.getElementById('exprDone');
+    var shelfModal = document.getElementById('shelfModal');
+    var shelfModalText = document.getElementById('shelfModalText');
+    var shelfModalIcon = document.getElementById('shelfModalIcon');
+    var shelfModalOk = document.getElementById('shelfModalOk');
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+
+    function renderShelf(side) {
+        var layers = side === 'left' ? state.leftLayers : state.rightLayers;
+        var cells = side === 'left' ? state.leftBooks : state.rightBooks;
+        var visual = visuals[side];
+        visual.innerHTML = '';
+        for (var layer = layers; layer >= 1; layer--) {
+            var row = document.createElement('div');
+            row.className = 'shelf-row';
+
+            var badge = document.createElement('span');
+            badge.className = 'layer-badge';
+            badge.textContent = '第' + layer + '层';
+
+            var books = document.createElement('div');
+            books.className = 'books-container';
+            for (var i = 0; i < cells; i++) {
+                var cell = document.createElement('i');
+                cell.className = 'cell';
+                books.appendChild(cell);
             }
 
-            const editButtons = {
-                left: document.getElementById('leftEditBtn'),
-                right: document.getElementById('rightEditBtn')
-            };
-            const controlCards = {
-                left: document.querySelector('.left-control'),
-                right: document.querySelector('.right-control')
-            };
-            const sideControls = {
-                left: ['leftLayersMinus', 'leftLayersPlus', 'leftBooksMinus', 'leftBooksPlus'],
-                right: ['rightLayersMinus', 'rightLayersPlus', 'rightBooksMinus', 'rightBooksPlus']
-            };
-            let editing = null;
+            row.appendChild(badge);
+            row.appendChild(books);
+            visual.appendChild(row);
+        }
+        badges[side].textContent = layers + ' 层 · 每层 ' + cells + ' 格';
+        valueEls[side + 'Layers'].textContent = layers;
+        valueEls[side + 'Books'].textContent = cells;
+    }
 
-            const state = {
-                leftLayers: initNum('left-layers', 4),
-                leftBooks: initNum('left-books', 27),
-                rightLayers: initNum('right-layers', 6),
-                rightBooks: initNum('right-books', 23)
-            };
+    function updateEditUI() {
+        ['left', 'right'].forEach(function (side) {
+            var isEditing = editing === side;
+            var isDimmed = editing !== null && !isEditing;
 
-            const LIMITS = {
-                layers: { min: 1, max: 10 },
-                books: { min: 1, max: 27 }
-            };
+            cards[side].classList.toggle('editing', isEditing);
+            cards[side].classList.toggle('dimmed', isDimmed);
 
-            const leftLayersVal = document.getElementById('leftLayersVal');
-            const leftBooksVal = document.getElementById('leftBooksVal');
-            const rightLayersVal = document.getElementById('rightLayersVal');
-            const rightBooksVal = document.getElementById('rightBooksVal');
+            editButtons[side].textContent = isEditing ? '✖ 取消' : '✏️ 我要调整';
+            editButtons[side].disabled = isDimmed;
 
-            const leftShelfVisual = document.getElementById('leftShelfVisual');
-            const rightShelfVisual = document.getElementById('rightShelfVisual');
-            const leftBadge = document.getElementById('leftBadge');
-            const rightBadge = document.getElementById('rightBadge');
-
-            const submitBtn = document.getElementById('submitBtn');
-            const toast = document.getElementById('toast');
-            let toastTimer = null;
-
-            function clamp(value, min, max) {
-                return Math.min(max, Math.max(min, value));
-            }
-
-            function updateEditingUI() {
-                ['left', 'right'].forEach(function (side) {
-                    const locked = editing !== null && editing !== side;
-                    const editable = editing === side;
-                    if (controlCards[side]) controlCards[side].classList.toggle('locked', !editable);
-                    sideControls[side].forEach(function (id) {
-                        const el = document.getElementById(id);
-                        if (el) el.disabled = !editable;
-                    });
-                    if (editButtons[side]) {
-                        editButtons[side].disabled = locked || editable;
-                        editButtons[side].textContent = editable ? '调整中' : '我要调整';
-                    }
-                });
-                updateButtons();
-            }
-
-            function chooseEdit(side) {
-                if (editing !== null) return;
-                editing = side;
-                updateEditingUI();
-            }
-
-            function updateButtons() {
-                document.getElementById('leftLayersMinus').disabled = state.leftLayers <= LIMITS.layers.min;
-                document.getElementById('leftLayersPlus').disabled = state.leftLayers >= LIMITS.layers.max;
-                document.getElementById('rightLayersMinus').disabled = state.rightLayers <= LIMITS.layers.min;
-                document.getElementById('rightLayersPlus').disabled = state.rightLayers >= LIMITS.layers.max;
-
-                document.getElementById('leftBooksMinus').disabled = state.leftBooks <= LIMITS.books.min;
-                document.getElementById('leftBooksPlus').disabled = state.leftBooks >= LIMITS.books.max;
-                document.getElementById('rightBooksMinus').disabled = state.rightBooks <= LIMITS.books.min;
-                document.getElementById('rightBooksPlus').disabled = state.rightBooks >= LIMITS.books.max;
-
-                // 只有被选中的书架可以调整
-                ['left', 'right'].forEach(function (side) {
-                    var editable = editing === side;
-                    sideControls[side].forEach(function (id) {
-                        var el = document.getElementById(id);
-                        if (el && !editable) el.disabled = true;
-                    });
-                });
-            }
-
-            function updateValueDisplays() {
-                leftLayersVal.textContent = state.leftLayers;
-                leftBooksVal.textContent = state.leftBooks;
-                rightLayersVal.textContent = state.rightLayers;
-                rightBooksVal.textContent = state.rightBooks;
-            }
-
-            function generateCellsHTML(cellCount) {
-                if (cellCount <= 0) return '<span class="empty-message">📭 这一层没有格子</span>';
-                let cellsHtml = '';
-                for (let i = 0; i < cellCount; i++) {
-                    cellsHtml += `<div class="cell" title="一个格子"></div>`;
-                }
-                return cellsHtml;
-            }
-
-            function renderShelf(container, layers, cellsPerLayer, badgeEl) {
-                container.innerHTML = '';
-                container.style.setProperty('--cells', cellsPerLayer);
-                // 从上往下渲染：层数增加时新的一层出现在最上面
-                for (let layer = layers; layer >= 1; layer--) {
-                    const rowDiv = document.createElement('div');
-                    rowDiv.className = 'shelf-row';
-
-                    // 层数标记
-                    const layerBadge = document.createElement('span');
-                    layerBadge.className = 'layer-badge';
-                    layerBadge.textContent = `第${layer}层`;
-
-                    const cellsContainer = document.createElement('div');
-                    cellsContainer.className = 'books-container';
-                    cellsContainer.innerHTML = generateCellsHTML(cellsPerLayer);
-
-                    rowDiv.appendChild(layerBadge);
-                    rowDiv.appendChild(cellsContainer);
-                    container.appendChild(rowDiv);
-                }
-                badgeEl.textContent = `${layers}层 · 每层${cellsPerLayer}格`;
-            }
-
-            function renderAll() {
-                updateValueDisplays();
-                updateButtons();
-                renderShelf(leftShelfVisual, state.leftLayers, state.leftBooks, leftBadge);
-                renderShelf(rightShelfVisual, state.rightLayers, state.rightBooks, rightBadge);
-            }
-
-            function setupStepper(buttonId, targetKey, delta) {
-                const btn = document.getElementById(buttonId);
-                btn.addEventListener('click', function() {
-                    const isLayers = targetKey.includes('Layers');
-                    const limit = isLayers ? LIMITS.layers : LIMITS.books;
-                    const newVal = clamp(state[targetKey] + delta, limit.min, limit.max);
-                    if (newVal !== state[targetKey]) {
-                        state[targetKey] = newVal;
-                        renderAll();
-                    }
-                });
-            }
-
-            function showToast(message, ok) {
-                toast.textContent = message;
-                toast.classList.toggle('ok', ok !== false);
-                toast.classList.toggle('bad', ok === false);
-                toast.classList.add('show');
-                if (toastTimer) clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 2400);
-            }
-
-            function csrfToken() {
-                const meta = document.querySelector('meta[name="_csrf"]');
-                return meta ? meta.getAttribute('content') : '';
-            }
-
-            function csrfHeader() {
-                const meta = document.querySelector('meta[name="_csrf_header"]');
-                return meta ? meta.getAttribute('content') : 'X-CSRF-TOKEN';
-            }
-
-            // 提交按钮：把左右书架配置保存到后台
-            submitBtn.addEventListener('click', function () {
-                if (submitBtn.disabled) return;
-                const oldLabel = submitBtn.textContent;
-                submitBtn.disabled = true;
-                submitBtn.classList.add('loading');
-                submitBtn.textContent = '提交中…';
-
-                const headers = { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' };
-                headers[csrfHeader()] = csrfToken();
-
-                let ctx = document.body.getAttribute('data-ctx') || '/';
-                if (ctx.charAt(ctx.length - 1) !== '/') ctx += '/';
-
-                const body = 'leftLayers=' + state.leftLayers
-                    + '&leftBooks=' + state.leftBooks
-                    + '&rightLayers=' + state.rightLayers
-                    + '&rightBooks=' + state.rightBooks;
-
-                fetch(ctx + 'learn/bookshelf/submit', {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                    headers: headers,
-                    body: body
-                }).then(function (resp) {
-                    return resp.json();
-                }).then(function (data) {
-                    if (data && data.success) {
-                        showToast(data.message || '✅ 配置已提交！', true);
-                        const countEl = document.getElementById('shelfCount');
-                        if (countEl) countEl.textContent = String((parseInt(countEl.textContent, 10) || 0) + 1);
-                        const latestEl = document.getElementById('shelfLatest');
-                        if (latestEl) {
-                            let detail = document.getElementById('shelfLatestDetail');
-                            if (!detail) {
-                                detail = document.createElement('span');
-                                detail.id = 'shelfLatestDetail';
-                                latestEl.appendChild(detail);
-                            }
-                            detail.textContent = ' · 最近一次：左 ' + state.leftLayers + '层×' + state.leftBooks
-                                + '格，右 ' + state.rightLayers + '层×' + state.rightBooks + '格';
-                        }
-                        setTimeout(function () {
-                            window.location.href = ctx + 'journey';
-                        }, 1200);
-                    } else {
-                        showToast((data && data.message) || '提交失败，再试一次吧～', false);
-                    }
-                }).catch(function () {
-                    showToast('提交没成功，检查一下网络再试试～', false);
-                }).finally(function () {
-                    submitBtn.disabled = false;
-                    submitBtn.classList.remove('loading');
-                    submitBtn.textContent = oldLabel;
-                });
+            controls[side].forEach(function (id) {
+                var btn = document.getElementById(id);
+                if (btn) btn.disabled = !isEditing;
             });
+            updateStepperLimits(side);
+        });
+    }
 
-            editButtons.left.addEventListener('click', function () { chooseEdit('left'); });
-            editButtons.right.addEventListener('click', function () { chooseEdit('right'); });
+    function updateStepperLimits(side) {
+        var isEditing = editing === side;
+        if (!isEditing) return;
+        document.getElementById(side + 'LayersMinus').disabled = (side === 'left' ? state.leftLayers : state.rightLayers) <= 1;
+        document.getElementById(side + 'BooksMinus').disabled = (side === 'left' ? state.leftBooks : state.rightBooks) <= 1;
+        document.getElementById(side + 'LayersPlus').disabled = false;
+        document.getElementById(side + 'BooksPlus').disabled = false;
+    }
 
-            setupStepper('leftLayersMinus', 'leftLayers', -1);
-            setupStepper('leftLayersPlus', 'leftLayers', 1);
-            setupStepper('leftBooksMinus', 'leftBooks', -1);
-            setupStepper('leftBooksPlus', 'leftBooks', 1);
-            setupStepper('rightLayersMinus', 'rightLayers', -1);
-            setupStepper('rightLayersPlus', 'rightLayers', 1);
-            setupStepper('rightBooksMinus', 'rightBooks', -1);
-            setupStepper('rightBooksPlus', 'rightBooks', 1);
+    function renderAll() {
+        renderShelf('left');
+        renderShelf('right');
+        updateEditUI();
+    }
 
-            renderAll();
-            updateEditingUI();
-        })();
+    function chooseEdit(side) {
+        if (editing === side) {
+            // 取消：恢复这个书架最初的层数和格数
+            state[side + 'Layers'] = initial[side + 'Layers'];
+            state[side + 'Books'] = initial[side + 'Books'];
+            editing = null;
+            renderShelf(side);
+        } else {
+            editing = side;
+        }
+        updateEditUI();
+    }
+
+    editButtons.left.addEventListener('click', function () { chooseEdit('left'); });
+    editButtons.right.addEventListener('click', function () { chooseEdit('right'); });
+
+    function setupStepper(buttonId, key, delta) {
+        document.getElementById(buttonId).addEventListener('click', function () {
+            var side = key.indexOf('left') === 0 ? 'left' : 'right';
+            if (editing !== side) return;
+            var min = key.indexOf('Layers') >= 0 ? 1 : 1;
+            var next = state[key] + delta;
+            if (next < min) next = min;
+            if (next !== state[key]) {
+                state[key] = next;
+                renderShelf(side);
+                updateStepperLimits(side);
+                updateEditUI();
+            }
+        });
+    }
+
+    setupStepper('leftLayersMinus', 'leftLayers', -1);
+    setupStepper('leftLayersPlus', 'leftLayers', 1);
+    setupStepper('leftBooksMinus', 'leftBooks', -1);
+    setupStepper('leftBooksPlus', 'leftBooks', 1);
+    setupStepper('rightLayersMinus', 'rightLayers', -1);
+    setupStepper('rightLayersPlus', 'rightLayers', 1);
+    setupStepper('rightBooksMinus', 'rightBooks', -1);
+    setupStepper('rightBooksPlus', 'rightBooks', 1);
+
+    function showToast(message, ok) {
+        toast.textContent = message;
+        toast.classList.toggle('bad', ok === false);
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+    }
+
+    function csrfToken() {
+        var meta = document.querySelector('meta[name="_csrf"]');
+        return meta ? meta.getAttribute('content') : '';
+    }
+
+    function csrfHeader() {
+        var meta = document.querySelector('meta[name="_csrf_header"]');
+        return meta ? meta.getAttribute('content') : 'X-CSRF-TOKEN';
+    }
+
+    function openExprPanel() {
+        exprPanel.hidden = false;
+        // 等面板渲染后自动滚动，连面板下方提示一起完整露出
+        setTimeout(function () {
+            var hint = document.querySelector('.expr-hint');
+            var target = hint || exprPanel;
+            var rect = target.getBoundingClientRect();
+            var bottom = rect.bottom + window.pageYOffset + 18;
+            var overflow = bottom - (window.pageYOffset + window.innerHeight);
+            if (overflow > 0) {
+                try {
+                    window.scrollTo({
+                        top: window.pageYOffset + overflow,
+                        behavior: 'smooth'
+                    });
+                } catch (e) {
+                    window.scrollTo(0, window.pageYOffset + overflow);
+                }
+            }
+        }, 80);
+    }
+
+    function hideExprPanel() {
+        exprPanel.hidden = true;
+    }
+
+    function openShelfModal(text, icon, okText) {
+        shelfModalText.textContent = text;
+        if (shelfModalIcon) shelfModalIcon.textContent = icon || '✏️';
+        if (shelfModalOk) shelfModalOk.textContent = okText || '知道啦';
+        shelfModal.classList.add('open');
+        shelfModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeShelfModal() {
+        shelfModal.classList.remove('open');
+        shelfModal.setAttribute('aria-hidden', 'true');
+    }
+
+    exprInput.addEventListener('click', openExprPanel);
+    exprInput.addEventListener('focus', openExprPanel);
+
+    if (exprDone) exprDone.addEventListener('click', hideExprPanel);
+
+    if (exprKeys) {
+        exprKeys.addEventListener('click', function (e) {
+            var btn = e.target.closest ? e.target.closest('button') : null;
+            if (!btn) return;
+            var key = btn.getAttribute('data-key');
+            var action = btn.getAttribute('data-action');
+            if (action === 'clear') {
+                exprInput.value = '';
+            } else if (action === 'back') {
+                exprInput.value = exprInput.value.slice(0, -1);
+            } else if (key) {
+                if (exprInput.value.length < 500) {
+                    exprInput.value += key;
+                }
+            }
+            exprInput.focus();
+        });
+    }
+
+    if (shelfModalOk) shelfModalOk.addEventListener('click', closeShelfModal);
+    if (shelfModal) {
+        shelfModal.addEventListener('click', function (e) {
+            if (e.target === shelfModal) closeShelfModal();
+        });
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && shelfModal.classList.contains('open')) closeShelfModal();
+    });
+
+    submitBtn.addEventListener('click', function () {
+        if (submitBtn.disabled) return;
+        var expression = exprInput.value.replace(/\s+/g, '').trim();
+        if (!expression) {
+            openShelfModal('先写出你的算式再提交吧～');
+            return;
+        }
+
+        var oldLabel = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = '提交中…';
+
+        var headers = { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' };
+        headers[csrfHeader()] = csrfToken();
+
+        var ctx = document.body.getAttribute('data-ctx') || '/';
+        if (ctx.charAt(ctx.length - 1) !== '/') ctx += '/';
+
+        var body = 'leftLayers=' + state.leftLayers
+            + '&leftBooks=' + state.leftBooks
+            + '&rightLayers=' + state.rightLayers
+            + '&rightBooks=' + state.rightBooks
+            + '&expression=' + encodeURIComponent(expression);
+
+        fetch(ctx + 'learn/bookshelf/submit', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: headers,
+            body: body
+        }).then(function (resp) {
+            return resp.json();
+        }).then(function (data) {
+            if (data && data.success) {
+                hideExprPanel();
+                // 与其他页面一致：成功提示显示在屏幕正中间
+                openShelfModal('提交成功！', '🎉', '完成');
+                setTimeout(function () {
+                    window.location.href = ctx + 'journey';
+                }, 1600);
+            } else {
+                showToast((data && data.message) || '提交失败，再试一次吧～', false);
+            }
+        }).catch(function () {
+            showToast('提交失败，检查一下网络再试试吧～', false);
+        }).finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = oldLabel;
+        });
+    });
+
+    renderAll();
+})();

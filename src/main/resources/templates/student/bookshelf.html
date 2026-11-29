@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no"/>
     <meta name="_csrf" th:content="${_csrf.token}"/>
     <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
-    <title>智慧改造 - 数学乐园</title>
+    <title>改一改 - 数学乐园</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}"/>
     <link rel="stylesheet" th:href="@{/css/shelf.css}"/>
 </head>
@@ -14,79 +14,121 @@
 <div class="layout">
     <nav th:replace="layout/common :: sidebar('bookshelf')"></nav>
     <div class="main">
-        <header th:replace="layout/common :: header('智慧改造')"></header>
+        <header th:replace="layout/common :: header('改一改')"></header>
 
         <div class="content shelf-content">
             <div class="shelf-page" id="shelfPage"
                  data-left-layers="4" data-left-books="27"
                  data-right-layers="6" data-right-books="23">
-                <div class="main-container">
-                    <div class="columns-wrapper">
-                        <!-- 左列：控制 + 书架（浅暖木色） -->
-                        <div class="column">
-                            <div class="control-card left-control">
-                                <div class="stepper">
-                                    <span class="stepper-label">书架层数</span>
-                                    <button class="btn-step" id="leftLayersMinus" aria-label="左书架层数减一">−</button>
-                                    <span class="value-display" id="leftLayersVal">4</span>
-                                    <button class="btn-step" id="leftLayersPlus" aria-label="左书架层数加一">+</button>
-                                </div>
-                                <div class="stepper">
-                                    <span class="stepper-label">每层格子</span>
-                                    <button class="btn-step" id="leftBooksMinus" aria-label="左书架每层书本减一">−</button>
-                                    <span class="value-display" id="leftBooksVal">27</span>
-                                    <button class="btn-step" id="leftBooksPlus" aria-label="左书架每层书本加一">+</button>
-                                </div>
+
+                <div class="shelf-grid">
+
+                    <!-- 左书架 -->
+                    <section class="shelf-card left-shelf" id="leftCard">
+                        <div class="shelf-card-head">
+                            <div class="shelf-title">
+                                <span class="shelf-emoji">📚</span>
+                                <h2>左书架</h2>
                             </div>
-                            <div class="shelf-card left-shelf">
-                                <div class="shelf-header">
-                                    <h2>📖 左书架</h2>
-                                    <button type="button" class="edit-toggle" id="leftEditBtn">我要调整</button>
-                                    <span class="badge" id="leftBadge">4层 · 每层27格</span>
-                                </div>
-                                <div class="shelf-visual" id="leftShelfVisual"></div>
+                            <span class="shelf-badge" id="leftBadge">4 层 · 每层 27 格</span>
+                            <button type="button" class="edit-toggle" id="leftEditBtn">✏️ 我要调整</button>
+                        </div>
+                        <div class="shelf-visual" id="leftShelfVisual"></div>
+                        <div class="shelf-controls">
+                            <div class="stepper">
+                                <span class="stepper-label">层数</span>
+                                <button type="button" class="btn-step" id="leftLayersMinus">−</button>
+                                <span class="value-display" id="leftLayersVal">4</span>
+                                <button type="button" class="btn-step" id="leftLayersPlus">+</button>
+                            </div>
+                            <div class="stepper">
+                                <span class="stepper-label">每层格数</span>
+                                <button type="button" class="btn-step" id="leftBooksMinus">−</button>
+                                <span class="value-display" id="leftBooksVal">27</span>
+                                <button type="button" class="btn-step" id="leftBooksPlus">+</button>
                             </div>
                         </div>
+                    </section>
 
-                        <!-- 右列：控制 + 书架（深暖木色） -->
-                        <div class="column">
-                            <div class="control-card right-control">
-                                <div class="stepper">
-                                    <span class="stepper-label">书架层数</span>
-                                    <button class="btn-step" id="rightLayersMinus" aria-label="右书架层数减一">−</button>
-                                    <span class="value-display" id="rightLayersVal">6</span>
-                                    <button class="btn-step" id="rightLayersPlus" aria-label="右书架层数加一">+</button>
-                                </div>
-                                <div class="stepper">
-                                    <span class="stepper-label">每层格子</span>
-                                    <button class="btn-step" id="rightBooksMinus" aria-label="右书架每层书本减一">−</button>
-                                    <span class="value-display" id="rightBooksVal">23</span>
-                                    <button class="btn-step" id="rightBooksPlus" aria-label="右书架每层书本加一">+</button>
-                                </div>
+                    <!-- 右书架 -->
+                    <section class="shelf-card right-shelf" id="rightCard">
+                        <div class="shelf-card-head">
+                            <div class="shelf-title">
+                                <span class="shelf-emoji">📚</span>
+                                <h2>右书架</h2>
                             </div>
-                            <div class="shelf-card right-shelf">
-                                <div class="shelf-header">
-                                    <h2>📖 右书架</h2>
-                                    <button type="button" class="edit-toggle" id="rightEditBtn">我要调整</button>
-                                    <span class="badge" id="rightBadge">6层 · 每层23格</span>
-                                </div>
-                                <div class="shelf-visual" id="rightShelfVisual"></div>
+                            <span class="shelf-badge" id="rightBadge">6 层 · 每层 23 格</span>
+                            <button type="button" class="edit-toggle" id="rightEditBtn">✏️ 我要调整</button>
+                        </div>
+                        <div class="shelf-visual" id="rightShelfVisual"></div>
+                        <div class="shelf-controls">
+                            <div class="stepper">
+                                <span class="stepper-label">层数</span>
+                                <button type="button" class="btn-step" id="rightLayersMinus">−</button>
+                                <span class="value-display" id="rightLayersVal">6</span>
+                                <button type="button" class="btn-step" id="rightLayersPlus">+</button>
+                            </div>
+                            <div class="stepper">
+                                <span class="stepper-label">每层格数</span>
+                                <button type="button" class="btn-step" id="rightBooksMinus">−</button>
+                                <span class="value-display" id="rightBooksVal">23</span>
+                                <button type="button" class="btn-step" id="rightBooksPlus">+</button>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- 提交按钮：两列正下方居中 -->
-                    <div class="submit-area">
-                        <button class="btn-submit" id="submitBtn">提 交</button>
-                    </div>
-
-                    <p class="shelf-latest" id="shelfLatest">
-                        已提交 <b id="shelfCount" th:text="${submitCount}">0</b> 次
-                    </p>
+                    </section>
                 </div>
 
-                <!-- 轻提示 -->
-                <div class="toast" id="toast"></div>
+                <!-- 算式 + 提交 -->
+                <div class="expr-card">
+                    <label class="expr-label" for="exprInput">根据调整后的书架组合情况，写出对应的算式</label>
+                    <div class="expr-row">
+                        <input type="text" id="exprInput" class="expr-input"
+                               autocomplete="off" readonly/>
+                        <button type="button" class="btn-submit" id="submitBtn">提交</button>
+                    </div>
+
+                    <!-- 自定义算式输入面板 -->
+                    <div class="expr-panel" id="exprPanel" hidden>
+                        <div class="expr-panel-head">
+                            <span>输入算式</span>
+                            <button type="button" class="expr-panel-done" id="exprDone">收起面板</button>
+                        </div>
+                        <div class="expr-keys" id="exprKeys">
+                            <button type="button" class="expr-key" data-key="1">1</button>
+                            <button type="button" class="expr-key" data-key="2">2</button>
+                            <button type="button" class="expr-key" data-key="3">3</button>
+                            <button type="button" class="expr-key" data-key="4">4</button>
+                            <button type="button" class="expr-key" data-key="5">5</button>
+                            <button type="button" class="expr-key" data-key="6">6</button>
+                            <button type="button" class="expr-key" data-key="7">7</button>
+                            <button type="button" class="expr-key" data-key="8">8</button>
+                            <button type="button" class="expr-key" data-key="9">9</button>
+                            <button type="button" class="expr-key" data-key="0">0</button>
+                            <button type="button" class="expr-key op" data-key="×">×</button>
+                            <button type="button" class="expr-key op" data-key="+">+</button>
+                            <button type="button" class="expr-key op" data-key="−">−</button>
+                            <button type="button" class="expr-key op" data-key="=">=</button>
+                            <button type="button" class="expr-key op" data-key="(">(</button>
+                            <button type="button" class="expr-key op" data-key=")">)</button>
+                            <button type="button" class="expr-key fn" data-action="back">⌫</button>
+                            <button type="button" class="expr-key fn" data-action="clear">清空</button>
+                        </div>
+                    </div>
+
+                    <p class="expr-hint">先调整书架，再写出算式，最后提交～</p>
+                </div>
+
+            </div>
+
+            <div class="toast" id="toast"></div>
+
+            <!-- 友好提示弹框 -->
+            <div class="shelf-modal-mask" id="shelfModal" aria-hidden="true">
+                <div class="shelf-modal-box" role="dialog" aria-modal="true">
+                    <div class="shelf-modal-icon" id="shelfModalIcon">✏️</div>
+                    <p class="shelf-modal-text" id="shelfModalText">先写出你的算式再提交吧～</p>
+                    <button type="button" class="shelf-modal-ok" id="shelfModalOk">知道啦</button>
+                </div>
             </div>
         </div>
     </div>

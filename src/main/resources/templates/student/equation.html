@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="_csrf" th:content="${_csrf.token}"/>
     <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
-    <title>自定义等式 - 数学乐园</title>
+    <title>写一写 - 数学乐园</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}"/>
     <link rel="stylesheet" th:href="@{/css/student.css}"/>
     <link rel="stylesheet" th:href="@{/css/equation.css}"/>
@@ -15,7 +15,7 @@
 <div class="layout">
     <nav th:replace="layout/common :: sidebar('equation')"></nav>
     <div class="main">
-        <header th:replace="layout/common :: header('自定义等式')"></header>
+        <header th:replace="layout/common :: header('写一写')"></header>
 
         <div class="content eq-content">
 
@@ -64,13 +64,11 @@
             </section>
 
             <section class="eq-history eq-history-card">
-                <h2>我交过的等式 <span class="eq-count" id="eqCount"
+                <h2>我提交过的算式 <span class="eq-count" id="eqCount"
                         th:text="${recent != null ? recent.size() : 0}">0</span></h2>
                 <div class="eq-list-wrap">
                     <ul class="eq-list" id="eqList">
-                        <li class="eq-item" th:each="a : ${recent}"
-                            th:classappend="${a.correct == 1} ? 'ok' : 'bad'">
-                            <span class="eq-mark" th:text="${a.correct == 1} ? '✓' : '✗'">✓</span>
+                        <li class="eq-item" th:each="a : ${recent}">
                             <span class="eq-expr" th:text="${a.expression}">3×(4+5)=3×4+3×5</span>
                         </li>
                     </ul>

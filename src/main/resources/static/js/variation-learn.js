@@ -53,9 +53,22 @@
     var kpClose = document.getElementById('kpClose');
     var activeInput = null;
 
-    function openKeypad(input) {
+    function setActiveInput(input) {
+        document.querySelectorAll('.blank.active').forEach(function (b) {
+            b.classList.remove('active');
+        });
         activeInput = input;
-        if (kpDisplay) kpDisplay.textContent = input.value || '—';
+        if (input) {
+            input.classList.add('active');
+            try {
+                input.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            } catch (e) { /* 忽略 */ }
+        }
+        if (kpDisplay) kpDisplay.textContent = (input && input.value) ? input.value : '';
+    }
+
+    function openKeypad(input) {
+        setActiveInput(input);
         if (kpMask) {
             kpMask.classList.add('open');
             kpMask.setAttribute('aria-hidden', 'false');
@@ -69,6 +82,9 @@
             kpMask.setAttribute('aria-hidden', 'true');
         }
         document.body.classList.remove('keypad-open');
+        document.querySelectorAll('.blank.active').forEach(function (b) {
+            b.classList.remove('active');
+        });
         activeInput = null;
     }
     function activeCardInputs() {
@@ -132,12 +148,10 @@
                 }
             }
             if (next) {
-                activeInput = next;
-                if (next.scrollIntoView) {
-                    try { next.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* 忽略 */ }
-                }
+                setActiveInput(next);
+            } else if (kpDisplay) {
+                kpDisplay.textContent = activeInput && activeInput.value ? activeInput.value : '';
             }
-            if (kpDisplay) kpDisplay.textContent = activeInput && activeInput.value ? activeInput.value : '—';
             updateKpAction();
             return;
         }
@@ -147,6 +161,8 @@
     }
 
     if (kpClose) kpClose.addEventListener('click', handleKpAction);
+    var kpDismiss = document.getElementById('kpDismiss');
+    if (kpDismiss) kpDismiss.addEventListener('click', closeKeypad);
     if (kpMask) {
         kpMask.addEventListener('click', function (e) {
             if (e.target === kpMask) closeKeypad();
@@ -167,7 +183,7 @@
             } else if (activeInput.value.length < 6) {
                 activeInput.value += key;
             }
-            if (kpDisplay) kpDisplay.textContent = activeInput.value || '—';
+            if (kpDisplay) kpDisplay.textContent = activeInput.value || '';
             updateKpAction();
         });
     }
@@ -218,6 +234,15 @@
             switchTab(tab.getAttribute('data-tab'));
         });
     });
+    // 支持从旅程直接打开「辨一辨」
+    try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('tab') === 'JUDGE' && judgeTab
+                && judgeTab.getAttribute('data-locked') !== 'true') {
+            switchTab('JUDGE');
+        }
+    } catch (e) { /* 忽略 */ }
+
     if (judgePanel) {
         judgePanel.addEventListener('click', function () {
             if (judgePanel.classList.contains('locked')) {

@@ -54,16 +54,21 @@
                 <span class="mi">📚</span> 悬赏管理
             </a>
             -->
-            <!-- 看图列式看板：ADMIN + TEACHER 可见 -->
+            <!-- 看图列式题目管理暂时隐藏，后续可能恢复
             <a th:href="@{/distributive/admin/manage}" class="menu-item" th:classappend="${active == 'distributive-admin'} ? 'active' : ''">
                 <span class="mi">🖼️</span> 看图列式题目管理
             </a>
+            -->
+            <!-- 精准辨析题目管理暂时隐藏，后期需要再打开
             <a th:href="@{/variation/admin/list}" class="menu-item" th:classappend="${active == 'variation-admin'} ? 'active' : ''">
                 <span class="mi">🔁</span> 精准辨析题目管理
             </a>
+            -->
+            <!-- 自定义书架管理暂时隐藏，从首页「改一改」进入
             <a th:href="@{/shelf/admin/list}" class="menu-item" th:classappend="${active == 'shelf-admin'} ? 'active' : ''">
                 <span class="mi">📚</span> 自定义书架管理
             </a>
+            -->
         </li>
     </ul>
     <!-- 侧边栏底部：当前用户角色标识（管理员/教师/学生 区分一目了然） -->
@@ -112,7 +117,7 @@
         <div class="breadcrumb" th:text="${title}">标题</div>
     </div>
     <div class="user-area">
-        <span sec:authorize="isAuthenticated()" class="who">👤 <span sec:authentication="name">用户</span></span>
+        <span sec:authorize="isAuthenticated()" class="who"><span class="avatar-icon">🧑‍🎓</span> <span sec:authentication="name">用户</span></span>
         <form sec:authorize="hasAnyRole('ADMIN','TEACHER')" th:action="@{/logout}" method="post" class="logout-form">
             <button type="submit" class="logout-btn">退出</button>
         </form>
@@ -132,6 +137,9 @@
         (function () {
             if (document.querySelector('.sidebar-student')) {
                 document.body.classList.add('student-mode');
+            } else if (!document.body.classList.contains('board-immersive')) {
+                // 后台面向教室大屏：整体放大字号与控件
+                document.body.classList.add('admin-bigscreen');
             }
             try {
                 if (localStorage.getItem('math-sidebar-collapsed') === '1') {

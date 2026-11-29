@@ -4,90 +4,84 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>自定义书架 - 数学乐园</title>
+    <title>改一改 · 学生书架提交</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}"/>
-    <link rel="stylesheet" th:href="@{/css/shelf-admin.css}"/>
+    <link rel="stylesheet" th:href="@{/css/shelf.css}"/>
+    <link rel="stylesheet" th:href="@{/css/shelf-board-admin.css}"/>
 </head>
-<body>
+<body class="sidebar-collapsed board-immersive">
 <div class="layout">
     <nav th:replace="layout/common :: sidebar('shelf-admin')"></nav>
     <div class="main">
-        <header th:replace="layout/common :: header('自定义书架 · 学生提交')"></header>
+        <header th:replace="layout/common :: header('改一改 · 学生书架提交')"></header>
 
-        <div class="content shelf-admin">
-            <div class="shelf-admin-head">
-                <h2>学生书架提交 <span class="shelf-total" th:text="${total}">0</span></h2>
-                <span class="shelf-tip">点击书架可放大查看</span>
+        <div class="content sa-page">
+
+            <div class="sa-toolbar">
+                <a class="sa-back" th:href="@{/index}">🏠 返回首页</a>
+                <span class="sa-toolbar-title">改一改 · 学生书架提交</span>
+                <span class="sa-total">共 <b th:text="${total}">0</b> 条</span>
             </div>
 
-            <div class="shelf-grid">
-                <article class="shelf-item" th:each="s : ${rows}"
-                         th:attr="data-student=${s.studentName},
-                                  data-config=${'左 ' + s.leftLayers + ' 层 × 每层 ' + s.leftBooks + ' 格　右 ' + s.rightLayers + ' 层 × 每层 ' + s.rightBooks + ' 格'}">
-                    <div class="shelf-item-head">
-                        <div class="shelf-student">
-                            <span class="shelf-avatar">👤</span>
-                            <b th:text="${s.studentName}">学生</b>
+            <div class="sa-lanes">
+                <section class="sa-lane" th:each="lane : ${lanes}">
+                    <header class="sa-lane-head">
+                        <div class="sa-lane-title">
+                            <small th:text="${lane.config}">组合</small>
                         </div>
-                        <span class="shelf-time" th:text="${s.time}">2026-11-27</span>
-                    </div>
+                        <span class="sa-lane-count" th:text="${lane.count}">0</span>
+                    </header>
 
-                    <div class="shelf-config">
-                        左 <b th:text="${s.leftLayers}">3</b>层×<b th:text="${s.leftBooks}">27</b>格
-                        <span class="dot">·</span>
-                        右 <b th:text="${s.rightLayers}">3</b>层×<b th:text="${s.rightBooks}">23</b>格
-                    </div>
+                    <div class="sa-lane-body">
+                        <article class="sa-card" th:each="a : ${lane.items}"
+                                 th:attr="data-ll=${a.leftLayers},
+                                          data-lb=${a.leftBooks},
+                                          data-rl=${a.rightLayers},
+                                          data-rb=${a.rightBooks},
+                                          data-expr=${a.expression},
+                                          data-name=${a.studentName},
+                                          data-time=${a.createTime != null ? #temporals.format(a.createTime, 'MM-dd HH:mm') : ''}">
+                            <div class="sa-card-top">
+                                <b th:text="${a.studentName != null ? a.studentName : '学生'}">学生</b>
+                                <span th:text="${a.createTime != null ? #temporals.format(a.createTime, 'MM-dd HH:mm') : ''}">时间</span>
+                            </div>
 
-                    <div class="ms-shelf">
-                        <div class="ms-side">
-                            <div class="ms-row" th:each="l : ${#numbers.sequence(s.leftLayers, 1)}">
-                                <span class="ms-layer" th:text="${l}">1</span>
-                                <div class="ms-books" th:style="'--cells:' + ${s.leftShow}">
-                                    <i class="ms-book" th:each="j : ${#numbers.sequence(1, s.leftShow)}"></i>
-                                    <span class="ms-more" th:if="${s.leftMore > 0}" th:text="'+' + ${s.leftMore}">+0</span>
+                            <div class="sa-shelves">
+                                <div class="sa-shelf">
+                                    <div class="sa-shelf-visual sa-left"></div>
+                                    <span class="sa-side-label">左</span>
+                                </div>
+                                <div class="sa-shelf">
+                                    <div class="sa-shelf-visual sa-right"></div>
+                                    <span class="sa-side-label">右</span>
                                 </div>
                             </div>
-                        </div>
-                        <div class="ms-side right">
-                            <div class="ms-row" th:each="l : ${#numbers.sequence(s.rightLayers, 1)}">
-                                <span class="ms-layer" th:text="${l}">1</span>
-                                <div class="ms-books" th:style="'--cells:' + ${s.rightShow}">
-                                    <i class="ms-book" th:each="j : ${#numbers.sequence(1, s.rightShow)}"></i>
-                                    <span class="ms-more" th:if="${s.rightMore > 0}" th:text="'+' + ${s.rightMore}">+0</span>
-                                </div>
-                            </div>
-                        </div>
+
+                            <p class="sa-expr" th:text="${a.expression != null and !a.expression.isEmpty() ? a.expression : '未填写算式'}">算式</p>
+                        </article>
+
+                        <p class="sa-empty" th:if="${lane.count == 0}">暂无数据</p>
                     </div>
-                </article>
+                </section>
             </div>
 
-            <p class="shelf-empty" th:if="${rows == null or rows.isEmpty()}">
-                还没有学生提交书架～
-            </p>
-
-            <div class="shelf-pager" th:if="${pages > 1}">
-                <a th:if="${hasPrev}" class="shelf-page-btn" th:href="@{/shelf/admin/list(page=${page - 1})}">上一页</a>
-                <span class="shelf-page-info">第 <b th:text="${page}">1</b> / <b th:text="${pages}">1</b> 页</span>
-                <a th:if="${hasNext}" class="shelf-page-btn" th:href="@{/shelf/admin/list(page=${page + 1})}">下一页</a>
-            </div>
         </div>
     </div>
 </div>
 
 <!-- 放大查看 -->
-<div class="shelf-modal-mask" id="shelfModal" aria-hidden="true">
-    <div class="shelf-modal" role="dialog" aria-modal="true">
-        <div class="shelf-modal-head">
-            <div class="shelf-modal-title">
-                <b id="shelfModalName">学生</b>
-                <span id="shelfModalConfig"></span>
-            </div>
-            <button type="button" class="shelf-modal-close" id="shelfModalClose">✕</button>
+<div class="sa-modal-mask" id="saModal" aria-hidden="true">
+    <div class="sa-modal" role="dialog" aria-modal="true">
+        <button type="button" class="sa-modal-close" id="saModalClose">✕</button>
+        <div class="sa-modal-head">
+            <b id="saModalName">学生</b>
+            <span id="saModalConfig"></span>
         </div>
-        <div class="shelf-modal-body" id="shelfModalBody"></div>
+        <div class="sa-modal-shelves" id="saModalShelves"></div>
+        <p class="sa-modal-expr" id="saModalExpr"></p>
     </div>
 </div>
 
-<script th:src="@{/js/shelf-admin.js}"></script>
+<script th:src="@{/js/shelf-admin-board.js}"></script>
 </body>
 </html>

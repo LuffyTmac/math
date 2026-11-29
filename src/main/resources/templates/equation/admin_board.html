@@ -18,10 +18,11 @@
             <div class="eq-board-card">
                 <div class="eq-board-head">
                     <div class="eq-board-left">
+                        <a th:href="@{/index}" class="eq-board-back">🏠 返回首页</a>
                         <button type="button" class="eq-board-btn" id="btnOrganize">🧩 开始整理</button>
+                        <button type="button" class="eq-board-btn gen" id="btnGenerate">✨ 等式生成</button>
                         <span class="eq-board-count-text">共 <b class="eq-board-count" id="eqTotal" th:text="${total}">0</b> 条等式</span>
                     </div>
-                    <a th:href="@{/index}" class="eq-board-back">🏠 返回首页</a>
                 </div>
 
                 <div class="eq-board-stage" id="stage" th:attr="data-max-id=${maxId}">

@@ -1212,3 +1212,73 @@
 @media (min-width: 760px) {
     body.keypad-open .var-learn { padding-right: 316px; }
 }
+
+/* 当前正在填写的空格高亮 */
+.blank.active {
+    border-color: #e8823f !important;
+    background: #fff8ef !important;
+    box-shadow: 0 0 0 3px rgba(232, 130, 63, .22);
+}
+
+/* 填一填 / 辨一辨 模式说明条 */
+.var-intro {
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: #f2f8ff;
+    border: 1px solid #cfe4ff;
+    color: #2f6fb5;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+.var-intro.judge {
+    background: #fff7ef;
+    border-color: #ffe0c7;
+    color: #c9662a;
+}
+
+/* 键盘底部关闭按钮 */
+.kp-dismiss {
+    width: 100%;
+    height: 42px;
+    margin-top: 10px;
+    border: 1px solid #dbe6f4;
+    border-radius: 12px;
+    background: #f4f7fb;
+    color: #5b6c80;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.kp-dismiss:hover { background: #eaf1fa; }
+
+/* 填一填 / 辨一辨：题目字号加大一号并加粗 */
+.fill-line,
+.judge-line {
+    font-size: 19px;
+    font-weight: 700;
+}
+.judge-btn {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* 填一填 / 辨一辨：题目再加大两号并加粗 */
+.fill-line,
+.judge-line {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* 辨一辨提示里的对错符号 */
+.var-intro .sym-ok {
+    color: #2e9e5b;
+    font-weight: 900;
+    font-size: 1.15em;
+}
+.var-intro .sym-bad {
+    color: #d9534f;
+    font-weight: 900;
+    font-size: 1.15em;
+}

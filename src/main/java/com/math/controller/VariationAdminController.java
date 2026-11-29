@@ -116,7 +116,9 @@ public class VariationAdminController {
 
     /** 精准辨析看板：填空 / 判断两栏，展示作答与答案分布 */
     @GetMapping("/board")
-    public String board(Model model) {
+    public String board(@RequestParam(value = "tab", required = false, defaultValue = "FILL") String tab,
+                        Model model) {
+        boolean judgeMode = "JUDGE".equalsIgnoreCase(tab);
         List<VariationQuestion> fill = questionMapper.selectList(
                 new LambdaQueryWrapper<VariationQuestion>()
                         .eq(VariationQuestion::getType, "FILL")
@@ -128,6 +130,8 @@ public class VariationAdminController {
                         .orderByAsc(VariationQuestion::getSortOrder)
                         .orderByDesc(VariationQuestion::getId));
 
+        model.addAttribute("mode", judgeMode ? "JUDGE" : "FILL");
+        model.addAttribute("pageTitle", judgeMode ? "辨一辨 · 作答看板" : "填一填 · 作答看板");
         model.addAttribute("fillRows", buildBoardRows(fill));
         model.addAttribute("judgeRows", buildBoardRows(judge));
         return "variation/admin_board";

@@ -52,7 +52,8 @@ public class VariationStudentController {
     private ObjectMapper objectMapper;
 
     @GetMapping("/learn")
-    public String learn(Model model, Principal principal) {
+    public String learn(@RequestParam(value = "tab", required = false, defaultValue = "FILL") String tab,
+                        Model model, Principal principal) {
         List<VariationQuestion> fill = questionMapper.selectList(
                 new LambdaQueryWrapper<VariationQuestion>()
                         .eq(VariationQuestion::getType, "FILL")
@@ -109,6 +110,12 @@ public class VariationStudentController {
             }
         }
 
+        boolean judgeMode = "JUDGE".equalsIgnoreCase(tab);
+        model.addAttribute("mode", judgeMode ? "JUDGE" : "FILL");
+        model.addAttribute("pageTitle", judgeMode ? "辨一辨" : "填一填");
+        model.addAttribute("introText", judgeMode
+                ? "判断下面的算式是否正确，正确的选“<span class='sym-ok'>√</span>”，错误的选“<span class='sym-bad'>×</span>”，（人教版四年级下册P37做一做第1题）"
+                : "根据算式，运用分配律填空。");
         model.addAttribute("fillQuestions", fill);
         model.addAttribute("judgeQuestions", judge);
         model.addAttribute("judgeUnlocked", fillAllDone);
