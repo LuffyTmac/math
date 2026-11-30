@@ -600,8 +600,41 @@ body.bigscreen-mode.board-immersive .vb-col-q .vb-stem {
 
 /* 填一填 / 辨一辨：整体文字与布局统一放大为 2 倍 */
 body.bigscreen-mode.board-immersive .vb-page {
-    zoom: 2;
+    zoom: 1.2;
     width: 100%;
-    height: 50vh;
+    height: 83.333vh;
     box-sizing: border-box;
 }
+
+/* 0.6 倍下让答案分布填满卡片剩余高度，避免中间大片空白 */
+body.bigscreen-mode.board-immersive .vb-col {
+    min-height: 72vh;
+}
+body.bigscreen-mode.board-immersive .vb-chart {
+    margin-top: 12px;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+}
+body.bigscreen-mode.board-immersive .vb-chart-body {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 220px;
+}
+
+/* 三道题使用不同颜色标记（填空/判断均生效） */
+.vb-columns > .vb-col:nth-child(1) {
+    border-top-color: #4A90E2;
+}
+.vb-columns > .vb-col:nth-child(2) {
+    border-top-color: #E8823F;
+}
+.vb-columns > .vb-col:nth-child(3) {
+    border-top-color: #2E9E5B;
+}
+.vb-columns > .vb-col:nth-child(1) .vb-col-index { color: #2f6fb5; }
+.vb-columns > .vb-col:nth-child(2) .vb-col-index { color: #c9662a; }
+.vb-columns > .vb-col:nth-child(3) .vb-col-index { color: #2e7d4f; }
+.vb-columns > .vb-col:nth-child(1) .vb-col-type { background: #eaf3ff; color: #2f6fb5; }
+.vb-columns > .vb-col:nth-child(2) .vb-col-type { background: #fff0e2; color: #c9662a; }
+.vb-columns > .vb-col:nth-child(3) .vb-col-type { background: #e9f8ef; color: #2e7d4f; }

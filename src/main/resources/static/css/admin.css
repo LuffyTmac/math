@@ -1185,3 +1185,48 @@ body.admin-bigscreen .screen-mode-switch button {
     font-size: 18px;
     padding: 10px 12px;
 }
+
+/* 大屏模式：导航字号略缩，宽度/高度同步收紧 */
+body.admin-bigscreen .sidebar {
+    width: 250px;
+}
+body.admin-bigscreen .main {
+    margin-left: 250px;
+}
+body.admin-bigscreen.sidebar-collapsed .main {
+    margin-left: 0;
+}
+body.admin-bigscreen .header {
+    height: 62px;
+}
+body.admin-bigscreen .sidebar-logo {
+    height: 68px;
+    line-height: 68px;
+    font-size: clamp(30px, 1.03vw, 40px);
+}
+body.admin-bigscreen .menu-item {
+    font-size: clamp(23px, .76vw, 29px);
+}
+body.admin-bigscreen .menu-item .mi {
+    width: 30px;
+}
+body.admin-bigscreen .menu-section {
+    font-size: clamp(27px, .85vw, 34px);
+}
+body.admin-bigscreen .breadcrumb {
+    font-size: clamp(27px, 1.03vw, 40px);
+}
+body.admin-bigscreen .user-area .who {
+    font-size: clamp(25px, .81vw, 31px);
+}
+body.admin-bigscreen .logout-btn {
+    font-size: clamp(23px, .72vw, 31px);
+    padding: 7px 16px;
+}
+body.admin-bigscreen .sidebar-footer .role-badge {
+    font-size: clamp(20px, .64vw, 25px);
+}
+body.admin-bigscreen .screen-mode-switch button {
+    font-size: 16px;
+    padding: 9px 11px;
+}

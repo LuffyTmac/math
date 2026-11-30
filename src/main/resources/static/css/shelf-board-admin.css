@@ -364,14 +364,40 @@ body.bigscreen-mode.board-immersive .sa-lane-count {
 
 /* 改一改看板：整体 2 倍，弹框同步 2 倍 */
 body.bigscreen-mode.board-immersive .sa-page {
-    zoom: 2;
+    zoom: 1.2;
     width: 100%;
-    height: 50vh;
+    height: 83.333vh;
     box-sizing: border-box;
 }
 @media (min-width: 3000px) {
     body.bigscreen-mode.board-immersive .sa-modal {
-        zoom: 2;
-        max-height: 45vh;
+        zoom: 1.2;
+        max-height: 75vh;
     }
+}
+
+/* 改一改大屏：书架不变，仅书架下方算式放大到 1.5 倍 */
+body.bigscreen-mode.board-immersive .sa-expr {
+    font-size: 36px;
+}
+
+/* 改一改大屏：卡片算式缩到 0.7，弹框算式加大两号，层号红字加粗 */
+body.bigscreen-mode.board-immersive .sa-expr {
+    font-size: 25.2px;
+}
+body.bigscreen-mode.board-immersive .sa-modal-expr {
+    font-size: 28px;
+}
+body.bigscreen-mode.board-immersive .sa-modal .layer-badge {
+    color: #e53935;
+    background: #fff1f0;
+    border: 1px solid #ffccc7;
+    font-weight: 800;
+}
+
+/* 弹框层号放大到可读尺寸（仍为红字加粗） */
+body.bigscreen-mode.board-immersive .sa-modal .layer-badge {
+    width: 52px;
+    height: 26px;
+    font-size: 16px;
 }

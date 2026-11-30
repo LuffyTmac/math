@@ -649,3 +649,74 @@ body.bigscreen-mode.board-immersive .eq-board-count-text {
 body.bigscreen-mode.board-immersive .eq-board-count-text b {
     font-size: clamp(32px, 1.6vw, 60px);
 }
+
+/* 大屏模式下写一写全部字号 ×0.6 */
+body.bigscreen-mode.board-immersive .eq-b-expr,
+body.bigscreen-mode.board-immersive .lane-bubble .eq-b-expr,
+body.bigscreen-mode.board-immersive .boom-chip {
+    font-size: 45px !important;
+}
+body.bigscreen-mode.board-immersive .eq-board-head {
+    padding: clamp(6px, .48vw, 12px) clamp(8.4px, .72vw, 16.8px);
+}
+body.bigscreen-mode.board-immersive .eq-board-left {
+    gap: clamp(9.6px, .72vw, 19.2px);
+}
+body.bigscreen-mode.board-immersive .eq-board-btn {
+    font-size: clamp(16.8px, .93vw, 36px);
+    height: clamp(36px, 2.04vw, 57.6px);
+    padding: 0 clamp(14.4px, .9vw, 26.4px);
+}
+body.bigscreen-mode.board-immersive .eq-board-back {
+    font-size: clamp(15.6px, .81vw, 31.2px);
+    height: clamp(36px, 2.04vw, 57.6px);
+    padding: 0 clamp(13.2px, .84vw, 24px);
+}
+body.bigscreen-mode.board-immersive .eq-board-count-text {
+    font-size: clamp(15.6px, .81vw, 31.2px);
+}
+body.bigscreen-mode.board-immersive .eq-board-count-text b {
+    font-size: clamp(19.2px, .96vw, 36px);
+}
+body.bigscreen-mode.board-immersive .eq-lane-count {
+    font-size: clamp(8px, .48vw, 16.8px);
+}
+body.bigscreen-mode.board-immersive .lane-bubble .eq-b-who {
+    font-size: clamp(7px, .42vw, 12px);
+}
+
+/* 写一写大屏模式：在 0.6 基础上再小两号（约 10%） */
+body.bigscreen-mode.board-immersive .eq-b-expr,
+body.bigscreen-mode.board-immersive .lane-bubble .eq-b-expr,
+body.bigscreen-mode.board-immersive .boom-chip {
+    font-size: 40px !important;
+}
+body.bigscreen-mode.board-immersive .eq-board-btn {
+    font-size: 32px;
+    height: 52px;
+    padding: 0 24px;
+}
+body.bigscreen-mode.board-immersive .eq-board-back {
+    font-size: 28px;
+    height: 52px;
+    padding: 0 22px;
+}
+body.bigscreen-mode.board-immersive .eq-board-count-text {
+    font-size: 28px;
+}
+body.bigscreen-mode.board-immersive .eq-board-count-text b {
+    font-size: 32px;
+}
+body.bigscreen-mode.board-immersive .eq-lane-count {
+    font-size: 15px;
+}
+body.bigscreen-mode.board-immersive .lane-bubble .eq-b-who {
+    font-size: 11px;
+}
+
+/* 写一写大屏：算式字号按当前 40px 的 0.7 倍调整为 28px */
+body.bigscreen-mode.board-immersive .eq-b-expr,
+body.bigscreen-mode.board-immersive .lane-bubble .eq-b-expr,
+body.bigscreen-mode.board-immersive .boom-chip {
+    font-size: 28px !important;
+}
