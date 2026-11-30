@@ -72,6 +72,10 @@
         </li>
     </ul>
     <!-- 侧边栏底部：当前用户角色标识（管理员/教师/学生 区分一目了然） -->
+    <div class="screen-mode-switch" sec:authorize="hasAnyRole('ADMIN','TEACHER')">
+        <button type="button" data-screen-mode="normal">🖥️ 普通电脑</button>
+        <button type="button" data-screen-mode="big">📺 大屏模式</button>
+    </div>
     <div class="sidebar-footer" sec:authorize="isAuthenticated()">
         <span sec:authorize="hasRole('ADMIN')" class="role-badge role-admin">🔑 管理员 · <span class="uname" sec:authentication="principal.nickname">admin</span></span>
         <span sec:authorize="hasRole('TEACHER')" class="role-badge role-teacher">🎓 教师 · <span class="uname" sec:authentication="principal.nickname">teacher</span></span>
@@ -134,12 +138,38 @@
             } catch (e) { /* localStorage 不可用时静默忽略 */ }
         }
         // 页面加载恢复折叠状态（保持跨页面/刷新后一致）
+        function applyScreenMode(mode, persist) {
+            if (document.querySelector('.sidebar-student')) return;
+            var big = mode === 'big';
+            document.body.classList.toggle('bigscreen-mode', big);
+            if (!document.body.classList.contains('board-immersive')) {
+                document.body.classList.toggle('admin-bigscreen', big);
+            } else {
+                document.body.classList.remove('admin-bigscreen');
+            }
+            document.querySelectorAll('.screen-mode-switch button').forEach(function (btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-screen-mode') === mode);
+            });
+            if (persist) {
+                try { localStorage.setItem('math-screen-mode', mode); } catch (e) { /* 忽略 */ }
+            }
+        }
+
         (function () {
             if (document.querySelector('.sidebar-student')) {
                 document.body.classList.add('student-mode');
-            } else if (!document.body.classList.contains('board-immersive')) {
-                // 后台面向教室大屏：整体放大字号与控件
-                document.body.classList.add('admin-bigscreen');
+            } else {
+                var mode = null;
+                try { mode = localStorage.getItem('math-screen-mode'); } catch (e) { /* 忽略 */ }
+                if (mode !== 'big' && mode !== 'normal') {
+                    mode = window.innerWidth >= 1600 ? 'big' : 'normal';
+                }
+                applyScreenMode(mode, false);
+                document.querySelectorAll('.screen-mode-switch button').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        applyScreenMode(btn.getAttribute('data-screen-mode'), true);
+                    });
+                });
             }
             try {
                 if (localStorage.getItem('math-sidebar-collapsed') === '1') {

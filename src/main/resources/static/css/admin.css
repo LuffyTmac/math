@@ -965,44 +965,44 @@ body.admin-bigscreen { zoom: 1.15; }
     body.admin-bigscreen .bounty-card .bc-stat { font-size: 14px; }
 
     /* 精准辨析看板 */
-    body.board-immersive .vb-col-q { font-size: 22px; }
-    body.board-immersive .vb-col-index { font-size: 14px; }
-    body.board-immersive .vb-col-type { font-size: 12px; }
-    body.board-immersive .vb-mini span { font-size: 12.5px; }
-    body.board-immersive .vb-mini b { font-size: 20px; }
-    body.board-immersive .vb-mini.rate b { font-size: 18px; }
-    body.board-immersive .vb-chart-head { font-size: 13.5px; }
-    body.board-immersive .vb-bar-value { font-size: 12.5px; }
-    body.board-immersive .vb-bar-label { font-size: 12px; }
-    body.board-immersive .vb-toolbar-title { font-size: 20px; }
-    body.board-immersive .vb-back { font-size: 14px; }
+    body.bigscreen-mode.board-immersive .vb-col-q { font-size: 22px; }
+    body.bigscreen-mode.board-immersive .vb-col-index { font-size: 14px; }
+    body.bigscreen-mode.board-immersive .vb-col-type { font-size: 12px; }
+    body.bigscreen-mode.board-immersive .vb-mini span { font-size: 12.5px; }
+    body.bigscreen-mode.board-immersive .vb-mini b { font-size: 20px; }
+    body.bigscreen-mode.board-immersive .vb-mini.rate b { font-size: 18px; }
+    body.bigscreen-mode.board-immersive .vb-chart-head { font-size: 13.5px; }
+    body.bigscreen-mode.board-immersive .vb-bar-value { font-size: 12.5px; }
+    body.bigscreen-mode.board-immersive .vb-bar-label { font-size: 12px; }
+    body.bigscreen-mode.board-immersive .vb-toolbar-title { font-size: 20px; }
+    body.bigscreen-mode.board-immersive .vb-back { font-size: 14px; }
 
     /* 写一写看板 */
-    body.board-immersive .eq-board-btn { font-size: 15px; }
-    body.board-immersive .eq-board-count-text { font-size: 15px; }
-    body.board-immersive .eq-lane-count { font-size: 14px; }
+    body.bigscreen-mode.board-immersive .eq-board-btn { font-size: 15px; }
+    body.bigscreen-mode.board-immersive .eq-board-count-text { font-size: 15px; }
+    body.bigscreen-mode.board-immersive .eq-lane-count { font-size: 14px; }
 
     /* 改一改看板 */
-    body.board-immersive .sa-card-top b { font-size: 14px; }
-    body.board-immersive .sa-card-top span { font-size: 10.5px; }
-    body.board-immersive .sa-expr { font-size: 13.5px; }
-    body.board-immersive .sa-lane-title small { font-size: 14px; }
-    body.board-immersive .sa-lane-count { font-size: 13px; }
-    body.board-immersive .sa-side-label { font-size: 11px; }
+    body.bigscreen-mode.board-immersive .sa-card-top b { font-size: 14px; }
+    body.bigscreen-mode.board-immersive .sa-card-top span { font-size: 10.5px; }
+    body.bigscreen-mode.board-immersive .sa-expr { font-size: 13.5px; }
+    body.bigscreen-mode.board-immersive .sa-lane-title small { font-size: 14px; }
+    body.bigscreen-mode.board-immersive .sa-lane-count { font-size: 13px; }
+    body.bigscreen-mode.board-immersive .sa-side-label { font-size: 11px; }
 
     /* 智慧改造看板 */
-    body.board-immersive .snb-hero-text h1 { font-size: 24px; }
-    body.board-immersive .snb-hero-text p { font-size: 14px; }
-    body.board-immersive .snb-stat span { font-size: 12px; }
-    body.board-immersive .snb-stat b { font-size: 28px; }
-    body.board-immersive .snb-combo { font-size: 18px; }
-    body.board-immersive .snb-count b { font-size: 26px; }
-    body.board-immersive .snb-names span { font-size: 12px; }
+    body.bigscreen-mode.board-immersive .snb-hero-text h1 { font-size: 24px; }
+    body.bigscreen-mode.board-immersive .snb-hero-text p { font-size: 14px; }
+    body.bigscreen-mode.board-immersive .snb-stat span { font-size: 12px; }
+    body.bigscreen-mode.board-immersive .snb-stat b { font-size: 28px; }
+    body.bigscreen-mode.board-immersive .snb-combo { font-size: 18px; }
+    body.bigscreen-mode.board-immersive .snb-count b { font-size: 26px; }
+    body.bigscreen-mode.board-immersive .snb-names span { font-size: 12px; }
 
     /* 看图列式看板 */
-    body.board-immersive .bubble { font-size: 15px; }
-    body.board-immersive .tunnel-head .num { font-size: 14px; }
-    body.board-immersive .tunnel-head .unit { font-size: 12px; }
+    body.bigscreen-mode.board-immersive .bubble { font-size: 15px; }
+    body.bigscreen-mode.board-immersive .tunnel-head .num { font-size: 14px; }
+    body.bigscreen-mode.board-immersive .tunnel-head .unit { font-size: 12px; }
 }
 
 /* ============================================================
@@ -1039,58 +1039,58 @@ body.admin-bigscreen { zoom: 1.15; }
     body.admin-bigscreen .stat-card .stat-num { font-size: 40px; }
 
     /* 精准辨析看板：题目加粗、字号与统计放大 */
-    body.board-immersive .vb-col-q {
+    body.bigscreen-mode.board-immersive .vb-col-q {
         font-size: 52px;
         font-weight: 800;
         line-height: 1.5;
     }
-    body.board-immersive .vb-col-q .vb-stem { font-size: 52px; font-weight: 800; }
-    body.board-immersive .vb-col-index { font-size: 30px; }
-    body.board-immersive .vb-col-type { font-size: 24px; padding: 4px 14px; }
-    body.board-immersive .vb-col-answer { font-size: 24px; }
-    body.board-immersive .vb-mini span { font-size: 26px; }
-    body.board-immersive .vb-mini b { font-size: 42px; }
-    body.board-immersive .vb-mini.rate b { font-size: 36px; }
-    body.board-immersive .vb-chart-head { font-size: 27px; }
-    body.board-immersive .vb-bar-value { font-size: 25px; }
-    body.board-immersive .vb-bar-label { font-size: 24px; }
-    body.board-immersive .vb-toolbar-title { font-size: 40px; }
-    body.board-immersive .vb-back { font-size: 30px; height: 62px; padding: 0 28px; }
+    body.bigscreen-mode.board-immersive .vb-col-q .vb-stem { font-size: 52px; font-weight: 800; }
+    body.bigscreen-mode.board-immersive .vb-col-index { font-size: 30px; }
+    body.bigscreen-mode.board-immersive .vb-col-type { font-size: 24px; padding: 4px 14px; }
+    body.bigscreen-mode.board-immersive .vb-col-answer { font-size: 24px; }
+    body.bigscreen-mode.board-immersive .vb-mini span { font-size: 26px; }
+    body.bigscreen-mode.board-immersive .vb-mini b { font-size: 42px; }
+    body.bigscreen-mode.board-immersive .vb-mini.rate b { font-size: 36px; }
+    body.bigscreen-mode.board-immersive .vb-chart-head { font-size: 27px; }
+    body.bigscreen-mode.board-immersive .vb-bar-value { font-size: 25px; }
+    body.bigscreen-mode.board-immersive .vb-bar-label { font-size: 24px; }
+    body.bigscreen-mode.board-immersive .vb-toolbar-title { font-size: 40px; }
+    body.bigscreen-mode.board-immersive .vb-back { font-size: 30px; height: 62px; padding: 0 28px; }
 
     /* 写一写看板 */
-    body.board-immersive .eq-board-btn { font-size: 30px; height: 62px; padding: 0 28px; }
-    body.board-immersive .eq-board-count-text { font-size: 28px; }
-    body.board-immersive .eq-lane-count { font-size: 28px; }
-    body.board-immersive .lane-bubble .eq-b-expr { font-size: 40px; }
-    body.board-immersive .lane-bubble .eq-b-who { font-size: 20px; }
-    body.board-immersive .lane-bubble { padding: 12px 18px; }
-    body.board-immersive .eq-lane-head { padding: 12px 16px; }
+    body.bigscreen-mode.board-immersive .eq-board-btn { font-size: 30px; height: 62px; padding: 0 28px; }
+    body.bigscreen-mode.board-immersive .eq-board-count-text { font-size: 28px; }
+    body.bigscreen-mode.board-immersive .eq-lane-count { font-size: 28px; }
+    body.bigscreen-mode.board-immersive .lane-bubble .eq-b-expr { font-size: 40px; }
+    body.bigscreen-mode.board-immersive .lane-bubble .eq-b-who { font-size: 20px; }
+    body.bigscreen-mode.board-immersive .lane-bubble { padding: 12px 18px; }
+    body.bigscreen-mode.board-immersive .eq-lane-head { padding: 12px 16px; }
 
     /* 改一改看板 */
-    body.board-immersive .sa-card-top b { font-size: 24px; }
-    body.board-immersive .sa-card-top span { font-size: 18px; }
-    body.board-immersive .sa-expr { font-size: 24px; padding: 8px 12px; }
-    body.board-immersive .sa-lane-title small { font-size: 24px; }
-    body.board-immersive .sa-lane-count { font-size: 24px; }
-    body.board-immersive .sa-side-label { font-size: 16px; }
-    body.board-immersive .sa-back { font-size: 30px; height: 62px; }
-    body.board-immersive .sa-toolbar-title { font-size: 40px; }
-    body.board-immersive .sa-total { font-size: 26px; }
+    body.bigscreen-mode.board-immersive .sa-card-top b { font-size: 24px; }
+    body.bigscreen-mode.board-immersive .sa-card-top span { font-size: 18px; }
+    body.bigscreen-mode.board-immersive .sa-expr { font-size: 24px; padding: 8px 12px; }
+    body.bigscreen-mode.board-immersive .sa-lane-title small { font-size: 24px; }
+    body.bigscreen-mode.board-immersive .sa-lane-count { font-size: 24px; }
+    body.bigscreen-mode.board-immersive .sa-side-label { font-size: 16px; }
+    body.bigscreen-mode.board-immersive .sa-back { font-size: 30px; height: 62px; }
+    body.bigscreen-mode.board-immersive .sa-toolbar-title { font-size: 40px; }
+    body.bigscreen-mode.board-immersive .sa-total { font-size: 26px; }
 
     /* 智慧改造看板 */
-    body.board-immersive .snb-hero-text h1 { font-size: 44px; }
-    body.board-immersive .snb-hero-text p { font-size: 26px; }
-    body.board-immersive .snb-stat span { font-size: 22px; }
-    body.board-immersive .snb-stat b { font-size: 52px; }
-    body.board-immersive .snb-combo { font-size: 32px; }
-    body.board-immersive .snb-count b { font-size: 48px; }
-    body.board-immersive .snb-names span { font-size: 22px; }
-    body.board-immersive .snb-back { font-size: 28px; height: 60px; }
+    body.bigscreen-mode.board-immersive .snb-hero-text h1 { font-size: 44px; }
+    body.bigscreen-mode.board-immersive .snb-hero-text p { font-size: 26px; }
+    body.bigscreen-mode.board-immersive .snb-stat span { font-size: 22px; }
+    body.bigscreen-mode.board-immersive .snb-stat b { font-size: 52px; }
+    body.bigscreen-mode.board-immersive .snb-combo { font-size: 32px; }
+    body.bigscreen-mode.board-immersive .snb-count b { font-size: 48px; }
+    body.bigscreen-mode.board-immersive .snb-names span { font-size: 22px; }
+    body.bigscreen-mode.board-immersive .snb-back { font-size: 28px; height: 60px; }
 
     /* 看图列式看板 */
-    body.board-immersive .bubble { font-size: 26px; }
-    body.board-immersive .tunnel-head .num { font-size: 26px; }
-    body.board-immersive .tunnel-head .unit { font-size: 20px; }
+    body.bigscreen-mode.board-immersive .bubble { font-size: 26px; }
+    body.bigscreen-mode.board-immersive .tunnel-head .num { font-size: 26px; }
+    body.bigscreen-mode.board-immersive .tunnel-head .unit { font-size: 20px; }
 }
 
 /* 4K：表格内小按钮与看板卡片高度 */
@@ -1099,10 +1099,89 @@ body.admin-bigscreen { zoom: 1.15; }
         font-size: 16px;
         padding: 9px 14px;
     }
-    body.board-immersive .vb-col {
+    body.bigscreen-mode.board-immersive .vb-col {
         min-height: 72vh;
     }
-    body.board-immersive .vb-chart-body {
+    body.bigscreen-mode.board-immersive .vb-chart-body {
         height: 36vh;
     }
+}
+
+/* 后台侧边栏 / 顶部栏文字约 2 倍 */
+body.admin-bigscreen .sidebar-logo {
+    font-size: clamp(34px, 1.15vw, 44px);
+}
+body.admin-bigscreen .menu-item {
+    font-size: clamp(26px, .85vw, 32px);
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+body.admin-bigscreen .menu-item .mi {
+    width: 34px;
+    margin-right: 10px;
+}
+body.admin-bigscreen .menu-section {
+    font-size: clamp(30px, .95vw, 38px);
+}
+body.admin-bigscreen .breadcrumb {
+    font-size: clamp(30px, 1.15vw, 44px);
+}
+body.admin-bigscreen .user-area .who {
+    font-size: clamp(28px, .9vw, 34px);
+}
+body.admin-bigscreen .logout-btn {
+    font-size: clamp(26px, .8vw, 34px);
+    padding: 8px 18px;
+}
+body.admin-bigscreen .sidebar-footer .role-badge {
+    font-size: clamp(22px, .7vw, 28px);
+}
+
+/* 后台导航尺寸随放大后的字号一起调整；学生端不受影响 */
+body.admin-bigscreen .sidebar {
+    width: 280px;
+}
+body.admin-bigscreen .main {
+    margin-left: 280px;
+}
+body.admin-bigscreen.sidebar-collapsed .main {
+    margin-left: 0;
+}
+body.admin-bigscreen .sidebar-logo {
+    height: 76px;
+    line-height: 76px;
+}
+body.admin-bigscreen .header {
+    height: 68px;
+}
+/* 后台显示模式切换 */
+.screen-mode-switch {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 14px;
+}
+.screen-mode-switch button {
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .06);
+    color: #b7c9dd;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: left;
+}
+.screen-mode-switch button:hover {
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+}
+.screen-mode-switch button.active {
+    background: #1890ff;
+    border-color: #1890ff;
+    color: #fff;
+    font-weight: 700;
+}
+body.admin-bigscreen .screen-mode-switch button {
+    font-size: 18px;
+    padding: 10px 12px;
 }

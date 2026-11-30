@@ -594,3 +594,58 @@ body.board-immersive .eq-board-btn.gen {
         opacity: 1;
     }
 }
+
+/* 写一写看板：统一 75px 算式字号、隐藏学生姓名、甬道可滚动 */
+body.bigscreen-mode.board-immersive .eq-b-expr,
+body.bigscreen-mode.board-immersive .lane-bubble .eq-b-expr,
+body.bigscreen-mode.board-immersive .boom-chip {
+    font-size: 75px !important;
+    line-height: 1.25;
+}
+
+body.bigscreen-mode.board-immersive .eq-b-who {
+    display: none !important;
+}
+
+body.bigscreen-mode.board-immersive .eq-lane-body {
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(94, 230, 255, .5) rgba(8, 28, 47, .5);
+}
+body.bigscreen-mode.board-immersive .eq-lane-body::-webkit-scrollbar {
+    width: 16px;
+}
+body.bigscreen-mode.board-immersive .eq-lane-body::-webkit-scrollbar-track {
+    background: rgba(8, 28, 47, .5);
+    border-radius: 8px;
+}
+body.bigscreen-mode.board-immersive .eq-lane-body::-webkit-scrollbar-thumb {
+    background: rgba(94, 230, 255, .5);
+    border-radius: 8px;
+}
+
+/* 写一写顶部导航：按钮与文字整体约 2 倍，并随视口自适应 */
+body.bigscreen-mode.board-immersive .eq-board-head {
+    padding: clamp(10px, .8vw, 20px) clamp(14px, 1.2vw, 28px);
+}
+body.bigscreen-mode.board-immersive .eq-board-left {
+    gap: clamp(16px, 1.2vw, 32px);
+}
+body.bigscreen-mode.board-immersive .eq-board-btn {
+    font-size: clamp(28px, 1.55vw, 60px);
+    height: clamp(60px, 3.4vw, 96px);
+    padding: 0 clamp(24px, 1.5vw, 44px);
+    border-radius: 999px;
+}
+body.bigscreen-mode.board-immersive .eq-board-back {
+    font-size: clamp(26px, 1.35vw, 52px);
+    height: clamp(60px, 3.4vw, 96px);
+    padding: 0 clamp(22px, 1.4vw, 40px);
+    border-radius: 999px;
+}
+body.bigscreen-mode.board-immersive .eq-board-count-text {
+    font-size: clamp(26px, 1.35vw, 52px);
+}
+body.bigscreen-mode.board-immersive .eq-board-count-text b {
+    font-size: clamp(32px, 1.6vw, 60px);
+}
