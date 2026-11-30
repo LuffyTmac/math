@@ -24,9 +24,16 @@
             </div>
 
             <div class="sa-lanes">
-                <section class="sa-lane" th:each="lane : ${lanes}">
+                <section class="sa-lane" th:each="lane : ${lanes}" th:attr="data-count=${lane.count}">
                     <header class="sa-lane-head">
-                        <span class="sa-lane-count" th:text="${lane.count}">0</span>
+                        <div class="sa-lane-kpi">
+                            <span class="sa-lane-icon">👥</span>
+                            <span class="sa-lane-label">已提交</span>
+                        </div>
+                        <div class="sa-lane-value">
+                            <span class="sa-lane-count" th:text="${lane.count}">0</span>
+                            <span class="sa-lane-unit">人</span>
+                        </div>
                     </header>
 
                     <div class="sa-lane-body">
@@ -72,6 +79,7 @@
         <div class="sa-modal-head">
             <b id="saModalName">学生</b>
             <span id="saModalConfig"></span>
+            <span class="sa-diff-legend"><i class="dl-new"></i>新增 <i class="dl-del"></i>删除</span>
         </div>
         <div class="sa-modal-shelves" id="saModalShelves"></div>
         <p class="sa-modal-expr" id="saModalExpr"></p>

@@ -38,7 +38,7 @@
 }
 .eq-hero b {
     color: #e07b00;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
 }
 
 .eq-input {
@@ -50,7 +50,7 @@
     border-radius: 14px;
     background: #f7fbff;
     color: #1f2d3d;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 24px;
     font-weight: 700;
     letter-spacing: .03em;
@@ -78,7 +78,7 @@
     border-radius: 12px;
     background: #fff;
     color: #1f2d3d;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 20px;
     font-weight: 700;
     cursor: pointer;
@@ -225,7 +225,7 @@
 .eq-item.ok .eq-mark { background: #4caf6d; }
 .eq-item.bad .eq-mark { background: #ef8b52; }
 .eq-expr {
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 13px;
     color: #1f2d3d;
     word-break: break-all;

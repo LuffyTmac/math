@@ -79,7 +79,7 @@
     background: rgba(9, 26, 46, .88);
     border: 1px solid rgba(62, 230, 255, .48);
     color: #d8f7ff;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
@@ -473,7 +473,7 @@ body.board-immersive .eq-board-btn.gen {
     background: rgba(8, 38, 62, .96);
     border: 1px solid rgba(94, 255, 190, .75);
     color: #d9fff2;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: clamp(11px, .72vw, 15px);
     font-weight: 700;
     white-space: nowrap;
@@ -719,4 +719,41 @@ body.bigscreen-mode.board-immersive .eq-b-expr,
 body.bigscreen-mode.board-immersive .lane-bubble .eq-b-expr,
 body.bigscreen-mode.board-immersive .boom-chip {
     font-size: 28px !important;
+}
+
+/* 写一写大屏：顶部按钮与填一填按钮视觉一致（36px/74px），算式统一 26px */
+body.bigscreen-mode.board-immersive .eq-board-btn,
+body.bigscreen-mode.board-immersive .eq-board-back {
+    font-size: 36px;
+    height: 74px;
+    padding: 0 30px;
+    border-radius: 999px;
+}
+body.bigscreen-mode.board-immersive .eq-b-expr,
+body.bigscreen-mode.board-immersive .lane-bubble .eq-b-expr,
+body.bigscreen-mode.board-immersive .boom-chip {
+    font-size: 26px !important;
+}
+
+/* 写一写大屏：顶部按钮文字 20px，按钮尺寸同步收紧 */
+body.bigscreen-mode.board-immersive .eq-board-btn,
+body.bigscreen-mode.board-immersive .eq-board-back {
+    font-size: 20px;
+    height: 44px;
+    padding: 0 18px;
+}
+
+/* 写一写大屏：顶部区域文字统一 16px，计数数字红色 */
+body.bigscreen-mode.board-immersive .eq-board-btn,
+body.bigscreen-mode.board-immersive .eq-board-back {
+    font-size: 16px;
+    height: 36px;
+    padding: 0 14px;
+}
+body.bigscreen-mode.board-immersive .eq-board-count-text,
+body.bigscreen-mode.board-immersive .eq-board-count-text b {
+    font-size: 16px;
+}
+body.bigscreen-mode.board-immersive .eq-board-count-text b {
+    color: #e53935;
 }

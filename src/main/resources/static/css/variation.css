@@ -51,13 +51,13 @@
 .var-btn:hover { filter: brightness(1.03); }
 
 .var-table .var-content {
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 13.5px;
     color: #1f2d3d;
     word-break: break-all;
 }
 .var-table .var-answer {
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 13px;
     color: #5b6c80;
 }
@@ -138,7 +138,7 @@
     padding: 0 14px;
     border: 2px solid #dbe6f4;
     border-radius: 12px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 18px;
     color: #1f2d3d;
     outline: none;
@@ -159,7 +159,7 @@
     border: 1px solid #e2ebf6;
     background: #fff;
     color: #1f2d3d;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 18px;
     font-weight: 700;
     cursor: pointer;
@@ -183,7 +183,7 @@
     padding: 0 10px;
     border: 2px solid #dbe6f4;
     border-radius: 10px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 15px;
     outline: none;
 }
@@ -291,7 +291,7 @@
 .fill-line,
 .judge-line {
     margin: 2px 0 10px 28px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 18px;
     color: #1f2d3d;
     line-height: 2;
@@ -306,7 +306,7 @@
     border-radius: 8px;
     background: #f7fbff;
     text-align: center;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 15px;
     color: #1f2d3d;
     outline: none;
@@ -458,7 +458,7 @@
     border: 2px solid #dbe6f4;
     border-radius: 12px;
     background: #fff;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 26px;
     color: #1f2d3d;
     line-height: 1.5;
@@ -535,7 +535,7 @@
     border: 2px solid #dbe6f4;
     border-radius: 10px;
     background: #f7fbff;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 22px;
     color: #1f2d3d;
 }
@@ -550,7 +550,7 @@
     border-radius: 12px;
     background: #fff;
     color: #1f2d3d;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 20px;
     font-weight: 700;
     cursor: pointer;
@@ -637,7 +637,7 @@
 }
 .var-detail-content {
     margin: 6px 0 12px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 26px;
     font-weight: 700;
     color: #1f2d3d;
@@ -646,7 +646,7 @@
 .var-detail-answer { font-size: 14px; color: #7b8a9c; }
 .var-detail-answer b {
     color: #2e9e5b;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 18px;
 }
 
@@ -729,7 +729,7 @@
     font-size: 13px;
 }
 .dl-name { min-width: 64px; font-weight: 700; color: #1f2d3d; }
-.dl-answer { font-family: Consolas, "Courier New", monospace; color: #4b5b6e; }
+.dl-answer { font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif; color: #4b5b6e; }
 .dl-time { margin-left: auto; font-size: 11.5px; color: #9aa7b6; white-space: nowrap; }
 
 @media (max-width: 900px) {
@@ -776,7 +776,7 @@
 }
 .var-detail-content {
     margin: 4px 0 12px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 26px;
     font-weight: 700;
     color: #1f2d3d;
@@ -788,7 +788,7 @@
 }
 .var-detail-answer b {
     color: #2e9e5b;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 18px;
 }
 
@@ -881,7 +881,7 @@
 
 .choice-line {
     margin: 2px 0 10px 28px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 18px;
     color: #1f2d3d;
     line-height: 2;
@@ -913,7 +913,7 @@
     border-radius: 10px;
     background: #fff;
     color: #1f2d3d;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 14px;
     cursor: pointer;
     text-align: left;
@@ -984,7 +984,7 @@
     border: 1px solid #dbe6f4;
     border-radius: 8px;
     padding: 0 10px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 15px;
     outline: none;
 }
@@ -1025,7 +1025,7 @@
     font-weight: 700;
 }
 .var-choice-text {
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 15px;
     color: #1f2d3d;
 }
@@ -1042,7 +1042,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 3px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 15px;
     color: #1f2d3d;
     line-height: 1.6;
@@ -1287,4 +1287,60 @@
 .var-submit.locked-wait {
     opacity: .45;
     cursor: not-allowed;
+}
+
+/* 学生填一填首次操作引导 */
+.fill-guide {
+    position: fixed;
+    z-index: 1200;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.fill-guide-bubble {
+    padding: 10px 16px;
+    border: 2px solid #f2b04a;
+    border-radius: 14px;
+    background: #fff8e1;
+    color: #8a5a00;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(138, 90, 0, .18);
+    animation: fillGuideBob 1.4s ease-in-out infinite;
+}
+.fill-guide-arrow {
+    margin-top: -2px;
+    color: #f2b04a;
+    font-size: 30px;
+    line-height: 1;
+    text-shadow: 0 2px 0 #fff;
+    animation: fillGuideArrow 1s ease-in-out infinite;
+}
+.fill-guide-target {
+    outline: 3px dashed #f2b04a !important;
+    outline-offset: 4px;
+    animation: fillGuidePulse 1.2s ease-in-out infinite;
+}
+@keyframes fillGuideBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+@keyframes fillGuideArrow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(7px); }
+}
+@keyframes fillGuidePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(242, 176, 74, .35); }
+    50% { box-shadow: 0 0 0 8px rgba(242, 176, 74, 0); }
+}
+
+/* 已提交的填空输入框不再弹出键盘 */
+.blank:disabled {
+    cursor: default;
+    opacity: .88;
+    background: #f3f6fa;
 }

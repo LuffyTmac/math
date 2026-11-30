@@ -8,13 +8,26 @@
     var modalExpr = document.getElementById('saModalExpr');
     var modalClose = document.getElementById('saModalClose');
 
-    function buildShelf(container, layers, cells, simple) {
+    var BASELINE = {
+        left:  { layers: 4, cells: 27 },
+        right: { layers: 6, cells: 23 }
+    };
+
+    function buildShelf(container, layers, cells, simple, baseLayers, baseCells) {
         container.innerHTML = '';
         layers = parseInt(layers, 10) || 0;
         cells = parseInt(cells, 10) || 0;
-        for (var layer = layers; layer >= 1; layer--) {
+        baseLayers = parseInt(baseLayers, 10) || 0;
+        baseCells = parseInt(baseCells, 10) || 0;
+        var maxLayer = Math.max(layers, baseLayers);
+
+        for (var layer = maxLayer; layer >= 1; layer--) {
+            var deletedLayer = layer > layers;
+            var newLayer = layer > baseLayers;
             var row = document.createElement('div');
             row.className = 'shelf-row';
+            if (deletedLayer) row.classList.add('layer-deleted');
+            if (newLayer) row.classList.add('layer-new');
 
             if (!simple) {
                 var badge = document.createElement('span');
@@ -25,17 +38,31 @@
 
             var books = document.createElement('div');
             books.className = 'books-container';
-            for (var i = 0; i < cells; i++) {
+            var renderCells = deletedLayer ? baseCells : cells;
+
+            for (var i = 0; i < renderCells; i++) {
                 var cell = document.createElement('i');
                 cell.className = 'cell';
+                if (deletedLayer) {
+                    cell.classList.add('cell-deleted');
+                } else if (newLayer || i >= baseCells) {
+                    cell.classList.add('cell-new');
+                }
                 books.appendChild(cell);
+            }
+
+            if (!deletedLayer && cells < baseCells) {
+                for (var j = cells; j < baseCells; j++) {
+                    var removed = document.createElement('i');
+                    removed.className = 'cell cell-deleted';
+                    books.appendChild(removed);
+                }
             }
 
             row.appendChild(books);
             container.appendChild(row);
         }
     }
-
     function configText(d) {
         return '左 ' + d.ll + ' 层×' + d.lb + ' 格 · 右 ' + d.rl + ' 层×' + d.rb + ' 格';
     }
@@ -43,8 +70,8 @@
     var cards = document.querySelectorAll('.sa-card');
     Array.prototype.forEach.call(cards, function (card) {
         var d = card.dataset;
-        buildShelf(card.querySelector('.sa-left'), d.ll, d.lb, true);
-        buildShelf(card.querySelector('.sa-right'), d.rl, d.rb, true);
+        buildShelf(card.querySelector('.sa-left'), d.ll, d.lb, true, BASELINE.left.layers, BASELINE.left.cells);
+        buildShelf(card.querySelector('.sa-right'), d.rl, d.rb, true, BASELINE.right.layers, BASELINE.right.cells);
 
         card.addEventListener('click', function () {
             openModal(d);
@@ -67,7 +94,10 @@
             visual.className = 'sa-modal-visual';
             buildShelf(visual,
                 side === 'left' ? d.ll : d.rl,
-                side === 'left' ? d.lb : d.rb);
+                side === 'left' ? d.lb : d.rb,
+                false,
+                side === 'left' ? BASELINE.left.layers : BASELINE.right.layers,
+                side === 'left' ? BASELINE.left.cells : BASELINE.right.cells);
             wrap.appendChild(label);
             wrap.appendChild(visual);
             modalShelves.appendChild(wrap);

@@ -66,6 +66,7 @@
             } catch (e) { /* 忽略 */ }
         }
         if (kpDisplay) kpDisplay.textContent = (input && input.value) ? input.value : '';
+        document.dispatchEvent(new CustomEvent('fillActive', { detail: { input: input } }));
     }
 
     function openKeypad(input) {
@@ -216,6 +217,93 @@
         });
     });
 
+    /* ==================== 首次进入：引导点击输入框 ==================== */
+    function initFillGuide() {
+        var panel = document.querySelector('.var-panel[data-panel="FILL"]');
+        if (!panel) return;
+        var first = null;
+        panel.querySelectorAll('.var-card').forEach(function (card) {
+            if (first) return;
+            if (card.getAttribute('data-submitted') === 'true') return;
+            first = card.querySelector('.blank');
+        });
+        if (!first) return;
+        try {
+            if (localStorage.getItem('math-fill-guide-seen') === '1') return;
+        } catch (e) { /* 忽略 */ }
+
+        var tip = document.createElement('div');
+        tip.className = 'fill-guide';
+        tip.innerHTML = '<div class="fill-guide-bubble">点一下框框<br>就可以输入啦！</div><div class="fill-guide-arrow">⬇</div>';
+        document.body.appendChild(tip);
+
+        var current = null;
+
+        function place() {
+            if (!current || !document.body.contains(current)) return;
+            var r = current.getBoundingClientRect();
+            tip.style.left = (r.left + r.width / 2) + 'px';
+            tip.style.top = Math.max(8, r.top - 6) + 'px';
+        }
+
+        function setTarget(input) {
+            if (!input || !input.classList || !input.classList.contains('blank')) return;
+            var card = input.closest('.var-card');
+            if (card && card.getAttribute('data-submitted') === 'true') return;
+            if (current && current !== input) current.classList.remove('fill-guide-target');
+            current = input;
+            current.classList.add('fill-guide-target');
+            place();
+            setTimeout(place, 120);
+        }
+
+        setTarget(first);
+        requestAnimationFrame(place);
+        setTimeout(place, 300);
+
+        function dismiss() {
+            if (current) current.classList.remove('fill-guide-target');
+            if (tip.parentNode) tip.parentNode.removeChild(tip);
+            window.removeEventListener('scroll', place);
+            window.removeEventListener('resize', place);
+            document.removeEventListener('fillActive', onActive);
+            document.removeEventListener('fillCardSubmitted', onSubmitted);
+            try { localStorage.setItem('math-fill-guide-seen', '1'); } catch (e) { /* 忽略 */ }
+        }
+
+        function onActive(e) {
+            setTarget(e.detail && e.detail.input);
+        }
+
+        function nextUnsubmittedBlank() {
+            var cards = panel.querySelectorAll('.var-card');
+            for (var i = 0; i < cards.length; i++) {
+                if (cards[i].getAttribute('data-submitted') === 'true') continue;
+                var b = cards[i].querySelector('.blank');
+                if (b) return b;
+            }
+            return null;
+        }
+
+        function onSubmitted() {
+            var next = nextUnsubmittedBlank();
+            if (next) {
+                setTarget(next);
+                try { next.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (err) { /* 忽略 */ }
+            } else {
+                dismiss();
+            }
+        }
+
+        window.addEventListener('scroll', place, { passive: true });
+        window.addEventListener('resize', place);
+        document.addEventListener('fillActive', onActive);
+        document.addEventListener('fillCardSubmitted', onSubmitted);
+    }
+    cards.forEach(function (card) {
+        if (card.getAttribute('data-submitted') === 'true') lockFillCard(card);
+    });
+    initFillGuide();
     /* ==================== 页签切换 ==================== */
     var tabs = document.querySelectorAll('.var-tab');
     var panels = document.querySelectorAll('.var-panel');
@@ -288,12 +376,23 @@
     function isSubmitted(card) {
         return card.getAttribute('data-submitted') === 'true';
     }
+    function lockFillCard(card) {
+        card.querySelectorAll('.blank').forEach(function (b) {
+            b.readOnly = true;
+            b.disabled = true;
+            b.tabIndex = -1;
+            b.classList.add('blank-locked');
+        });
+    }
+
     function markSubmitted(card, btn) {
         card.setAttribute('data-submitted', 'true');
+        lockFillCard(card);
         if (btn) {
             btn.textContent = '已提交答案';
             btn.classList.add('submitted');
         }
+        document.dispatchEvent(new CustomEvent('fillCardSubmitted', { detail: { card: card } }));
     }
 
     cards.forEach(function (card) {

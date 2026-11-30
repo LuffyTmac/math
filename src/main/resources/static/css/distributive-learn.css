@@ -218,7 +218,7 @@ body.pad-shell {
     font-size: clamp(22px, 2.2vw, 27px);
     font-weight: 700;
     text-align: center;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     color: #2b6cb0;
     letter-spacing: 1px;
     border: 2px solid #d6e8fb;
@@ -240,7 +240,7 @@ body.pad-shell {
     border-radius: 12px;
     font-size: clamp(18px, 2vw, 21px);
     font-weight: 700;
-    font-family: Consolas, monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     cursor: pointer;
     user-select: none;
     transition: background .14s ease, transform .1s ease;

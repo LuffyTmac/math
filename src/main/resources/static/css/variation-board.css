@@ -92,7 +92,7 @@
 .vb-col-q {
     display: block;
     min-height: 48px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 15px;
     font-weight: 700;
     line-height: 1.55;
@@ -113,7 +113,7 @@
 }
 .vb-col-answer b {
     color: #2e9e5b;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 13px;
 }
 
@@ -223,7 +223,7 @@
 .vb-bar-label {
     margin-top: 4px;
     max-width: 100%;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 10.5px;
     color: #7b8a9c;
     text-align: center;
@@ -268,7 +268,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 3px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 17px;
     font-weight: 700;
     color: #1f2d3d;
@@ -437,7 +437,7 @@ body.board-immersive .vb-page {
 .vb-all-label {
     margin-top: 4px;
     max-width: 100%;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 10px;
     color: #7b8a9c;
     overflow: hidden;
@@ -483,7 +483,7 @@ body.board-immersive .vb-page {
 /* 弹框题目：方框样式 + 完整展示 */
 .vb-modal-head { flex-wrap: wrap; }
 .vb-modal-stem {
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 14px;
     font-weight: 700;
     color: #3a4b5f;

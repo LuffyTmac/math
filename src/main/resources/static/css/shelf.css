@@ -266,7 +266,7 @@
     background: #f8fbff;
     color: #1f2d3d;
     font-size: 18px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     outline: none;
 }
 .expr-input:focus {

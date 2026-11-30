@@ -218,7 +218,7 @@ body.board-immersive {
     background: #fff;
     border: 1px solid #d7e8fb;
     color: #1f2d3d;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 12px;
     font-weight: 700;
     line-height: 1.45;
@@ -315,7 +315,7 @@ body.board-immersive {
     background: #fff;
     border: 1px solid #cfe4ff;
     color: #1f2d3d;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 20px;
     font-weight: 700;
     word-break: break-all;
@@ -400,4 +400,183 @@ body.bigscreen-mode.board-immersive .sa-modal .layer-badge {
     width: 52px;
     height: 26px;
     font-size: 16px;
+}
+
+/* 书架相对基准的变化：新增绿色虚线，删除红色虚线 */
+.shelf-row.layer-new {
+    border: 1px dashed #2e9e5b;
+    background: #eefaf2;
+}
+.shelf-row.layer-deleted {
+    border: 1px dashed #e53935;
+    background: #fff2f2;
+}
+.shelf-row.layer-new .layer-badge {
+    background: #2e9e5b;
+}
+.shelf-row.layer-deleted .layer-badge {
+    background: #e53935;
+}
+.cell.cell-new {
+    background: rgba(46, 158, 91, .10);
+    border: 1px dashed #2e9e5b;
+}
+.cell.cell-deleted {
+    background: rgba(229, 57, 53, .06);
+    border: 1px dashed #e53935;
+}
+.sa-card .shelf-row.layer-new,
+.sa-card .shelf-row.layer-deleted {
+    padding: 2px 4px;
+}
+
+/* 书架差异图例 */
+.sa-diff-legend {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #5a6b7b;
+    font-weight: 700;
+}
+.sa-diff-legend i {
+    display: inline-block;
+    width: 18px;
+    height: 12px;
+    margin-right: 4px;
+    vertical-align: -1px;
+    border-radius: 2px;
+}
+.sa-diff-legend .dl-new {
+    border: 1px dashed #2e9e5b;
+    background: rgba(46, 158, 91, .10);
+}
+.sa-diff-legend .dl-del {
+    border: 1px dashed #e53935;
+    background: rgba(229, 57, 53, .06);
+}
+
+/* 左右书架底部对齐（以较高一侧为准，较矮一侧贴底） */
+.sa-shelves {
+    align-items: stretch;
+}
+.sa-shelf {
+    justify-content: flex-end;
+}
+.sa-shelf-visual {
+    flex: 0 0 auto;
+    align-self: stretch;
+}
+
+/* 层号不换行：卡片与弹框都自适应加宽 */
+.layer-badge {
+    white-space: nowrap;
+}
+.sa-card .layer-badge {
+    width: auto;
+    min-width: 42px;
+    height: 14px;
+    padding: 0 3px;
+    font-size: 8px;
+}
+.sa-modal .layer-badge {
+    width: auto;
+    min-width: 58px;
+    height: 22px;
+    padding: 0 5px;
+    font-size: 12px;
+}
+
+/* 甬道顶部 KPI：图标 + 已提交 + 人数 + 占比条 */
+.sa-lane-head {
+    justify-content: space-between;
+}
+.sa-lane-kpi {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+.sa-lane-icon {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(62, 230, 255, .12);
+    font-size: 16px;
+    line-height: 1;
+}
+.sa-lane-label {
+    color: #a9cbe6;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+.sa-lane-value {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+.sa-lane-unit {
+    color: #7fa7c7;
+    font-size: 12px;
+    font-weight: 700;
+}
+.sa-lane-meter {
+    flex: 0 0 auto;
+    height: 4px;
+    margin: 0 10px 6px;
+    border-radius: 999px;
+    background: rgba(62, 230, 255, .12);
+    overflow: hidden;
+}
+.sa-lane-meter i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #22b8cf, #5ee6ff);
+    transition: width .4s ease;
+}
+
+/* 甬道 KPI 可读性再加强 */
+.sa-lane-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+}
+.sa-lane-label {
+    font-size: 16px;
+}
+.sa-lane-unit {
+    font-size: 14px;
+}
+.sa-lane-meter {
+    height: 5px;
+    margin-bottom: 7px;
+}
+
+/* 新增为绿色实线，删除保持红色虚线 */
+.shelf-row.layer-new { border: 1px solid #2e9e5b; }
+.cell.cell-new { border: 1px solid #2e9e5b; }
+.sa-diff-legend .dl-new { border: 1px solid #2e9e5b; }
+
+/* 放大书架：左右可视区底部对齐，左右标题仍在顶部 */
+.sa-modal-shelf {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 5px;
+}
+.sa-modal-visual {
+    align-self: end;
+    flex: 0 0 auto;
+}
+
+/* 改一改大屏：卡片算式 15px */
+body.bigscreen-mode.board-immersive .sa-expr {
+    font-size: 15px;
 }

@@ -109,7 +109,7 @@
 }
 .stage-meta b {
     color: #6ff0ff;
-    font-family: Consolas, monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 14px;
 }
 .stage-meta .dot {
@@ -174,7 +174,7 @@
     padding: 6px 13px;
     border-radius: 999px;
     white-space: nowrap;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 15px;
     font-weight: 600;
     color: #d8f7ff;
@@ -367,7 +367,7 @@
     align-items: baseline;
     gap: 3px;
     padding: 7px 12px 0;
-    font-family: Consolas, monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     color: #6ff0ff;
     opacity: .75;
 }
@@ -424,7 +424,7 @@
     padding: 4px 8px;
     font-size: 12px;
     border-radius: 8px;
-    font-family: Consolas, monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-weight: 600;
     color: var(--chip-a-c, #d8f7ff);
     background: var(--chip-a-bg, rgba(62, 230, 255, .12));
@@ -546,7 +546,7 @@
 .lane-cap {
     flex: 0 0 auto;
     padding: 4px 10px 2px;
-    font-family: Consolas, monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 10px;
     letter-spacing: .08em;
     color: #6ff0ff;
@@ -633,7 +633,7 @@
     z-index: 80;
     padding: 4px 10px;
     border-radius: 8px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
     font-size: 12.5px;
     font-weight: 600;
     color: #d8f7ff;
