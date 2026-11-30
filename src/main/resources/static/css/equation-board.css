@@ -427,3 +427,170 @@ body.board-immersive .eq-board-btn.gen {
 
 /* 删除甬道描述后，数量靠右 */
 .eq-lane-head { justify-content: flex-end; }
+
+/* ---------- 等式爆炸效果 ---------- */
+.eq-boom-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+    pointer-events: none;
+}
+.eq-boom-flash {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 34vmax;
+    height: 34vmax;
+    margin: -17vmax 0 0 -17vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(255, 255, 255, .95) 0%,
+        rgba(94, 230, 255, .55) 18%,
+        rgba(74, 144, 226, .22) 42%,
+        transparent 68%);
+    animation: eqBoomFlash .75s ease-out forwards;
+}
+.eq-boom-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18vmax;
+    height: 18vmax;
+    margin: -9vmax 0 0 -9vmax;
+    border-radius: 50%;
+    border: 4px solid rgba(94, 230, 255, .85);
+    box-shadow: 0 0 40px rgba(94, 230, 255, .55), inset 0 0 30px rgba(94, 230, 255, .35);
+    animation: eqBoomRing .95s cubic-bezier(.16, .84, .32, 1) forwards;
+}
+.boom-chip {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 5px 10px;
+    border-radius: 9px;
+    background: rgba(8, 38, 62, .96);
+    border: 1px solid rgba(94, 255, 190, .75);
+    color: #d9fff2;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: clamp(11px, .72vw, 15px);
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+.eq-board-stage.boom-shake {
+    animation: eqBoomShake .6s cubic-bezier(.36, .07, .19, .97);
+}
+@keyframes eqBoomFlash {
+    0% { transform: scale(.1); opacity: 1; }
+    55% { opacity: .9; }
+    100% { transform: scale(1.35); opacity: 0; }
+}
+@keyframes eqBoomRing {
+    0% { transform: scale(.15); opacity: 1; }
+    100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes eqBoomShake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-6px, 4px); }
+    30% { transform: translate(5px, -5px); }
+    45% { transform: translate(-4px, -3px); }
+    60% { transform: translate(4px, 3px); }
+    75% { transform: translate(-2px, 2px); }
+}
+
+/* 甬道生成：从底部向顶部冒出，最新一条在最上面 */
+.lane-rise-up {
+    animation: laneRiseUp .55s cubic-bezier(.22, .85, .32, 1);
+    z-index: 3;
+}
+@keyframes laneRiseUp {
+    0% {
+        transform: translateY(var(--lane-rise, 260px)) scale(.88);
+        opacity: 0;
+    }
+    60% {
+        transform: translateY(-4px) scale(1.02);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* 甬道固定高度：最新在顶部，旧的自然被挤出底部 */
+.eq-lane-body {
+    overflow-y: hidden;
+}
+
+/* 生成算式多彩颜色（漂浮气泡 / 甬道条目 / 爆炸碎片共用） */
+.gc-0 { --gc: 94, 230, 255; --gc-text: #d9fbff; --gc-bg: rgba(8, 45, 70, .92); }
+.gc-1 { --gc: 138, 255, 193; --gc-text: #e2fff0; --gc-bg: rgba(8, 60, 45, .92); }
+.gc-2 { --gc: 255, 209, 102; --gc-text: #fff5d6; --gc-bg: rgba(64, 48, 8, .92); }
+.gc-3 { --gc: 255, 159, 243; --gc-text: #ffe3fb; --gc-bg: rgba(56, 18, 50, .92); }
+.gc-4 { --gc: 162, 155, 254; --gc-text: #ece9ff; --gc-bg: rgba(30, 26, 74, .92); }
+.gc-5 { --gc: 255, 159, 104; --gc-text: #ffeadf; --gc-bg: rgba(64, 32, 12, .92); }
+
+.eq-bubble.gc-0, .eq-bubble.gc-1, .eq-bubble.gc-2,
+.eq-bubble.gc-3, .eq-bubble.gc-4, .eq-bubble.gc-5 {
+    border-color: rgba(var(--gc), .8);
+    color: var(--gc-text);
+    box-shadow: 0 0 14px rgba(var(--gc), .25);
+}
+.lane-bubble.gc-0, .lane-bubble.gc-1, .lane-bubble.gc-2,
+.lane-bubble.gc-3, .lane-bubble.gc-4, .lane-bubble.gc-5 {
+    background: var(--gc-bg);
+    border-color: rgba(var(--gc), .7);
+    color: var(--gc-text);
+}
+.boom-chip.gc-0, .boom-chip.gc-1, .boom-chip.gc-2,
+.boom-chip.gc-3, .boom-chip.gc-4, .boom-chip.gc-5 {
+    border-color: rgba(var(--gc), .8);
+    color: var(--gc-text);
+}
+
+/* 生成后隐藏“还没有学生提交等式”提示 */
+.eq-board-stage.has-generated .eq-board-empty { display: none; }
+
+/* 甬道新算式：字号先小后大，轻微上浮 */
+.lane-rise-up {
+    animation: laneRiseUp .6s cubic-bezier(.22, .85, .32, 1);
+}
+@keyframes laneRiseUp {
+    0% {
+        transform: translateY(var(--lane-rise, 40px)) scale(.18);
+        opacity: 0;
+    }
+    55% {
+        transform: translateY(-2px) scale(1.06);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* 兑牌时保持接近最终字号，只略小一点 */
+.boom-chip {
+    font-size: clamp(14px, .95vw, 19px);
+    padding: 6px 11px;
+}
+/* 甬道新增时不再从极小字号开始 */
+@keyframes laneRiseUp {
+    0% {
+        transform: translateY(var(--lane-rise, 40px)) scale(.82);
+        opacity: 0;
+    }
+    55% {
+        transform: translateY(-2px) scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
