@@ -26,9 +26,6 @@
             <div class="sa-lanes">
                 <section class="sa-lane" th:each="lane : ${lanes}">
                     <header class="sa-lane-head">
-                        <div class="sa-lane-title">
-                            <small th:text="${lane.config}">组合</small>
-                        </div>
                         <span class="sa-lane-count" th:text="${lane.count}">0</span>
                     </header>
 

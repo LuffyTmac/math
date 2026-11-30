@@ -584,3 +584,16 @@ body.board-immersive .vb-page { padding: 0 14px 14px; }
     font-weight: 800;
     letter-spacing: 1px;
 }
+
+/* 题目实际文字在 .vb-stem 内，必须让它继承外层字号，否则仍停留在 17px */
+.vb-col-q .vb-stem {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+/* 题干字号随视口平滑变化：笔记本预览 22px 起，4K 大屏约 52px */
+body.board-immersive .vb-col-q,
+body.board-immersive .vb-col-q .vb-stem {
+    font-size: clamp(22px, 1.35vw, 52px);
+    font-weight: 800;
+}
