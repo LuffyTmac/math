@@ -244,5 +244,60 @@
         });
     })();
 </script>
+
+<script>
+    (function () {
+        function measureWidth(stem) {
+            var range = document.createRange();
+            range.selectNodeContents(stem);
+            return range.getBoundingClientRect().width;
+        }
+        function fitQuestionStems() {
+            var stems = document.querySelectorAll('.vb-col-q .vb-stem');
+            var big = document.body.classList.contains('bigscreen-mode');
+            stems.forEach(function (stem) {
+                if (!big) {
+                    stem.style.removeProperty('font-size');
+                    return;
+                }
+                var panel = stem.closest('.vb-panel');
+                if (panel && panel.hidden) return;
+                var parent = stem.closest('.vb-col-q');
+                if (!parent) return;
+                var size = 30;
+                stem.style.setProperty('font-size', size + 'px', 'important');
+                var guard = 0;
+                while (measureWidth(stem) > parent.clientWidth && size > 12 && guard < 40) {
+                    size -= 1;
+                    stem.style.setProperty('font-size', size + 'px', 'important');
+                    guard++;
+                }
+            });
+        }
+
+        window.fitVariationStems = fitQuestionStems;
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', fitQuestionStems);
+        } else {
+            fitQuestionStems();
+        }
+
+        document.querySelectorAll('.vb-tab').forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                setTimeout(fitQuestionStems, 50);
+            });
+        });
+        document.querySelectorAll('.screen-mode-switch button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                setTimeout(fitQuestionStems, 120);
+            });
+        });
+        var resizeTimer = null;
+        window.addEventListener('resize', function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(fitQuestionStems, 120);
+        });
+    })();
+</script>
 </body>
 </html>

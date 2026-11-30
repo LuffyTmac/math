@@ -101,7 +101,7 @@ public class VariationAdminController {
             int qTotal = st == null ? 0 : st[0];
             int qCorrect = st == null ? 0 : st[1];
             row.put("answerCount", qTotal);
-            row.put("accuracy", qTotal == 0 ? "0.00" : String.format("%.2f", qCorrect * 100.0 / qTotal));
+            row.put("accuracy", qTotal == 0 ? "0" : String.valueOf(Math.round(qCorrect * 100.0 / qTotal)));
             rows.add(row);
         }
 
@@ -164,7 +164,7 @@ public class VariationAdminController {
                 Map<String, Object> d = new HashMap<>();
                 d.put("label", e.getKey());
                 d.put("count", e.getValue());
-                d.put("percent", total == 0 ? 0.0 : Math.round(e.getValue() * 1000.0 / total) / 10.0);
+                d.put("percent", total == 0 ? 0.0 : Math.min(100.0, e.getValue() * 2.0));
                 dist.add(d);
             }
             dist.sort((a, b) -> Integer.compare((Integer) b.get("count"), (Integer) a.get("count")));
@@ -182,7 +182,7 @@ public class VariationAdminController {
                 Map<String, Object> other = new HashMap<>();
                 other.put("label", "其他");
                 other.put("count", rest);
-                other.put("percent", total == 0 ? 0.0 : Math.round(rest * 1000.0 / total) / 10.0);
+                other.put("percent", total == 0 ? 0.0 : Math.min(100.0, rest * 2.0));
                 dist.add(other);
             }
 
@@ -193,7 +193,7 @@ public class VariationAdminController {
             row.put("total", total);
             row.put("correct", correct);
             row.put("wrong", total - correct);
-            row.put("accuracy", total == 0 ? "0.00" : String.format("%.2f", correct * 100.0 / total));
+            row.put("accuracy", total == 0 ? "0" : String.valueOf(Math.round(correct * 100.0 / total)));
             row.put("distribution", dist);
             row.put("allDistribution", allDist);
             rows.add(row);
@@ -367,7 +367,7 @@ public class VariationAdminController {
         model.addAttribute("total", total);
         model.addAttribute("correctCount", correct);
         model.addAttribute("wrongCount", wrongList.size());
-        model.addAttribute("accuracy", total == 0 ? "0.00" : String.format("%.2f", correct * 100.0 / total));
+        model.addAttribute("accuracy", total == 0 ? "0" : String.valueOf(Math.round(correct * 100.0 / total)));
         model.addAttribute("correctList", correctList);
         model.addAttribute("wrongList", wrongList);
         return "variation/admin_detail";

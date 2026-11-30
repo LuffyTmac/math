@@ -383,7 +383,7 @@ body.bigscreen-mode.board-immersive .sa-expr {
 
 /* 改一改大屏：卡片算式缩到 0.7，弹框算式加大两号，层号红字加粗 */
 body.bigscreen-mode.board-immersive .sa-expr {
-    font-size: 25.2px;
+    font-size: 20px;
 }
 body.bigscreen-mode.board-immersive .sa-modal-expr {
     font-size: 28px;

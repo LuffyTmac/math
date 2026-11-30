@@ -638,3 +638,78 @@ body.bigscreen-mode.board-immersive .vb-chart-body {
 .vb-columns > .vb-col:nth-child(1) .vb-col-type { background: #eaf3ff; color: #2f6fb5; }
 .vb-columns > .vb-col:nth-child(2) .vb-col-type { background: #fff0e2; color: #c9662a; }
 .vb-columns > .vb-col:nth-child(3) .vb-col-type { background: #e9f8ef; color: #2e7d4f; }
+
+/* 大屏辨析：题目 32px，其余在当前基础字号上 +2 / +4 */
+body.bigscreen-mode.board-immersive .vb-col-q,
+body.bigscreen-mode.board-immersive .vb-col-q .vb-stem {
+    font-size: 32px !important;
+    line-height: 1.5;
+}
+body.bigscreen-mode.board-immersive .vb-col-answer {
+    font-size: 14px;
+    color: #4d5d6e;
+}
+body.bigscreen-mode.board-immersive .vb-col-answer b {
+    font-size: 15px;
+}
+body.bigscreen-mode.board-immersive .vb-mini span {
+    font-size: 14px;
+    color: #4d5d6e;
+}
+body.bigscreen-mode.board-immersive .vb-mini b {
+    font-size: 18px;
+}
+body.bigscreen-mode.board-immersive .vb-mini.rate b {
+    font-size: 16px;
+}
+body.bigscreen-mode.board-immersive .vb-chart-head {
+    font-size: 14px;
+    color: #4d5d6e;
+}
+body.bigscreen-mode.board-immersive .vb-chart-head small {
+    font-size: 13px;
+    color: #526273;
+}
+
+body.bigscreen-mode.board-immersive .vb-col {
+    min-height: 58vh;
+}
+body.bigscreen-mode.board-immersive .vb-chart-body {
+    flex: 0 0 36vh;
+    height: 36vh;
+    min-height: 0;
+}
+body.bigscreen-mode.board-immersive .vb-bar-value {
+    font-size: 13px;
+    font-weight: 800;
+    color: #3f4f5f;
+}
+body.bigscreen-mode.board-immersive .vb-bar-label {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #3f4f5f;
+}
+
+body.bigscreen-mode.board-immersive .vb-modal-stem {
+    font-size: 32px !important;
+    line-height: 1.5;
+}
+body.bigscreen-mode.board-immersive .vb-all-value {
+    font-size: 13px;
+    font-weight: 800;
+    color: #3f4f5f;
+}
+body.bigscreen-mode.board-immersive .vb-all-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #3f4f5f;
+}
+/* 大屏题目：默认 30px，过长时由 JS 自动缩小，保持单行 */
+body.bigscreen-mode.board-immersive .vb-col-q,
+body.bigscreen-mode.board-immersive .vb-col-q .vb-stem {
+    font-size: 30px !important;
+}
+body.bigscreen-mode.board-immersive .vb-col-q .vb-stem {
+    white-space: nowrap;
+    flex-wrap: nowrap;
+}
