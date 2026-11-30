@@ -12,7 +12,7 @@
 <div class="layout">
     <nav th:replace="layout/common :: sidebar('variation-admin')"></nav>
     <div class="main">
-        <header th:replace="layout/common :: header('变式练习 · 题目详情')"></header>
+        <header th:replace="layout/common :: header('题目详情')"></header>
 
         <div class="content var-detail">
 
@@ -22,7 +22,12 @@
                     <span class="var-tag"
                           th:classappend="${question.type == 'FILL' ? 'fill' : (question.type == 'JUDGE' ? 'judge' : 'choice')}"
                           th:text="${question.type == 'FILL' ? '填空' : (question.type == 'JUDGE' ? '判断' : '选择')}">填空</span>
-                    <a class="var-back" th:href="@{/variation/admin/list}">← 返回列表</a>
+                    <a th:if="${question.type == 'FILL'}" class="var-back"
+                       th:href="@{/variation/admin/board(tab='FILL')}">← 返回到填一填</a>
+                    <a th:if="${question.type == 'JUDGE'}" class="var-back"
+                       th:href="@{/variation/admin/board(tab='JUDGE')}">← 返回到辨一辨</a>
+                    <a th:if="${question.type != 'FILL' and question.type != 'JUDGE'}" class="var-back"
+                       th:href="@{/variation/admin/list}">← 返回列表</a>
                 </div>
                 <div class="var-stem-box">
                     <span class="var-stem" th:attr="data-stem=${question.content}"></span>

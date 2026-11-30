@@ -940,3 +940,67 @@ body.admin-bigscreen { zoom: 1.15; }
     justify-content: flex-start;
     margin-bottom: 10px;
 }
+
+/* ============================================================
+   教室大屏字体优化（1600px 以上）
+   ============================================================ */
+@media (min-width: 1600px) {
+    /* 普通后台页面：表格、表单、按钮、分页 */
+    body.admin-bigscreen .table th,
+    body.admin-bigscreen .table td { font-size: 15px; }
+
+    body.admin-bigscreen .form-group label { font-size: 15px; }
+    body.admin-bigscreen .form-group input[type=text],
+    body.admin-bigscreen .form-group input[type=password],
+    body.admin-bigscreen .form-group input[type=number],
+    body.admin-bigscreen .form-group select,
+    body.admin-bigscreen .form-group textarea { font-size: 15px; }
+
+    body.admin-bigscreen .btn { font-size: 15px; }
+    body.admin-bigscreen .pager-info,
+    body.admin-bigscreen .pager-size { font-size: 14px; }
+    body.admin-bigscreen .tag { font-size: 13px; }
+    body.admin-bigscreen .card-title { font-size: 20px; }
+    body.admin-bigscreen .breadcrumb { font-size: 17px; }
+    body.admin-bigscreen .bounty-card .bc-stat { font-size: 14px; }
+
+    /* 精准辨析看板 */
+    body.board-immersive .vb-col-q { font-size: 22px; }
+    body.board-immersive .vb-col-index { font-size: 14px; }
+    body.board-immersive .vb-col-type { font-size: 12px; }
+    body.board-immersive .vb-mini span { font-size: 12.5px; }
+    body.board-immersive .vb-mini b { font-size: 20px; }
+    body.board-immersive .vb-mini.rate b { font-size: 18px; }
+    body.board-immersive .vb-chart-head { font-size: 13.5px; }
+    body.board-immersive .vb-bar-value { font-size: 12.5px; }
+    body.board-immersive .vb-bar-label { font-size: 12px; }
+    body.board-immersive .vb-toolbar-title { font-size: 20px; }
+    body.board-immersive .vb-back { font-size: 14px; }
+
+    /* 写一写看板 */
+    body.board-immersive .eq-board-btn { font-size: 15px; }
+    body.board-immersive .eq-board-count-text { font-size: 15px; }
+    body.board-immersive .eq-lane-count { font-size: 14px; }
+
+    /* 改一改看板 */
+    body.board-immersive .sa-card-top b { font-size: 14px; }
+    body.board-immersive .sa-card-top span { font-size: 10.5px; }
+    body.board-immersive .sa-expr { font-size: 13.5px; }
+    body.board-immersive .sa-lane-title small { font-size: 14px; }
+    body.board-immersive .sa-lane-count { font-size: 13px; }
+    body.board-immersive .sa-side-label { font-size: 11px; }
+
+    /* 智慧改造看板 */
+    body.board-immersive .snb-hero-text h1 { font-size: 24px; }
+    body.board-immersive .snb-hero-text p { font-size: 14px; }
+    body.board-immersive .snb-stat span { font-size: 12px; }
+    body.board-immersive .snb-stat b { font-size: 28px; }
+    body.board-immersive .snb-combo { font-size: 18px; }
+    body.board-immersive .snb-count b { font-size: 26px; }
+    body.board-immersive .snb-names span { font-size: 12px; }
+
+    /* 看图列式看板 */
+    body.board-immersive .bubble { font-size: 15px; }
+    body.board-immersive .tunnel-head .num { font-size: 14px; }
+    body.board-immersive .tunnel-head .unit { font-size: 12px; }
+}
