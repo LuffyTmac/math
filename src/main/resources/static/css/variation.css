@@ -1344,3 +1344,65 @@
     opacity: .88;
     background: #f3f6fa;
 }
+
+/* 填空题：每个空可动态添加多个可接受答案 */
+.answer-group {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border: 1px solid #e3ebf5;
+    border-radius: 10px;
+    background: #fafcff;
+}
+.answer-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.answer-group-label {
+    color: #3f4f5f;
+    font-size: 14px;
+    font-weight: 800;
+}
+.answer-add {
+    border: none;
+    background: none;
+    color: #2f7ed8;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.answer-add:hover { color: #1b5fae; }
+.answer-group-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.answer-alt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.answer-alt input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #d7e3f0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+.answer-remove {
+    flex: 0 0 auto;
+    border: none;
+    background: none;
+    color: #d9534f;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.answer-remove:disabled {
+    color: #b0bec5;
+    cursor: default;
+}

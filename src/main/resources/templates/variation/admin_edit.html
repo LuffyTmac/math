@@ -22,6 +22,7 @@
                           data-type=${question != null ? question.type : ''},
                           data-content=${question != null ? question.content : ''},
                           data-answers=${answersJson},
+                          data-answer-groups=${answerGroupsJson},
                           data-judge=${question != null and question.type == 'JUDGE' ? question.answer : ''},
                           data-options=${optionsJson},
                           data-correct=${correctOption},

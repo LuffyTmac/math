@@ -96,6 +96,7 @@
         type: editData.getAttribute('data-type') || '',
         content: editData.getAttribute('data-content') || '',
         answers: [],
+        answerGroups: [],
         judge: editData.getAttribute('data-judge') || '',
         options: [],
         correct: 0,
@@ -110,7 +111,21 @@
         state.options = JSON.parse(editData.getAttribute('data-options') || '[]');
     } catch (e) {
         state.options = [];
+    }    try {
+        var rawGroups = JSON.parse(editData.getAttribute('data-answer-groups') || '[]');
+        if (Array.isArray(rawGroups)) {
+            state.answerGroups = rawGroups.map(function (g) {
+                if (!Array.isArray(g)) return [String(g == null ? '' : g)];
+                return g.map(function (v) { return String(v == null ? '' : v); });
+            });
+        }
+    } catch (e) {
+        state.answerGroups = [];
     }
+    if (!state.answerGroups.length && state.answers.length) {
+        state.answerGroups = state.answers.map(function (v) { return [v]; });
+    }
+
     state.options = state.options.map(function (o) {
         return Array.isArray(o) ? o.slice() : [String(o)];
     });
@@ -145,42 +160,101 @@
 
     function readAnswerInputs() {
         if (!answersEl) return;
-        var inputs = answersEl.querySelectorAll('input');
-        for (var i = 0; i < inputs.length; i++) {
-            state.answers[i] = inputs[i].value;
-        }
+        var groups = answersEl.querySelectorAll('.answer-group');
+        if (!groups.length) return;
+        state.answerGroups = [];
+        groups.forEach(function (group) {
+            var values = [];
+            group.querySelectorAll('input').forEach(function (input) {
+                values.push(input.value);
+            });
+            state.answerGroups.push(values);
+        });
+        state.answers = state.answerGroups.map(function (g) { return g[0] || ''; });
     }
 
-    function renderAnswers() {
+    function renderAnswers(skipRead) {
         if (!answersEl) return;
-        readAnswerInputs();
+        if (!skipRead) readAnswerInputs();
         var count = blankCount();
-        var values = [];
+        var groups = [];
         for (var i = 0; i < count; i++) {
-            values.push(state.answers[i] || '');
+            var g = state.answerGroups[i];
+            if (!Array.isArray(g) || !g.length) {
+                g = [state.answers[i] || ''];
+            }
+            groups.push(g.slice());
         }
-        state.answers = values;
+        state.answerGroups = groups;
+        state.answers = groups.map(function (g) { return g[0] || ''; });
 
         answersEl.innerHTML = '';
         for (var j = 0; j < count; j++) {
-            var wrap = document.createElement('label');
-            wrap.className = 'answer-item';
-            var span = document.createElement('span');
-            span.textContent = '第 ' + (j + 1) + ' 空';
-            var input = document.createElement('input');
-            input.type = 'text';
-            input.value = values[j];
-            input.maxLength = 8;
-            input.setAttribute('data-index', String(j));
-            input.addEventListener('input', function () {
-                state.answers[Number(this.getAttribute('data-index'))] = this.value;
-            });
-            wrap.appendChild(span);
-            wrap.appendChild(input);
-            answersEl.appendChild(wrap);
+            (function (index) {
+                var group = document.createElement('div');
+                group.className = 'answer-group';
+
+                var head = document.createElement('div');
+                head.className = 'answer-group-head';
+                var label = document.createElement('span');
+                label.className = 'answer-group-label';
+                label.textContent = '第 ' + (index + 1) + ' 空';
+                var add = document.createElement('button');
+                add.type = 'button';
+                add.className = 'answer-add';
+                add.textContent = '＋ 添加答案';
+                head.appendChild(label);
+                head.appendChild(add);
+                group.appendChild(head);
+
+                var list = document.createElement('div');
+                list.className = 'answer-group-list';
+
+                function renderAlts() {
+                    list.innerHTML = '';
+                    var values = state.answerGroups[index] || [''];
+                    values.forEach(function (val, altIndex) {
+                        var row = document.createElement('div');
+                        row.className = 'answer-alt';
+                        var input = document.createElement('input');
+                        input.type = 'text';
+                        input.value = val;
+                        input.maxLength = 8;
+                        input.placeholder = altIndex === 0 ? '正确答案' : '可接受的另一种答案';
+                        input.addEventListener('input', function () {
+                            state.answerGroups[index][altIndex] = this.value;
+                            state.answers[index] = state.answerGroups[index][0] || '';
+                        });
+                        var remove = document.createElement('button');
+                        remove.type = 'button';
+                        remove.className = 'answer-remove';
+                        remove.textContent = '移除';
+                        remove.disabled = values.length <= 1;
+                        remove.addEventListener('click', function () {
+                            if (state.answerGroups[index].length <= 1) return;
+                            readAnswerInputs();
+                            state.answerGroups[index].splice(altIndex, 1);
+                            renderAnswers(true);
+                        });
+                        row.appendChild(input);
+                        row.appendChild(remove);
+                        list.appendChild(row);
+                    });
+                }
+                renderAlts();
+
+                add.addEventListener('click', function () {
+                    readAnswerInputs();
+                    if (!state.answerGroups[index]) state.answerGroups[index] = [''];
+                    state.answerGroups[index].push('');
+                    renderAnswers(true);
+                });
+
+                group.appendChild(list);
+                answersEl.appendChild(group);
+            })(j);
         }
     }
-
     function renderContent() {
         if (!qContent) return;
         qContent.innerHTML = '';
@@ -303,6 +377,7 @@
             if (type !== state.type) {
                 state.type = type;
                 state.answers = [];
+                state.answerGroups = [];
                 if (type === 'CHOICE' && state.options.length === 0) {
                     state.options = [[], [], [], []];
                     state.correct = 0;
@@ -466,13 +541,20 @@
                     showModal('😯', '填空题至少要放一个 □ 哦～');
                     return;
                 }
-                for (var i = 0; i < state.answers.length; i++) {
-                    if (!state.answers[i] || !state.answers[i].trim()) {
-                        showModal('😯', '第 ' + (i + 1) + ' 空还没填正确答案～');
+                readAnswerInputs();
+                if (state.answerGroups.length !== blankCount()) {
+                    showModal('😯', '空的数量和答案组数量不一致，请刷新后重试～');
+                    return;
+                }
+                for (var i = 0; i < state.answerGroups.length; i++) {
+                    var valid = (state.answerGroups[i] || []).filter(function (v) {
+                        return v && v.trim();
+                    });
+                    if (!valid.length) {
+                        showModal('😯', '第 ' + (i + 1) + ' 空还没填正确答案哦～');
                         return;
                     }
-                }
-            } else if (state.type === 'JUDGE') {
+                }            } else if (state.type === 'JUDGE') {
                 if (!state.judge) {
                     showModal('😯', '请选择这道题是正确还是错误～');
                     return;
@@ -522,6 +604,7 @@
                 type: state.type,
                 content: state.content,
                 answers: state.answers,
+                answerGroups: state.type === 'FILL' ? state.answerGroups : null,
                 judgeAnswer: state.judge,
                 options: state.type === 'CHOICE' ? state.options : null,
                 correctOption: state.type === 'CHOICE' ? state.correct : null,

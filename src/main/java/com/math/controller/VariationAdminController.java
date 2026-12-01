@@ -13,6 +13,7 @@ import com.math.mapper.SysUserMapper;
 import com.math.mapper.VariationAnswerMapper;
 import com.math.mapper.VariationQuestionMapper;
 import com.math.util.VariationChoiceCodec;
+import com.math.util.VariationFillAnswerCodec;
 import com.math.util.VariationValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -247,6 +248,7 @@ public class VariationAdminController {
     public String addForm(Model model) {
         model.addAttribute("question", null);
         model.addAttribute("answersJson", "[]");
+        model.addAttribute("answerGroupsJson", "[]");
         model.addAttribute("optionsJson", "[]");
         model.addAttribute("correctOption", 0);
         return "variation/admin_edit";
@@ -268,6 +270,7 @@ public class VariationAdminController {
         }
         model.addAttribute("question", question);
         model.addAttribute("answersJson", toJson(answers));
+        model.addAttribute("answerGroupsJson", VariationFillAnswerCodec.encode(VariationFillAnswerCodec.decode(question.getAnswer())));
         model.addAttribute("optionsJson", optionsJson);
         model.addAttribute("correctOption", correctOption);
         return "variation/admin_edit";
@@ -286,6 +289,28 @@ public class VariationAdminController {
         }
         String judgeAnswer = form.getJudgeAnswer();
 
+        List<List<String>> answerGroups = new ArrayList<>();
+        if (form.getAnswerGroups() != null) {
+            for (List<String> group : form.getAnswerGroups()) {
+                List<String> values = new ArrayList<>();
+                if (group != null) {
+                    for (String a : group) {
+                        String v = VariationValidator.normalize(a);
+                        if (!v.isEmpty()) {
+                            values.add(v);
+                        }
+                    }
+                }
+                answerGroups.add(values);
+            }
+        } else if (!answers.isEmpty()) {
+            for (String a : answers) {
+                List<String> values = new ArrayList<>();
+                values.add(a);
+                answerGroups.add(values);
+            }
+        }
+
         List<List<String>> options = new ArrayList<>();
         if (form.getOptions() != null) {
             for (List<String> o : form.getOptions()) {
@@ -300,15 +325,20 @@ public class VariationAdminController {
         }
         Integer correctOption = form.getCorrectOption();
 
-        String error = VariationValidator.validateQuestion(type, content, answers, judgeAnswer,
-                options, correctOption);
+        String error;
+        if ("FILL".equals(type)) {
+            error = VariationValidator.validateFillAnswers(content, answerGroups);
+        } else {
+            error = VariationValidator.validateQuestion(type, content, answers, judgeAnswer,
+                    options, correctOption);
+        }
         if (error != null) {
             return fail(error);
         }
 
         String storedAnswer;
         if ("FILL".equals(type)) {
-            storedAnswer = toJson(answers);
+            storedAnswer = VariationFillAnswerCodec.encode(answerGroups);
         } else if ("CHOICE".equals(type)) {
             storedAnswer = VariationChoiceCodec.encode(options, correctOption == null ? 0 : correctOption);
         } else {
@@ -460,15 +490,7 @@ public class VariationAdminController {
     }
 
     private List<String> parseAnswers(String json) {
-        if (json == null || json.isEmpty()) {
-            return Collections.emptyList();
-        }
-        try {
-            return objectMapper.readValue(json, new TypeReference<List<String>>() {
-            });
-        } catch (Exception e) {
-            return Collections.emptyList();
-        }
+        return VariationFillAnswerCodec.flatDisplay(VariationFillAnswerCodec.decode(json));
     }
 
     private String toJson(Object list) {

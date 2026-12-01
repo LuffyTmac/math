@@ -20,6 +20,8 @@ public class VariationQuestionForm {
 
     /** 填空题每个空的答案（数量与 □ 一致） */
     private List<String> answers;
+    /** 填空题：每个空的多个可接受答案 */
+    private List<List<String>> answerGroups;
 
     /** 判断题答案：TRUE / FALSE */
     private String judgeAnswer;

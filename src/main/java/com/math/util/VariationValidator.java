@@ -185,6 +185,63 @@ public final class VariationValidator {
         return "TRUE".equalsIgnoreCase(answer) ? "正确" : "错误";
     }
 
+    /** 校验填空题每个空的多个可接受答案。 */
+    public static String validateFillAnswers(String content, List<List<String>> groups) {
+        int blanks = blankCount(content == null ? "" : content);
+        if (blanks < 1) {
+            return "填空题至少放一个 □ 哦～";
+        }
+        if (groups == null || groups.size() != blanks) {
+            return "空的数量和答案组数量要一致哦～";
+        }
+        for (List<String> group : groups) {
+            if (group == null || group.isEmpty()) {
+                return "每个空至少要填一个正确答案哦～";
+            }
+            if (group.size() > 8) {
+                return "每个空最多设置 8 个可接受答案哦～";
+            }
+            Set<String> seen = new HashSet<>();
+            for (String a : group) {
+                String v = normalize(a);
+                if (v.isEmpty()) {
+                    continue;
+                }
+                if (!v.matches("^[0-9+\\-×()]+$")) {
+                    return "答案只能用数字和 + − × ( ) 哦～";
+                }
+                seen.add(v);
+            }
+            if (seen.isEmpty()) {
+                return "每个空至少要填一个正确答案哦～";
+            }
+        }
+        return null;
+    }
+
+    /** 学生每空答案与任意一个可接受答案匹配即为正确。 */
+    public static boolean checkFillGroups(List<List<String>> groups, List<String> student) {
+        if (groups == null || student == null || groups.size() != student.size()) {
+            return false;
+        }
+        for (int i = 0; i < groups.size(); i++) {
+            List<String> group = groups.get(i);
+            if (group == null || group.isEmpty()) {
+                return false;
+            }
+            boolean ok = false;
+            for (String correct : group) {
+                if (sameToken(correct, student.get(i))) {
+                    ok = true;
+                    break;
+                }
+            }
+            if (!ok) {
+                return false;
+            }
+        }
+        return true;
+    }
     public static List<String> asList(List<String> list) {
         return list;
     }

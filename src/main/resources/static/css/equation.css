@@ -390,3 +390,67 @@
     from { transform: scale(.92); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
 }
+
+/* 写一写：照着样子标红，已提交等式删除链接 */
+.eq-hero-red {
+    color: #e53935;
+    font-weight: 900;
+}
+.eq-del {
+    margin-left: 4px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #e53935;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.eq-del:hover { color: #b71c1c; }
+.eq-del:disabled { color: #b0bec5; cursor: default; }
+
+/* 写一写引导：两个示例算式各占一行、左对齐、红色 */
+.eq-hero-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+.eq-hero-label {
+    font-size: 14px;
+    color: #7b8a9c;
+    font-weight: 700;
+}
+.eq-hero-formula {
+    color: #e53935;
+    font-weight: 800;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
+    font-size: clamp(16px, 1.4vw, 20px);
+    line-height: 1.35;
+    white-space: nowrap;
+}
+.eq-hero-copy {
+    margin-top: 2px;
+    font-size: 14px;
+    color: #1f2d3d;
+    font-weight: 700;
+}
+
+/* 删除确认弹框按钮 */
+.eq-confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+.eq-modal-btn.ghost {
+    background: #f5f7fa;
+    color: #546e7a;
+    border: 1px solid #dde5ee;
+}
+.eq-modal-btn.ghost:hover { background: #eceff3; }
+.eq-modal-btn.danger {
+    background: linear-gradient(135deg, #e53935, #ef6c6c);
+}
+.eq-modal-btn.danger:hover { filter: brightness(1.03); }

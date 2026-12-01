@@ -82,6 +82,29 @@ public class EquationController {
         return result;
     }
 
+    @PostMapping("/learn/equation/delete")
+    @ResponseBody
+    public Map<String, Object> delete(@RequestParam(required = false) Long id, Principal principal) {
+        SysUser me = currentUser(principal);
+        if (me == null) {
+            return fail("请先登录后再删除。");
+        }
+        if (id == null) {
+            return fail("参数错误。");
+        }
+        EquationAnswer answer = answerMapper.selectById(id);
+        if (answer == null) {
+            return fail("这条等式不存在或已删除。");
+        }
+        if (answer.getStudentId() == null || !answer.getStudentId().equals(me.getId())) {
+            return fail("只能删除自己提交的等式。");
+        }
+        answerMapper.deleteById(id);
+        Map<String, Object> result = new HashMap<>();
+        result.put("success", true);
+        result.put("message", "已删除");
+        return result;
+    }
     private SysUser currentUser(Principal principal) {
         if (principal == null) {
             return null;

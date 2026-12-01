@@ -23,7 +23,12 @@
                 <div class="eq-hero">
                     <span class="eq-emoji">✍️</span>
                     <div>
-                        <h1>先观察黑板上的等式，找找规律<br>再照着样子写几个这样的等式。</h1>
+                        <h1 class="eq-hero-prompt">
+                            <span class="eq-hero-label">照着样子：</span>
+                            <span class="eq-hero-formula">25×(5+3)=25×5+25×3</span>
+                            <span class="eq-hero-formula">30×(4+6)=30×4+30×6</span>
+                            <span class="eq-hero-copy">仿写一个这样的等式</span>
+                        </h1>
                     </div>
                 </div>
 
@@ -68,8 +73,9 @@
                         th:text="${recent != null ? recent.size() : 0}">0</span></h2>
                 <div class="eq-list-wrap">
                     <ul class="eq-list" id="eqList">
-                        <li class="eq-item" th:each="a : ${recent}">
+                        <li class="eq-item" th:each="a : ${recent}" th:attr="data-id=${a.id}">
                             <span class="eq-expr" th:text="${a.expression}">3×(4+5)=3×4+3×5</span>
+                            <button type="button" class="eq-del" th:attr="data-id=${a.id}">删除</button>
                         </li>
                     </ul>
                     <p class="eq-empty" id="eqEmpty" th:if="${recent == null or recent.isEmpty()}">
@@ -88,6 +94,17 @@
         <div class="eq-modal-emoji" id="eqResultEmoji">🎉</div>
         <div class="eq-modal-text" id="eqResultText">提交成功！</div>
         <button type="button" class="eq-modal-btn" id="eqResultOk">好的</button>
+    </div>
+</div>
+<!-- 删除确认：居中弹框 -->
+<div class="eq-modal-mask" id="eqDeleteModal" aria-hidden="true">
+    <div class="eq-modal" role="dialog" aria-modal="true">
+        <div class="eq-modal-emoji">🗑️</div>
+        <div class="eq-modal-text">确定删除这条等式吗？</div>
+        <div class="eq-confirm-actions">
+            <button type="button" class="eq-modal-btn ghost" id="eqDeleteCancel">取消</button>
+            <button type="button" class="eq-modal-btn danger" id="eqDeleteOk">删除</button>
+        </div>
     </div>
 </div>
 <script th:src="@{/js/equation.js}"></script>

@@ -111,7 +111,7 @@ public class SecurityConfig {
             // CSRF：/hello 是公开展示页；/distributive/submit 虽需登录，但学生页可能长时间停留，
             // 学生页可能长时间停留在 Pad 上，session 过期/服务重启后页面里的旧 token 会失效，
             // 继续校验只会让小朋友看到 403（该接口无登录态、无敏感操作，放行不影响安全）。
-            .csrf().ignoringAntMatchers("/hello", "/distributive/submit", "/learn/equation/submit", "/learn/bookshelf/submit", "/variation/submit", "/learn/shelf-new/submit");
+            .csrf().ignoringAntMatchers("/hello", "/distributive/submit", "/learn/equation/submit", "/learn/equation/delete", "/learn/bookshelf/submit", "/variation/submit", "/learn/shelf-new/submit");
 
         return http.build();
     }

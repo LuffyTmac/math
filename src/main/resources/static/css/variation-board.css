@@ -926,3 +926,16 @@ body.bigscreen-mode.board-immersive .vb-answer-kpi b {
 .vb-answer-kpis {
     margin: 10px 0 0;
 }
+
+/* 答题情况：题目最多两个数字，左右两栏完整展示，不再横向滚动 */
+.vb-answer-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: visible;
+    padding-bottom: 0;
+}
+.vb-answer-col {
+    min-width: 0;
+}
+.vb-answer-list {
+    overflow-x: hidden;
+}

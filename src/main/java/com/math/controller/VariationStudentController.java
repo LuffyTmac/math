@@ -12,6 +12,7 @@ import com.math.mapper.SysUserMapper;
 import com.math.mapper.VariationAnswerMapper;
 import com.math.mapper.VariationQuestionMapper;
 import com.math.util.VariationChoiceCodec;
+import com.math.util.VariationFillAnswerCodec;
 import com.math.util.VariationValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -151,14 +152,14 @@ public class VariationStudentController {
         String storedAnswer;
 
         if ("FILL".equals(question.getType())) {
-            List<String> correctAnswers = parseAnswers(question.getAnswer());
+            List<List<String>> correctGroups = VariationFillAnswerCodec.decode(question.getAnswer());
             List<String> studentAnswers = new ArrayList<>();
             if (form.getAnswers() != null) {
                 for (String a : form.getAnswers()) {
                     studentAnswers.add(VariationValidator.normalize(a));
                 }
             }
-            correct = VariationValidator.checkFill(correctAnswers, studentAnswers);
+            correct = VariationValidator.checkFillGroups(correctGroups, studentAnswers);
             storedAnswer = toJson(studentAnswers);
         } else if ("CHOICE".equals(question.getType())) {
             ChoiceAnswer choice = VariationChoiceCodec.decode(question.getAnswer());
@@ -206,15 +207,7 @@ public class VariationStudentController {
     }
 
     private List<String> parseAnswers(String json) {
-        if (json == null || json.isEmpty()) {
-            return Collections.emptyList();
-        }
-        try {
-            return objectMapper.readValue(json, new TypeReference<List<String>>() {
-            });
-        } catch (Exception e) {
-            return Collections.emptyList();
-        }
+        return VariationFillAnswerCodec.flatDisplay(VariationFillAnswerCodec.decode(json));
     }
 
     private String toJson(List<String> list) {
