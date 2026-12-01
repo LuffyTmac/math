@@ -26,6 +26,7 @@
             var newLayer = layer > baseLayers;
             var row = document.createElement('div');
             row.className = 'shelf-row';
+            if (layer === 1) row.classList.add('layer-first');
             if (deletedLayer) row.classList.add('layer-deleted');
             if (newLayer) row.classList.add('layer-new');
 
@@ -59,7 +60,20 @@
                 }
             }
 
-            row.appendChild(books);
+            if (!simple && layer === 1) {
+                var wrap = document.createElement('div');
+                wrap.className = 'books-with-brace';
+                wrap.appendChild(books);
+                var brace = document.createElement('div');
+                brace.className = 'shelf-brace';
+                brace.innerHTML = '<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">' +
+                    '<path d="M2 3 C18 3 24 13 48 13 L50 16 L52 13 C76 13 82 3 98 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>' +
+                    '<span class="shelf-brace-count">' + books.children.length + ' 格</span>';
+                wrap.appendChild(brace);
+                row.appendChild(wrap);
+            } else {
+                row.appendChild(books);
+            }
             container.appendChild(row);
         }
     }

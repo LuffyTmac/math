@@ -473,3 +473,26 @@
     cursor: pointer;
 }
 .shelf-modal-ok:hover { filter: brightness(1.05); }
+
+/* 第一层加括号后，层号保持顶部对齐 */
+.shelf-row.layer-first {
+    align-items: flex-start;
+}
+.shelf-row.layer-first .layer-badge {
+    margin-top: 1px;
+}
+
+/* 我要调整按钮呼吸闪烁 */
+.edit-toggle:not(.editing):not(:disabled) {
+    animation: shelfEditPulse 2s ease-in-out infinite;
+}
+@keyframes shelfEditPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(47, 126, 216, .15);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(47, 126, 216, .12);
+        transform: scale(1.03);
+    }
+}

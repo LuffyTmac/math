@@ -103,6 +103,7 @@
 
             editButtons[side].textContent = isEditing ? '✖ 取消' : '✏️ 我要调整';
             editButtons[side].disabled = isDimmed;
+            editButtons[side].classList.toggle('editing', isEditing);
 
             controls[side].forEach(function (id) {
                 var btn = document.getElementById(id);
