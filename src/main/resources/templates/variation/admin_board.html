@@ -32,57 +32,48 @@
                         <a class="vb-col-q" th:href="@{/variation/admin/detail(id=${r.id})}">
                             <span class="vb-stem" th:attr="data-stem=${r.content}">15×8+15×□=15×(8+2)</span>
                         </a>
-                        <div class="vb-col-answer">正确答案：<b th:text="${r.answerText}">2</b></div>
 
-                        <div class="vb-col-stats">
-                            <div class="vb-mini">
-                                <span>作答</span><b th:text="${r.total}">0</b>
-                            </div>
-                            <div class="vb-mini ok">
-                                <span>正确</span><b th:text="${r.correct}">0</b>
-                            </div>
-                            <div class="vb-mini bad">
-                                <span>错误</span><b th:text="${r.wrong}">0</b>
-                            </div>
-                            <div class="vb-mini rate">
-                                <span>准确率</span><b th:text="${r.accuracy} + '%'">0.00%</b>
-                            </div>
+
+                        <div class="vb-answer-kpis">
+                            <span class="vb-answer-kpi ok">正确 <b th:text="${r.correct}">0</b></span>
+                            <span class="vb-answer-kpi bad">错误 <b th:text="${r.wrong}">0</b></span>
                         </div>
 
-                        <div class="vb-chart">
-                            <div class="vb-chart-head">
-                                <span>答案分布</span>
+                        <div class="vb-answer-lists">
+                            <div class="vb-answer-headline">
+                                <span>答题情况</span>
                                 <small th:text="'共 ' + ${r.total} + ' 人'">共 0 人</small>
                             </div>
-                            <div class="vb-chart-body">
-                                <div class="vb-bars">
-                                    <div class="vb-bar-item" th:each="d : ${r.distribution}">
-                                        <span class="vb-bar-value" th:text="${d.count}">0</span>
-                                        <div class="vb-bar-track">
-                                            <i th:style="'height:' + ${d.percent} + '%'"></i>
+                            <div class="vb-answer-cols">
+                                <div class="vb-answer-col ok">
+                                    <div class="vb-answer-head">
+                                        <span>✓ 答对</span>
+                                        <b th:text="${r.correct} + ' 人'">0 人</b>
+                                    </div>
+                                    <div class="vb-answer-list">
+                                        <div class="vb-answer-item" th:each="s : ${r.correctStudents}">
+                                            <span class="vb-answer-name" th:text="${s.name}">学生</span>
+                                            <span class="vb-answer-value" th:text="${s.answer}">答案</span>
                                         </div>
-                                        <span class="vb-bar-label" th:text="${d.label}" th:title="${d.label}">2</span>
+                                        <p class="vb-answer-empty" th:if="${r.correctStudents == null or r.correctStudents.isEmpty()}">暂无</p>
                                     </div>
                                 </div>
-                                <p class="vb-chart-empty" th:if="${r.distribution == null or r.distribution.isEmpty()}">
-                                    还没有同学作答
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- 完整分布（点击柱状图弹框用） -->
-                        <div class="vb-all-source" hidden th:attr="data-title=${r.content}">
-                            <div class="vb-all-bars">
-                                <div class="vb-all-bar" th:each="d : ${r.allDistribution}">
-                                    <span class="vb-all-value" th:text="${d.count}">0</span>
-                                    <div class="vb-all-track">
-                                        <i th:style="'height:' + ${d.percent} + '%'"></i>
+                                <div class="vb-answer-col bad">
+                                    <div class="vb-answer-head">
+                                        <span>✗ 答错</span>
+                                        <b th:text="${r.wrong} + ' 人'">0 人</b>
                                     </div>
-                                    <span class="vb-all-label" th:utext="${#strings.replace(d.label, '、', '、<wbr/>')}" th:title="${d.label}">2</span>
+                                    <div class="vb-answer-list">
+                                        <div class="vb-answer-item" th:each="s : ${r.wrongStudents}">
+                                            <span class="vb-answer-name" th:text="${s.name}">学生</span>
+                                            <span class="vb-answer-value" th:text="${s.answer}">答案</span>
+                                        </div>
+                                        <p class="vb-answer-empty" th:if="${r.wrongStudents == null or r.wrongStudents.isEmpty()}">暂无</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </article>
+                        </article>
                 </div>
 
                 <p class="vb-empty" th:if="${fillRows == null or fillRows.isEmpty()}">还没有填空题～</p>
@@ -99,26 +90,11 @@
                         <a class="vb-col-q" th:href="@{/variation/admin/detail(id=${r.id})}">
                             <span class="vb-stem" th:attr="data-stem=${r.content}">3×(4+5)=3×4+3×5</span>
                         </a>
-                        <div class="vb-col-answer">正确答案：<b th:text="${r.answerText}">正确</b></div>
 
-                        <div class="vb-col-stats">
-                            <div class="vb-mini">
-                                <span>作答</span><b th:text="${r.total}">0</b>
-                            </div>
-                            <div class="vb-mini ok">
-                                <span>正确</span><b th:text="${r.correct}">0</b>
-                            </div>
-                            <div class="vb-mini bad">
-                                <span>错误</span><b th:text="${r.wrong}">0</b>
-                            </div>
-                            <div class="vb-mini rate">
-                                <span>准确率</span><b th:text="${r.accuracy} + '%'">0.00%</b>
-                            </div>
-                        </div>
 
                         <div class="vb-chart">
                             <div class="vb-chart-head">
-                                <span>答案分布</span>
+                                <span>人数分布</span>
                                 <small th:text="'共 ' + ${r.total} + ' 人'">共 0 人</small>
                             </div>
                             <div class="vb-chart-body">
@@ -179,7 +155,7 @@
     <div class="vb-modal" role="dialog" aria-modal="true">
         <button type="button" class="vb-modal-close" id="vbModalClose">✕</button>
         <div class="vb-modal-head">
-            <span>答案分布（全部）</span>
+            <span th:text="${mode == 'JUDGE'} ? '人数分布（全部）' : '答案分布（全部）'">答案分布（全部）</span>
             <span class="vb-modal-stem" id="vbModalTitle"></span>
         </div>
         <div class="vb-modal-chart" id="vbModalChart"></div>

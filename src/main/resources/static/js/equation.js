@@ -15,6 +15,10 @@
     var list = document.getElementById('eqList');
     var empty = document.getElementById('eqEmpty');
     var countEl = document.getElementById('eqCount');
+    var resultModal = document.getElementById('eqResultModal');
+    var resultEmoji = document.getElementById('eqResultEmoji');
+    var resultText = document.getElementById('eqResultText');
+    var resultOk = document.getElementById('eqResultOk');
 
     var MAX_LENGTH = 40;
     var HISTORY_LIMIT = 10;
@@ -48,11 +52,25 @@
         hideResult();
     }
 
+    function closeResultModal() {
+        if (!resultModal) return;
+        resultModal.classList.remove('open');
+        resultModal.setAttribute('aria-hidden', 'true');
+    }
+
     function hideResult() {
         resultBox.hidden = true;
+        closeResultModal();
     }
 
     function showResult(ok, text) {
+        if (resultModal) {
+            resultEmoji.textContent = ok ? '🎉' : '🤔';
+            resultText.textContent = text;
+            resultModal.classList.add('open');
+            resultModal.setAttribute('aria-hidden', 'false');
+            return;
+        }
         resultBox.hidden = false;
         resultBox.className = 'eq-result ' + (ok ? 'ok' : 'bad');
         resultBox.textContent = (ok ? '🎉 ' : '🤔 ') + text;
@@ -149,8 +167,18 @@
     }
 
     // 支持实体键盘（Pad 上也可以接键盘用）
+    if (resultOk) resultOk.addEventListener('click', closeResultModal);
+    if (resultModal) {
+        resultModal.addEventListener('click', function (e) {
+            if (e.target === resultModal) closeResultModal();
+        });
+    }
     document.addEventListener('keydown', function (e) {
         var k = e.key;
+        if (resultModal && resultModal.classList.contains('open')) {
+            if (k === 'Escape') closeResultModal();
+            return;
+        }
         if (/^[0-9]$/.test(k) || k === '+' || k === '-' || k === '(' || k === ')' || k === '=') {
             append(k);
             e.preventDefault();

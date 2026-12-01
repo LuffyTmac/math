@@ -713,3 +713,216 @@ body.bigscreen-mode.board-immersive .vb-col-q .vb-stem {
     white-space: nowrap;
     flex-wrap: nowrap;
 }
+
+/* 判一判：只保留题目和人数分布，图表填满剩余空间 */
+body.bigscreen-mode.board-immersive .judge-cols .vb-col {
+    min-height: 64vh;
+}
+body.bigscreen-mode.board-immersive .judge-cols .vb-chart-body {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 240px;
+}
+/* 选正确绿色、选错误红色 */
+.judge-cols .vb-bar-item:nth-child(1) .vb-bar-track i,
+.vb-modal-chart .vb-all-bar:nth-child(1) .vb-all-track i {
+    background: linear-gradient(180deg, #6fcf97, #2e9e5b);
+}
+.judge-cols .vb-bar-item:nth-child(2) .vb-bar-track i,
+.vb-modal-chart .vb-all-bar:nth-child(2) .vb-all-track i {
+    background: linear-gradient(180deg, #f28b82, #e53935);
+}
+
+/* 判一判：柱上数字 +2px，柱下用勾/叉大图标 */
+.judge-cols .vb-bar-value {
+    font-size: 13px;
+}
+.judge-cols .vb-bar-label {
+    font-size: 18px;
+    line-height: 1.2;
+}
+body.bigscreen-mode.board-immersive .judge-cols .vb-bar-value {
+    font-size: 15px;
+}
+body.bigscreen-mode.board-immersive .judge-cols .vb-bar-label {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+/* 判一判柱下勾/叉与柱子同色 */
+.judge-cols .vb-bar-item:nth-child(1) .vb-bar-label { color: #2e9e5b; }
+.judge-cols .vb-bar-item:nth-child(2) .vb-bar-label { color: #e53935; }
+
+/* 填一填：答题情况（答对/答错学生名单） */
+.vb-answer-lists {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #e6eef7;
+}
+.vb-answer-headline {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #4d5d6e;
+}
+.vb-answer-headline small {
+    font-size: 12px;
+    font-weight: 500;
+    color: #7b8a9c;
+}
+.vb-answer-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: 6px;
+}
+.vb-answer-col {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border: 1px solid;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.vb-answer-col.ok {
+    border-color: #c8ecd4;
+    background: #f4fbf6;
+}
+.vb-answer-col.bad {
+    border-color: #ffd6d2;
+    background: #fff7f6;
+}
+.vb-answer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: 800;
+}
+.vb-answer-col.ok .vb-answer-head { color: #2e9e5b; background: #eaf8ee; }
+.vb-answer-col.bad .vb-answer-head { color: #d9534f; background: #ffefed; }
+.vb-answer-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 2px 8px 8px;
+}
+.vb-answer-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 2px;
+    border-bottom: 1px solid rgba(0, 0, 0, .05);
+    font-size: 13px;
+}
+.vb-answer-item:last-child { border-bottom: none; }
+.vb-answer-name {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #3f4f5f;
+    font-weight: 700;
+}
+.vb-answer-value {
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: right;
+    color: #1f2d3d;
+    font-weight: 800;
+    word-break: break-all;
+}
+.vb-answer-col.ok .vb-answer-value { color: #2e9e5b; }
+.vb-answer-col.bad .vb-answer-value { color: #d9534f; }
+.vb-answer-empty {
+    margin: 8px 2px;
+    font-size: 12px;
+    color: #9aa7b6;
+}
+body.bigscreen-mode.board-immersive .vb-answer-headline {
+    font-size: 18px;
+}
+body.bigscreen-mode.board-immersive .vb-answer-headline small {
+    font-size: 14px;
+}
+body.bigscreen-mode.board-immersive .vb-answer-head {
+    font-size: 16px;
+}
+body.bigscreen-mode.board-immersive .vb-answer-item {
+    font-size: 16px;
+}
+
+/* 答题名单默认展示 8 条，超出滚动 */
+.vb-answer-list {
+    flex: 0 0 auto;
+    max-height: 250px;
+    overflow-y: auto;
+}
+.vb-answer-item {
+    height: 30px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+body.bigscreen-mode.board-immersive .vb-answer-list {
+    max-height: 316px;
+}
+body.bigscreen-mode.board-immersive .vb-answer-item {
+    height: 38px;
+}
+
+/* 答题情况：保留正确/错误指标，横向空间不足时可滚动 */
+.vb-answer-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+.vb-answer-kpi {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+}
+.vb-answer-kpi.ok { color: #2e9e5b; background: #eaf8ee; }
+.vb-answer-kpi.bad { color: #d9534f; background: #ffefed; }
+.vb-answer-kpi b { font-size: 15px; }
+body.bigscreen-mode.board-immersive .vb-answer-kpi {
+    font-size: 16px;
+    padding: 4px 12px;
+}
+body.bigscreen-mode.board-immersive .vb-answer-kpi b {
+    font-size: 18px;
+}
+.vb-answer-cols {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+}
+.vb-answer-col {
+    min-width: 220px;
+}
+.vb-answer-list {
+    overflow-x: auto;
+}
+
+/* 正确/错误指标放在算式下方 */
+.vb-answer-kpis {
+    margin: 10px 0 0;
+}

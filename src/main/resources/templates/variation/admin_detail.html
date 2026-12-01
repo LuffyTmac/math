@@ -25,7 +25,7 @@
                     <a th:if="${question.type == 'FILL'}" class="var-back"
                        th:href="@{/variation/admin/board(tab='FILL')}">← 返回到填一填</a>
                     <a th:if="${question.type == 'JUDGE'}" class="var-back"
-                       th:href="@{/variation/admin/board(tab='JUDGE')}">← 返回到辨一辨</a>
+                       th:href="@{/variation/admin/board(tab='JUDGE')}">← 返回到判一判</a>
                     <a th:if="${question.type != 'FILL' and question.type != 'JUDGE'}" class="var-back"
                        th:href="@{/variation/admin/list}">← 返回列表</a>
                 </div>

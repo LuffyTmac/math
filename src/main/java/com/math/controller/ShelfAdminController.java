@@ -52,11 +52,11 @@ public class ShelfAdminController {
         }
 
         List<Map<String, Object>> lanes = new ArrayList<>();
-        lanes.add(lane("甬道 1", "左 4 层×23 格 · 右 6 层×23 格", g1));
-        lanes.add(lane("甬道 2", "左 4 层×27 格 · 右 6 层×27 格", g2));
-        lanes.add(lane("甬道 3", "左 4 层×27 格 · 右 4 层×23 格", g3));
-        lanes.add(lane("甬道 4", "左 6 层×27 格 · 右 6 层×23 格", g4));
-        lanes.add(lane("甬道 5", "其他组合", g5));
+        lanes.add(lane("修改左侧书架本数", "左 4 层×23 格 · 右 6 层×23 格", g1));
+        lanes.add(lane("修改右侧书架本数", "左 4 层×27 格 · 右 6 层×27 格", g2));
+        lanes.add(lane("修改左侧书架层数", "左 6 层×27 格 · 右 6 层×23 格", g4));
+        lanes.add(lane("修改右侧书架层数", "左 4 层×27 格 · 右 4 层×23 格", g3));
+        lanes.add(lane("其他", "其他组合", g5));
 
         model.addAttribute("lanes", lanes);
         model.addAttribute("total", all.size());

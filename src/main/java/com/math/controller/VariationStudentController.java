@@ -112,13 +112,13 @@ public class VariationStudentController {
 
         boolean judgeMode = "JUDGE".equalsIgnoreCase(tab);
         model.addAttribute("mode", judgeMode ? "JUDGE" : "FILL");
-        model.addAttribute("pageTitle", judgeMode ? "辨一辨" : "填一填");
+        model.addAttribute("pageTitle", judgeMode ? "判一判" : "填一填");
         model.addAttribute("introText", judgeMode
                 ? "判断下面的算式是否正确，正确的选“<span class='sym-ok'>√</span>”，错误的选“<span class='sym-bad'>×</span>”，（人教版四年级下册P37做一做第1题）"
                 : "根据算式，运用分配律填空。");
         model.addAttribute("fillQuestions", fill);
         model.addAttribute("judgeQuestions", judge);
-        model.addAttribute("judgeUnlocked", fillAllDone);
+        model.addAttribute("judgeUnlocked", true);
 
         model.addAttribute("submittedIds", submittedIds);
         model.addAttribute("myAnswers", myAnswers);

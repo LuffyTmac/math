@@ -131,13 +131,13 @@ public class VariationAdminController {
                         .orderByDesc(VariationQuestion::getId));
 
         model.addAttribute("mode", judgeMode ? "JUDGE" : "FILL");
-        model.addAttribute("pageTitle", judgeMode ? "辨一辨 · 作答看板" : "填一填 · 作答看板");
-        model.addAttribute("fillRows", buildBoardRows(fill));
-        model.addAttribute("judgeRows", buildBoardRows(judge));
+        model.addAttribute("pageTitle", judgeMode ? "判一判 · 作答看板" : "填一填 · 作答看板");
+        model.addAttribute("fillRows", buildBoardRows(fill, false));
+        model.addAttribute("judgeRows", buildBoardRows(judge, true));
         return "variation/admin_board";
     }
 
-    private List<Map<String, Object>> buildBoardRows(List<VariationQuestion> questions) {
+    private List<Map<String, Object>> buildBoardRows(List<VariationQuestion> questions, boolean judge) {
         List<Map<String, Object>> rows = new ArrayList<>();
         for (VariationQuestion q : questions) {
             List<VariationAnswer> answers = answerMapper.selectList(
@@ -159,33 +159,67 @@ public class VariationAdminController {
                 counts.merge(label, 1, Integer::sum);
             }
 
-            List<Map<String, Object>> dist = new ArrayList<>();
-            for (Map.Entry<String, Integer> e : counts.entrySet()) {
-                Map<String, Object> d = new HashMap<>();
-                d.put("label", e.getKey());
-                d.put("count", e.getValue());
-                d.put("percent", total == 0 ? 0.0 : Math.min(100.0, e.getValue() * 2.0));
-                dist.add(d);
-            }
-            dist.sort((a, b) -> Integer.compare((Integer) b.get("count"), (Integer) a.get("count")));
-
-            // 完整分布（弹框用）
-            List<Map<String, Object>> allDist = new ArrayList<>(dist);
-
-            // 柱状图最多 5 根：超过 5 类时保留前 4 类，其余合并为「其他」
-            if (dist.size() > 5) {
-                int rest = 0;
-                for (int i = 4; i < dist.size(); i++) {
-                    rest += (Integer) dist.get(i).get("count");
+            List<Map<String, Object>> correctStudents = new ArrayList<>();
+            List<Map<String, Object>> wrongStudents = new ArrayList<>();
+            if (!judge && !answers.isEmpty()) {
+                List<Long> uids = new ArrayList<>();
+                for (VariationAnswer a : answers) {
+                    if (a.getStudentId() != null && !uids.contains(a.getStudentId())) {
+                        uids.add(a.getStudentId());
+                    }
                 }
-                dist = new ArrayList<>(dist.subList(0, 4));
-                Map<String, Object> other = new HashMap<>();
-                other.put("label", "其他");
-                other.put("count", rest);
-                other.put("percent", total == 0 ? 0.0 : Math.min(100.0, rest * 2.0));
-                dist.add(other);
+                Map<Long, String> nameMap = new HashMap<>();
+                if (!uids.isEmpty()) {
+                    List<SysUser> users = sysUserMapper.selectBatchIds(uids);
+                    for (SysUser u : users) {
+                        String nm = (u.getNickname() != null && !u.getNickname().trim().isEmpty())
+                                ? u.getNickname() : u.getUsername();
+                        nameMap.put(u.getId(), nm);
+                    }
+                }
+                for (VariationAnswer a : answers) {
+                    Map<String, Object> item = new HashMap<>();
+                    item.put("name", nameMap.getOrDefault(a.getStudentId(), "学生"));
+                    String ansText = studentAnswerText(a, q);
+                    item.put("answer", (ansText == null || ansText.trim().isEmpty()) ? "（空）" : ansText);
+                    if (a.getCorrect() != null && a.getCorrect() == 1) {
+                        correctStudents.add(item);
+                    } else {
+                        wrongStudents.add(item);
+                    }
+                }
             }
+            List<Map<String, Object>> dist = new ArrayList<>();
+            List<Map<String, Object>> allDist;
+            if (judge) {
+                dist.add(judgeBar("✓", correct, total));
+                dist.add(judgeBar("✗", total - correct, total));
+                allDist = new ArrayList<>(dist);
+            } else {
+                for (Map.Entry<String, Integer> e : counts.entrySet()) {
+                    Map<String, Object> d = new HashMap<>();
+                    d.put("label", e.getKey());
+                    d.put("count", e.getValue());
+                    d.put("percent", total == 0 ? 0.0 : Math.min(100.0, e.getValue() * 2.0));
+                    dist.add(d);
+                }
+                dist.sort((a, b) -> Integer.compare((Integer) b.get("count"), (Integer) a.get("count")));
+                allDist = new ArrayList<>(dist);
 
+                // 柱状图最多 5 根：超过 5 类时保留前 4 类，其余合并为「其他」
+                if (dist.size() > 5) {
+                    int rest = 0;
+                    for (int i = 4; i < dist.size(); i++) {
+                        rest += (Integer) dist.get(i).get("count");
+                    }
+                    dist = new ArrayList<>(dist.subList(0, 4));
+                    Map<String, Object> other = new HashMap<>();
+                    other.put("label", "其他");
+                    other.put("count", rest);
+                    other.put("percent", total == 0 ? 0.0 : Math.min(100.0, rest * 2.0));
+                    dist.add(other);
+                }
+            }
             Map<String, Object> row = new HashMap<>();
             row.put("id", q.getId());
             row.put("content", q.getContent());
@@ -196,9 +230,18 @@ public class VariationAdminController {
             row.put("accuracy", total == 0 ? "0" : String.valueOf(Math.round(correct * 100.0 / total)));
             row.put("distribution", dist);
             row.put("allDistribution", allDist);
+            row.put("correctStudents", correctStudents);
+            row.put("wrongStudents", wrongStudents);
             rows.add(row);
         }
         return rows;
+    }
+    private Map<String, Object> judgeBar(String label, int count, int total) {
+        Map<String, Object> d = new HashMap<>();
+        d.put("label", label);
+        d.put("count", count);
+        d.put("percent", total == 0 ? 0.0 : Math.min(100.0, count * 2.0));
+        return d;
     }
     @GetMapping("/add")
     public String addForm(Model model) {

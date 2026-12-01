@@ -27,8 +27,7 @@
                 <section class="sa-lane" th:each="lane : ${lanes}" th:attr="data-count=${lane.count}">
                     <header class="sa-lane-head">
                         <div class="sa-lane-kpi">
-                            <span class="sa-lane-icon">👥</span>
-                            <span class="sa-lane-label">已提交</span>
+                            <span class="sa-lane-label" th:text="${lane.title}">修改左侧书架本数</span>
                         </div>
                         <div class="sa-lane-value">
                             <span class="sa-lane-count" th:text="${lane.count}">0</span>

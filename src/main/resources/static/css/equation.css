@@ -343,3 +343,50 @@
 @media (max-width: 980px) {
     .eq-content { grid-template-columns: 1fr; }
 }
+
+/* 写一写提交结果：居中弹框 */
+.eq-modal-mask {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 30, 45, .35);
+    z-index: 300;
+    padding: 20px;
+}
+.eq-modal-mask.open { display: flex; }
+.eq-modal {
+    min-width: 280px;
+    max-width: 90vw;
+    padding: 28px 36px 24px;
+    border-radius: 22px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+    animation: eqModalPop .24s cubic-bezier(.34, 1.4, .64, 1);
+}
+.eq-modal-emoji { font-size: 46px; line-height: 1; }
+.eq-modal-text {
+    margin: 12px 0 20px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #2c3e50;
+}
+.eq-modal-btn {
+    height: 44px;
+    padding: 0 38px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #4A90E2, #6fb1f5);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+}
+.eq-modal-btn:hover { filter: brightness(1.05); }
+@keyframes eqModalPop {
+    from { transform: scale(.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

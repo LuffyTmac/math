@@ -580,3 +580,13 @@ body.bigscreen-mode.board-immersive .sa-modal .layer-badge {
 body.bigscreen-mode.board-immersive .sa-expr {
     font-size: 15px;
 }
+
+/* 甬道标题按内容显示，不换行 */
+.sa-lane-kpi {
+    overflow: hidden;
+}
+.sa-lane-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

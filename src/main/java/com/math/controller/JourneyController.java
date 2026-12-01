@@ -22,10 +22,10 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * 「我的旅程」：四步 —— 写一写、填一填、辨一辨、改一改。
+ * 「我的旅程」：四步 —— 写一写、判一判、填一填、改一改。
  *
  * <p>写一写 / 改一改：有提交即完成；
- * 填一填：所有填空题都提交过；辨一辨：所有判断题都提交过。</p>
+ * 判一判：所有判断题都提交过；填一填：所有填空题都提交过。</p>
  */
 @Controller
 public class JourneyController {
@@ -115,11 +115,11 @@ public class JourneyController {
         model.addAttribute("doneCount", doneCount);
         model.addAttribute("allDone", doneCount == 4);
 
-        // 顺序解锁：写一写 → 填一填 → 辨一辨 → 改一改
+        // 顺序解锁：写一写 → 判一判 → 填一填 → 改一改
         model.addAttribute("unlocked1", true);
         model.addAttribute("unlocked2", stepEquation);
-        model.addAttribute("unlocked3", stepEquation && stepFill);
-        model.addAttribute("unlocked4", stepEquation && stepFill && stepJudge);
+        model.addAttribute("unlocked3", stepEquation && stepJudge);
+        model.addAttribute("unlocked4", stepEquation && stepJudge && stepFill);
         return "student/journey";
     }
 
