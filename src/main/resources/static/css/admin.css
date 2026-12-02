@@ -1230,3 +1230,82 @@ body.admin-bigscreen .screen-mode-switch button {
     font-size: 16px;
     padding: 9px 11px;
 }
+
+/* 清理数据入口与确认弹框（仅管理员） */
+.menu-danger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #ff9b9b !important;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+.menu-danger:hover {
+    background: rgba(229, 57, 53, .16) !important;
+    color: #fff !important;
+}
+.clean-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(3, 12, 24, .55);
+}
+.clean-mask.open { display: flex; }
+.clean-modal {
+    width: min(460px, 92vw);
+    padding: 28px 30px 22px;
+    border-radius: 20px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.clean-emoji { font-size: 44px; line-height: 1; }
+.clean-modal h3 {
+    margin: 10px 0 8px;
+    color: #1f2d3d;
+    font-size: 21px;
+}
+.clean-desc {
+    margin: 0 auto 18px;
+    max-width: 360px;
+    color: #5b6c80;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.clean-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+.clean-btn {
+    height: 42px;
+    padding: 0 26px;
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+}
+.clean-btn.ghost {
+    background: #f0f4fa;
+    color: #546e7a;
+}
+.clean-btn.danger {
+    background: #e53935;
+    color: #fff;
+}
+.clean-btn:disabled { opacity: .6; cursor: default; }
+.clean-msg {
+    min-height: 18px;
+    margin: 12px 0 0;
+    color: #e53935;
+    font-size: 13px;
+    font-weight: 700;
+}
+.clean-msg.ok { color: #2e9e5b; }

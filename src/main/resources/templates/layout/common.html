@@ -70,7 +70,11 @@
             </a>
             -->
         </li>
-    </ul>
+        <li sec:authorize="hasRole('ADMIN')" class="menu-standalone">
+            <button type="button" class="menu-item menu-danger" id="btnCleanData">
+                <span class="mi">🧹</span> 清理数据
+            </button>
+        </li>    </ul>
     <!-- 侧边栏底部：当前用户角色标识（管理员/教师/学生 区分一目了然） -->
     <div class="screen-mode-switch" sec:authorize="hasAnyRole('ADMIN','TEACHER')">
         <button type="button" data-screen-mode="normal">🖥️ 普通电脑</button>
@@ -83,6 +87,19 @@
     </div>
     <div class="sidebar-footer" sec:authorize="!isAuthenticated()">
         <a th:href="@{/login}" class="role-badge role-guest">🔐 点击登录</a>
+    </div>
+    <div class="clean-mask" id="cleanMask" aria-hidden="true" sec:authorize="hasRole('ADMIN')">
+        <div class="clean-modal" role="dialog" aria-modal="true">
+            <div class="clean-emoji">🧹</div>
+            <h3>确认清理数据？</h3>
+            <p class="clean-desc">将永久删除书架、智慧改造、写一写、填一填/判一判的全部学生提交记录。此操作不可恢复。</p>
+            <div class="clean-actions">
+                <button type="button" class="clean-btn ghost" id="cleanCancel">取消</button>
+                <button type="button" class="clean-btn danger" id="cleanConfirm">确认清理</button>
+            </div>
+            <p class="clean-msg" id="cleanMsg"></p>
+            <input type="hidden" id="cleanCsrf" th:value="${_csrf.token}"/>
+        </div>
     </div>
     <script>
         // 菜单分组折叠/展开
@@ -172,13 +189,92 @@
                 });
             }
             try {
-                if (localStorage.getItem('math-sidebar-collapsed') === '1') {
+                var savedCollapsed = localStorage.getItem('math-sidebar-collapsed');
+                var isBackendHome = /\/index\/?$/.test(window.location.pathname);
+                if (isBackendHome || savedCollapsed === '1') {
                     document.body.classList.add('sidebar-collapsed');
                 }
             } catch (e) { /* 忽略 */ }
         })();
     </script>
-</header>
+<script>
+    (function () {
+        var btn = document.getElementById('btnCleanData');
+        var mask = document.getElementById('cleanMask');
+        if (!btn || !mask) return;
+        var cancel = document.getElementById('cleanCancel');
+        var confirmBtn = document.getElementById('cleanConfirm');
+        var msg = document.getElementById('cleanMsg');
+        var csrf = document.getElementById('cleanCsrf');
+
+        function openClean() {
+            mask.classList.add('open');
+            mask.setAttribute('aria-hidden', 'false');
+            if (msg) { msg.textContent = ''; msg.className = 'clean-msg'; }
+            if (confirmBtn) {
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = '确认清理';
+                delete confirmBtn.dataset.done;
+            }
+        }
+        function closeClean() {
+            mask.classList.remove('open');
+            mask.setAttribute('aria-hidden', 'true');
+        }
+
+        btn.addEventListener('click', openClean);
+        if (cancel) cancel.addEventListener('click', closeClean);
+        mask.addEventListener('click', function (e) {
+            if (e.target === mask) closeClean();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && mask.classList.contains('open')) closeClean();
+        });
+
+        if (confirmBtn) {
+            confirmBtn.addEventListener('click', function () {
+                if (confirmBtn.dataset.done === '1') {
+                    window.location.reload();
+                    return;
+                }
+                confirmBtn.disabled = true;
+                confirmBtn.textContent = '清理中…';
+                if (msg) { msg.textContent = ''; msg.className = 'clean-msg'; }
+
+                var token = csrf ? csrf.value : '';
+                fetch('/admin/data/clean', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': token
+                    }
+                }).then(function (resp) {
+                    if (!resp.ok) throw new Error('http ' + resp.status);
+                    return resp.json();
+                }).then(function (data) {
+                    if (!data || !data.success) throw new Error('clean failed');
+                    if (msg) {
+                        msg.className = 'clean-msg ok';
+                        msg.textContent = '清理完成：书架 ' + data.shelf + ' 条，智慧改造 ' + data.shelfNew +
+                            ' 条，写一写 ' + data.equation + ' 条，变式练习 ' + data.variation + ' 条。';
+                    }
+                    confirmBtn.disabled = false;
+                    confirmBtn.textContent = '完成';
+                    confirmBtn.dataset.done = '1';
+                    setTimeout(function () { window.location.reload(); }, 1600);
+                }).catch(function () {
+                    if (msg) {
+                        msg.className = 'clean-msg';
+                        msg.textContent = '清理失败，请稍后重试。';
+                    }
+                    confirmBtn.disabled = false;
+                    confirmBtn.textContent = '确认清理';
+                });
+            });
+        }
+    })();
+</script></header>
 
 </body>
 </html>
