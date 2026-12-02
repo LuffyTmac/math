@@ -103,14 +103,18 @@
             return null;
         }
         stage.appendChild(el);
+        if (!el.classList.contains('generated')) {
+            el.style.animationDelay = (-Math.random() * 5).toFixed(2) + 's';
+            el.style.animationDuration = (4.8 + Math.random() * 1.8).toFixed(2) + 's';
+        }
         var emptyEl = stage.querySelector('.eq-board-empty');
         if (emptyEl) emptyEl.remove();
         var b = {
             el: el,
             x: rand(8, 92),
             y: rand(12, 88),
-            vx: rand(-0.06, 0.06),
-            vy: rand(-0.05, 0.05)
+            vx: rand(-0.10, 0.10),
+            vy: rand(-0.08, 0.08)
         };
         paint(b);
         bubbles.push(b);
@@ -264,8 +268,8 @@
                 el: el,
                 x: rand(8, 92),
                 y: rand(12, 88),
-                vx: rand(-0.06, 0.06),
-                vy: rand(-0.05, 0.05)
+                vx: rand(-0.10, 0.10),
+                vy: rand(-0.08, 0.08)
             };
             paint(b);
             bubbles.push(b);
@@ -403,8 +407,8 @@
                 el: el,
                 x: x,
                 y: y,
-                vx: rand(-0.06, 0.06),
-                vy: rand(-0.05, 0.05)
+                vx: rand(-0.10, 0.10),
+                vy: rand(-0.08, 0.08)
             });
             generatedCount++;
         });
@@ -698,6 +702,43 @@
     start();
     renderTotal();
 
+    // ---------- 点击任意算式放大展示（不暂停背景动画） ----------
+    var zoomMask = document.getElementById('eqZoom');
+    var zoomExpr = document.getElementById('eqZoomExpr');
+    var zoomClose = document.getElementById('eqZoomClose');
+
+    function closeZoom() {
+        if (!zoomMask) return;
+        zoomMask.classList.remove('open');
+        zoomMask.setAttribute('aria-hidden', 'true');
+    }
+
+    if (stage) {
+        stage.addEventListener('click', function (e) {
+            var bubble = e.target && e.target.closest
+                ? e.target.closest('.eq-bubble, .lane-bubble')
+                : null;
+            if (!bubble || !zoomMask) return;
+            var expr = bubble.getAttribute('data-expr');
+            if (!expr) {
+                var exprEl = bubble.querySelector('.eq-b-expr');
+                expr = exprEl ? exprEl.textContent : '';
+            }
+            if (!expr) return;
+            zoomExpr.textContent = expr;
+            zoomMask.classList.add('open');
+            zoomMask.setAttribute('aria-hidden', 'false');
+        });
+    }
+    if (zoomClose) zoomClose.addEventListener('click', closeZoom);
+    if (zoomMask) {
+        zoomMask.addEventListener('click', function (e) {
+            if (e.target === zoomMask) closeZoom();
+        });
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && zoomMask && zoomMask.classList.contains('open')) closeZoom();
+    });
     btn.addEventListener('click', function () {
         if (organized) {
             resetBoard();

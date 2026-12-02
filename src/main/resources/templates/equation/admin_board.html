@@ -41,6 +41,13 @@
     </div>
 </div>
 
+<!-- 点击算式放大展示 -->
+<div class="eq-zoom-mask" id="eqZoom" aria-hidden="true">
+    <div class="eq-zoom-card" role="dialog" aria-modal="true">
+        <button type="button" class="eq-zoom-close" id="eqZoomClose" aria-label="关闭">✕</button>
+        <div class="eq-zoom-expr" id="eqZoomExpr"></div>
+    </div>
+</div>
 <script th:src="@{/js/equation-board.js}"></script>
 </body>
 </html>
