@@ -59,7 +59,7 @@ public class JourneyController {
         int judgeDone = 0;
 
         if (me != null) {
-            stepEquation = countEquation(me.getId()) > 0;
+            stepEquation = countEquation(me.getId()) >= 2;
             stepShelf = countShelf(me.getId()) > 0;
 
             List<VariationQuestion> fillQuestions = variationQuestionMapper.selectList(
@@ -118,8 +118,8 @@ public class JourneyController {
         // 顺序解锁：写一写 → 判一判 → 填一填 → 改一改
         model.addAttribute("unlocked1", true);
         model.addAttribute("unlocked2", stepEquation);
-        model.addAttribute("unlocked3", stepEquation && stepJudge);
-        model.addAttribute("unlocked4", stepEquation && stepJudge && stepFill);
+        model.addAttribute("unlocked3", stepEquation && stepFill);
+        model.addAttribute("unlocked4", stepEquation && stepFill && stepJudge);
         return "student/journey";
     }
 

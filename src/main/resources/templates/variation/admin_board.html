@@ -175,7 +175,7 @@
 
         function renderStem(el, content) {
             el.innerHTML = '';
-            var parts = (content || '').split('□');
+                        var parts = (content || '').split(/□|（\s*）|\(\s*\)/);
             parts.forEach(function (part, i) {
                 if (part) el.appendChild(document.createTextNode(part));
                 if (i < parts.length - 1) {

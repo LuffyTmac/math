@@ -29,37 +29,45 @@
                                 <span class="eq-hero-formula">25×(5+3)=25×5+25×3</span>
                                 <span class="eq-hero-formula">30×(4+6)=30×4+30×6</span>
                             </div>
-                            <span class="eq-hero-copy">仿写一个这样的等式</span>
+                            <span class="eq-hero-copy">仿写两个这样的算式</span>
                         </h1>
                     </div>
                 </div>
 
-                <input type="text" id="eqInput" class="eq-input" readonly
-                       placeholder="点下面的数字和运算符号，写出你的等式吧" autocomplete="off"/>
+                <div class="eq-builder" id="eqBuilder">
+                    <input type="text" class="eq-box" data-var="a" readonly aria-label="a" autocomplete="off"/>
+                    <span class="eq-sym">×</span>
+                    <span class="eq-sym">(</span>
+                    <input type="text" class="eq-box" data-var="b" readonly aria-label="b" autocomplete="off"/>
+                    <span class="eq-sym">+</span>
+                    <input type="text" class="eq-box" data-var="c" readonly aria-label="c" autocomplete="off"/>
+                    <span class="eq-sym">)</span>
+                    <span class="eq-sym">=</span>
+                    <input type="text" class="eq-box" data-var="a" readonly aria-label="a" autocomplete="off"/>
+                    <span class="eq-sym">×</span>
+                    <input type="text" class="eq-box" data-var="b" readonly aria-label="b" autocomplete="off"/>
+                    <span class="eq-sym">+</span>
+                    <input type="text" class="eq-box" data-var="a" readonly aria-label="a" autocomplete="off"/>
+                    <span class="eq-sym">×</span>
+                    <input type="text" class="eq-box" data-var="c" readonly aria-label="c" autocomplete="off"/>
+                </div>
+                <input type="hidden" id="eqSubmittedCount" th:value="${submittedCount}"/>
 
-                <div class="eq-keypad" id="eqKeypad">
-                    <!-- 数字区（左 3 列，0 和 1-9 放在一起） -->
+                <div class="eq-keypad eq-keypad-num" id="eqKeypad">
                     <button type="button" class="eq-key" data-key="1">1</button>
                     <button type="button" class="eq-key" data-key="2">2</button>
                     <button type="button" class="eq-key" data-key="3">3</button>
-                    <!-- 符号区（右 2 列）：左右括号同一行 -->
-                    <button type="button" class="eq-key" data-key="(">(</button>
-                    <button type="button" class="eq-key" data-key=")">)</button>
 
                     <button type="button" class="eq-key" data-key="4">4</button>
                     <button type="button" class="eq-key" data-key="5">5</button>
                     <button type="button" class="eq-key" data-key="6">6</button>
-                    <button type="button" class="eq-key fn" data-key="back">⌫</button>
-                    <button type="button" class="eq-key op" data-key="×">×</button>
 
                     <button type="button" class="eq-key" data-key="7">7</button>
                     <button type="button" class="eq-key" data-key="8">8</button>
                     <button type="button" class="eq-key" data-key="9">9</button>
-                    <button type="button" class="eq-key op" data-key="+">+</button>
-                    <button type="button" class="eq-key op" data-key="−">−</button>
 
-                    <button type="button" class="eq-key zero" data-key="0">0</button>
-                    <button type="button" class="eq-key op eq" data-key="=">=</button>
+                    <button type="button" class="eq-key" data-key="0">0</button>
+                    <button type="button" class="eq-key fn" data-key="back">⌫</button>
                 </div>
 
                 <div class="eq-actions">

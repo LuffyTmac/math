@@ -1406,3 +1406,75 @@
     color: #b0bec5;
     cursor: default;
 }
+
+/* 填空题多行题干编辑 */
+.var-content-input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 96px;
+    padding: 10px 12px;
+    border: 2px solid #d7e3f0;
+    border-radius: 10px;
+    background: #fff;
+    color: #1f2d3d;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+}
+.var-content-input:focus { border-color: #4A90E2; }
+.var-content-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 8px 0 10px;
+}
+.var-content-tools .var-btn.small {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+}
+.var-content-preview {
+    display: block;
+    white-space: pre-wrap;
+    line-height: 1.9;
+}
+.var-content-preview .blank-box {
+    vertical-align: middle;
+}
+
+/* 填空题多行题干：保留换行，空括号由 JS 替换为输入框 */
+.fill-line {
+    white-space: pre-wrap;
+    line-height: 1.9;
+}
+.vb-stem {
+    white-space: pre-line;
+}
+
+/* 多行填空题：第二行起略小，和第一行算式形成主次 */
+.fill-line-row { display: block; }
+.fill-line-sub {
+    margin-top: 2px;
+    font-size: 14px;
+    color: #3f4f5f;
+}
+.fill-line-sub .blank {
+    width: 44px;
+    height: 28px;
+    font-size: 14px;
+}
+
+/* 后台题目列表：题干列保留换行 */
+.var-table .var-content .var-stem {
+    display: block;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+/* 题干按行渲染：换行题第二行可单独控制字号 */
+.vb-stem-line {
+    display: block;
+}

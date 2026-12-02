@@ -90,9 +90,7 @@
     </div>
     <div class="clean-mask" id="cleanMask" aria-hidden="true" sec:authorize="hasRole('ADMIN')">
         <div class="clean-modal" role="dialog" aria-modal="true">
-            <div class="clean-emoji">🧹</div>
-            <h3>确认清理数据？</h3>
-            <p class="clean-desc">将永久删除书架、智慧改造、写一写、填一填/判一判的全部学生提交记录。此操作不可恢复。</p>
+            <h3>确认清理数据吗？</h3>
             <div class="clean-actions">
                 <button type="button" class="clean-btn ghost" id="cleanCancel">取消</button>
                 <button type="button" class="clean-btn danger" id="cleanConfirm">确认清理</button>
@@ -256,8 +254,7 @@
                     if (!data || !data.success) throw new Error('clean failed');
                     if (msg) {
                         msg.className = 'clean-msg ok';
-                        msg.textContent = '清理完成：书架 ' + data.shelf + ' 条，智慧改造 ' + data.shelfNew +
-                            ' 条，写一写 ' + data.equation + ' 条，变式练习 ' + data.variation + ' 条。';
+                        msg.textContent = '数据清理完成';
                     }
                     confirmBtn.disabled = false;
                     confirmBtn.textContent = '完成';

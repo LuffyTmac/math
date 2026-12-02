@@ -5,6 +5,8 @@ import java.text.Normalizer;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * 变式练习 · 题干与答案校验工具
@@ -14,6 +16,7 @@ public final class VariationValidator {
     public static final int MAX_CONTENT = 500;
 
     private static final char BLANK = '□';
+    private static final Pattern BLANK_PATTERN = Pattern.compile("□|（\\s*）|\\(\\s*\\)");
 
     private VariationValidator() {
     }
@@ -43,12 +46,33 @@ public final class VariationValidator {
         return s.replaceAll("[\\s\\u00A0\\u3000]+", "");
     }
 
-    public static int blankCount(String content) {
-        int count = 0;
-        for (int i = 0; i < content.length(); i++) {
-            if (content.charAt(i) == BLANK) {
-                count++;
+    /**
+     * 填空题题干：保留换行和中文，只统一换行符并去掉每行首尾空白。
+     */
+    public static String normalizeFillContent(String raw) {
+        if (raw == null) {
+            return "";
+        }
+        String s = Normalizer.normalize(raw, Normalizer.Form.NFKC);
+        s = s.replace("\r\n", "\n").replace('\r', '\n');
+        String[] lines = s.split("\n", -1);
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < lines.length; i++) {
+            if (i > 0) {
+                out.append('\n');
             }
+            out.append(lines[i]);
+        }
+        return out.toString();
+    }
+    public static int blankCount(String content) {
+        if (content == null || content.isEmpty()) {
+            return 0;
+        }
+        Matcher matcher = BLANK_PATTERN.matcher(content);
+        int count = 0;
+        while (matcher.find()) {
+            count++;
         }
         return count;
     }
@@ -66,7 +90,7 @@ public final class VariationValidator {
         if (content.length() > MAX_CONTENT) {
             return "题干太长啦，精简一点哦～";
         }
-        if (!content.matches("^[0-9+−×()=□]+$")) {
+        if (!"FILL".equals(type) && !content.matches("^[0-9+−×()=□]+$")) {
             return "题干只能用数字和 + − × ( ) = □ 哦～";
         }
 

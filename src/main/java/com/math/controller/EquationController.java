@@ -43,14 +43,19 @@ public class EquationController {
     public String page(Principal principal, Model model) {
         SysUser me = currentUser(principal);
         List<EquationAnswer> recent = new ArrayList<>();
+        long submittedCount = 0;
         if (me != null) {
             recent = answerMapper.selectList(new LambdaQueryWrapper<EquationAnswer>()
                     .eq(EquationAnswer::getStudentId, me.getId())
                     .orderByDesc(EquationAnswer::getId)
                     .last("LIMIT " + HISTORY_LIMIT));
+            Long total = answerMapper.selectCount(new LambdaQueryWrapper<EquationAnswer>()
+                    .eq(EquationAnswer::getStudentId, me.getId()));
+            submittedCount = total == null ? 0 : total;
         }
         model.addAttribute("me", me);
         model.addAttribute("recent", recent);
+        model.addAttribute("submittedCount", submittedCount);
         return "student/equation";
     }
 
@@ -58,12 +63,22 @@ public class EquationController {
     @ResponseBody
     public Map<String, Object> submit(@RequestParam(required = false) String expression,
                                       Principal principal) {
+        SysUser me = currentUser(principal);
+        long submitted = 0;
+        if (me != null) {
+            Long total = answerMapper.selectCount(new LambdaQueryWrapper<EquationAnswer>()
+                    .eq(EquationAnswer::getStudentId, me.getId()));
+            submitted = total == null ? 0 : total;
+        }
+        if (submitted >= 2) {
+            return fail("最多只能提交两个算式啦～");
+        }
+
         EquationValidator.Result check = EquationValidator.validate(expression);
         if (check.getDisplay().isEmpty()) {
             return fail(check.getMessage());
         }
 
-        SysUser me = currentUser(principal);
         EquationAnswer answer = new EquationAnswer();
         answer.setExpression(check.getDisplay());
         answer.setCorrect(check.isCorrect() ? 1 : 0);
@@ -79,6 +94,7 @@ public class EquationController {
         result.put("message", check.getMessage());
         result.put("expression", check.getDisplay());
         result.put("id", answer.getId());
+        result.put("submittedCount", submitted + 1);
         return result;
     }
 

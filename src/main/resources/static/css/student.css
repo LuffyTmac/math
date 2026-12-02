@@ -490,3 +490,64 @@
 .journey-timeline .jstep:first-child .jdot {
     top: 12px;
 }
+
+/* 我的旅程：不再展示序号进度点与竖向时间线 */
+.journey-timeline {
+    padding-left: 0;
+    margin-top: 8px;
+}
+.journey-timeline::before {
+    display: none;
+}
+.jdot {
+    display: none;
+}
+
+/* 我的旅程：大闯关分组 */
+.journey-challenge-group {
+    margin-top: 18px;
+    padding: 14px 14px 6px;
+    border: 2px solid #ffe0b8;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fffaf2, #fff4e4);
+}
+.journey-challenge-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 2px 4px;
+}
+.jc-icon {
+    font-size: 38px;
+    line-height: 1;
+}
+.journey-challenge-head strong {
+    display: block;
+    color: #d9661f;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+.journey-challenge-head small {
+    display: block;
+    margin-top: 2px;
+    color: #9a7454;
+    font-size: 14px;
+    font-weight: 600;
+}
+.journey-challenge-group .jstep:last-child {
+    margin-bottom: 10px;
+}
+
+/* 大闯关：每关标识 */
+.jlevel {
+    flex: 0 0 auto;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #ffe7c7;
+    color: #c9662a;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}

@@ -325,8 +325,8 @@
 
 /* 我提交过的算式：模块加宽，长算式单行展示 */
 .eq-content {
-    grid-template-columns: minmax(0, 1.2fr) minmax(380px, 1fr);
-    max-width: 1200px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(360px, .9fr);
+    max-width: 1300px;
 }
 .eq-history-card { min-width: 0; }
 .eq-history-card .eq-item { min-width: 0; }
@@ -397,8 +397,10 @@
     font-weight: 900;
 }
 .eq-del {
+    flex: 0 0 auto;
     margin-left: 4px;
     padding: 0;
+    white-space: nowrap;
     border: none;
     background: none;
     color: #e53935;
@@ -479,4 +481,99 @@
         box-shadow: 0 0 18px 4px rgba(229, 57, 53, .25);
         background: #ffecec;
     }
+}
+
+/* 写一写：a/b/c 方框算式构造器 */
+.eq-builder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 10px;
+    padding: 14px 8px;
+    border: 2px solid #cfe4ff;
+    border-radius: 16px;
+    background: #f8fbff;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: #1f2d3d;
+}
+.eq-box {
+    width: 42px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid #9cc6f0;
+    border-radius: 10px;
+    background: #fff;
+    color: #1f2d3d;
+    text-align: center;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    outline: none;
+}
+.eq-box.active {
+    border-color: #e8823f;
+    background: #fff7ed;
+    box-shadow: 0 0 0 3px rgba(232, 130, 63, .18);
+}
+.eq-sym { padding: 0; user-select: none; font-size: 21px; }
+.eq-keypad-tip {
+    margin: 10px 0 0;
+    color: #7b8a9c;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+.eq-keypad-num {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 330px;
+    margin: 10px auto 0;
+}
+body.bigscreen-mode .eq-builder { font-size: 36px; }
+body.bigscreen-mode .eq-box {
+    width: 86px;
+    height: 64px;
+    font-size: 32px;
+}
+body.bigscreen-mode .eq-keypad-tip { font-size: 18px; }
+
+/* 写一写：数字键盘与算式构造器同宽，按钮压扁 */
+.eq-keypad-num {
+    width: 100%;
+    max-width: none;
+    margin: 8px 0 0;
+    gap: 6px;
+}
+.eq-keypad-num .eq-key {
+    height: 38px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+body.bigscreen-mode .eq-keypad-num .eq-key {
+    height: 48px;
+}
+
+/* 数字键盘：0 占两格，与退格组成最后一行 */
+.eq-keypad-num .eq-key[data-key="0"] {
+    grid-column: span 2;
+}
+
+/* 已提交两个算式：构造器和数字键盘置灰锁定 */
+.eq-composer-locked .eq-box,
+.eq-composer-locked .eq-key,
+.eq-composer-locked .eq-btn,
+.eq-composer-locked #btnEqClear,
+.eq-composer-locked #btnEqSubmit {
+    filter: grayscale(1);
+    opacity: .55;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+.eq-composer-locked .eq-box {
+    background: #f1f3f5;
+    border-color: #d5dbe2;
 }

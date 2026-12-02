@@ -198,25 +198,31 @@
         var line = card.querySelector('.fill-line');
         if (!line) return;
         var content = line.getAttribute('data-content') || '';
-        var parts = content.split('□');
+        var lines = content.split('\n');
         line.innerHTML = '';
-        parts.forEach(function (part, i) {
-            line.appendChild(document.createTextNode(part));
-            if (i < parts.length - 1) {
-                var input = document.createElement('input');
-                input.type = 'text';
-                input.className = 'blank';
-                input.maxLength = 6;
-                input.setAttribute('autocomplete', 'off');
-                input.setAttribute('inputmode', 'none');
-                input.readOnly = true;
-                input.addEventListener('click', function () { openKeypad(input); });
-                input.addEventListener('focus', function () { openKeypad(input); });
-                line.appendChild(input);
-            }
+        line.classList.toggle('fill-line-multi', lines.length > 1);
+        lines.forEach(function (lineText, lineIndex) {
+            var row = document.createElement('div');
+            row.className = 'fill-line-row' + (lineIndex > 0 ? ' fill-line-sub' : '');
+            var parts = lineText.split(/□|（\s*）|\(\s*\)/);
+            parts.forEach(function (part, i) {
+                row.appendChild(document.createTextNode(part));
+                if (i < parts.length - 1) {
+                    var input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'blank';
+                    input.maxLength = 6;
+                    input.setAttribute('autocomplete', 'off');
+                    input.setAttribute('inputmode', 'none');
+                    input.readOnly = true;
+                    input.addEventListener('click', function () { openKeypad(input); });
+                    input.addEventListener('focus', function () { openKeypad(input); });
+                    row.appendChild(input);
+                }
+            });
+            line.appendChild(row);
         });
     });
-
     /* ==================== 首次进入：引导点击输入框 ==================== */
     function initFillGuide() {
         var panel = document.querySelector('.var-panel[data-panel="FILL"]');
@@ -229,7 +235,7 @@
         });
         if (!first) return;
         try {
-            if (localStorage.getItem('math-fill-guide-seen') === '1') return;
+            if (localStorage.getItem('math-fill-guide-seen-v2') === '1') return;
         } catch (e) { /* 忽略 */ }
 
         var tip = document.createElement('div');
@@ -268,7 +274,7 @@
             window.removeEventListener('resize', place);
             document.removeEventListener('fillActive', onActive);
             document.removeEventListener('fillCardSubmitted', onSubmitted);
-            try { localStorage.setItem('math-fill-guide-seen', '1'); } catch (e) { /* 忽略 */ }
+            try { localStorage.setItem('math-fill-guide-seen-v2', '1'); } catch (e) { /* 忽略 */ }
         }
 
         function onActive(e) {

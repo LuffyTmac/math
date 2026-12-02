@@ -939,3 +939,41 @@ body.bigscreen-mode.board-immersive .vb-answer-kpi b {
 .vb-answer-list {
     overflow-x: hidden;
 }
+
+/* 后台填空看板：仅多行题改变布局，单行题保持原样 */
+.vb-stem-multi {
+    display: block;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+body.bigscreen-mode.board-immersive .vb-col-q .vb-stem-multi {
+    display: block;
+    white-space: pre-wrap !important;
+    flex-wrap: nowrap;
+}
+
+/* 填一填看板：多行题第二行字号略小 */
+.vb-stem-sub {
+    font-size: .85em;
+    color: #3f4f5f;
+}
+
+/* 看板题干行：每一行必须独占一行 */
+.vb-stem-line {
+    display: block;
+}
+
+/* 大屏填一填：仅多行题固定第一行24、第二行18、第二行方框18×18 */
+body.bigscreen-mode.board-immersive .vb-col-q .vb-stem-multi .vb-stem-line:first-child {
+    font-size: 24px !important;
+}
+body.bigscreen-mode.board-immersive .vb-col-q .vb-stem-multi .vb-stem-sub {
+    font-size: 18px !important;
+}
+body.bigscreen-mode.board-immersive .vb-col-q .vb-stem-multi .vb-stem-sub .stem-blank {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin: 1px 2px 0;
+    vertical-align: middle;
+}

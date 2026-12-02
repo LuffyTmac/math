@@ -140,6 +140,10 @@
     var tabs = document.querySelectorAll('.type-tab');
     var builder = document.getElementById('builder');
     var qContent = document.getElementById('qContent');
+    var qInput = document.getElementById('qInput');
+    var contentTools = document.getElementById('qContentTools');
+    var btnInsertBlank = document.getElementById('btnInsertBlank');
+    var contentAnswersTimer = null;
     var keypad = document.getElementById('keypad');
     var fillPanel = document.getElementById('fillPanel');
     var judgePanel = document.getElementById('judgePanel');
@@ -153,8 +157,11 @@
     var saveMsg = document.getElementById('saveMsg');
     var blankKey = keypad ? keypad.querySelector('.blank-key') : null;
 
+    var BLANK_SPLIT_RE = /□|（\s*）|\(\s*\)/;
+    var BLANK_MATCH_RE = /□|（\s*）|\(\s*\)/g;
+
     function blankCount() {
-        var m = state.content.match(/□/g);
+        var m = (state.content || '').match(BLANK_MATCH_RE);
         return m ? m.length : 0;
     }
 
@@ -258,7 +265,7 @@
     function renderContent() {
         if (!qContent) return;
         qContent.innerHTML = '';
-        var parts = state.content.split('□');
+        var parts = (state.content || '').split(BLANK_SPLIT_RE);
         parts.forEach(function (part, i) {
             if (part) qContent.appendChild(document.createTextNode(part));
             if (i < parts.length - 1) {
@@ -352,6 +359,13 @@
             tab.classList.toggle('active', tab.getAttribute('data-type') === state.type);
         });
         if (builder) builder.hidden = !state.type;
+        if (qInput) {
+            qInput.hidden = state.type !== 'FILL';
+            if (state.type === 'FILL' && document.activeElement !== qInput && qInput.value !== state.content) {
+                qInput.value = state.content;
+            }
+        }
+        if (contentTools) contentTools.hidden = state.type !== 'FILL';
         renderContent();
         if (fillPanel) fillPanel.hidden = state.type !== 'FILL';
         if (judgePanel) judgePanel.hidden = state.type !== 'JUDGE';
@@ -387,11 +401,82 @@
         });
     });
 
+    function insertContentAtCursor(text) {
+        if (!qInput || state.type !== 'FILL') {
+            state.content += text;
+            render();
+            return;
+        }
+        var start = qInput.selectionStart == null ? qInput.value.length : qInput.selectionStart;
+        var end = qInput.selectionEnd == null ? start : qInput.selectionEnd;
+        qInput.value = qInput.value.slice(0, start) + text + qInput.value.slice(end);
+        var pos = start + text.length;
+        qInput.focus();
+        qInput.selectionStart = pos;
+        qInput.selectionEnd = pos;
+        state.content = qInput.value;
+        renderContent();
+        renderAnswers();
+    }
+
+    function deleteContentAtCursor() {
+        if (!qInput || state.type !== 'FILL') {
+            state.content = state.content.slice(0, -1);
+            render();
+            return;
+        }
+        var start = qInput.selectionStart == null ? qInput.value.length : qInput.selectionStart;
+        var end = qInput.selectionEnd == null ? start : qInput.selectionEnd;
+        if (start === end && start > 0) start--;
+        qInput.value = qInput.value.slice(0, start) + qInput.value.slice(end);
+        qInput.focus();
+        qInput.selectionStart = posSafe(start);
+        qInput.selectionEnd = posSafe(start);
+        state.content = qInput.value;
+        renderContent();
+        renderAnswers();
+    }
+    function posSafe(n) {
+        return Math.max(0, Math.min(qInput.value.length, n));
+    }
+
+    if (qInput) {
+        qInput.addEventListener('input', function () {
+            state.content = this.value;
+            renderContent();
+            clearTimeout(contentAnswersTimer);
+            contentAnswersTimer = setTimeout(function () {
+                if (state.type === 'FILL') renderAnswers();
+            }, 250);
+        });
+    }
+    if (btnInsertBlank) {
+        btnInsertBlank.addEventListener('click', function () {
+            insertContentAtCursor('（ ）');
+        });
+    }
     if (keypad) {
         keypad.addEventListener('click', function (e) {
             var btn = e.target.closest ? e.target.closest('.vk') : null;
             if (!btn) return;
             var key = btn.getAttribute('data-key');
+            if (qInput && state.type === 'FILL') {
+                if (key === 'back') {
+                    deleteContentAtCursor();
+                } else if (key === 'clear') {
+                    qInput.value = '';
+                    state.content = '';
+                    renderContent();
+                    renderAnswers();
+                    qInput.focus();
+                } else if (key === 'space') {
+                    return;
+                } else {
+                    if (qInput.value.length >= 500) return;
+                    insertContentAtCursor(key);
+                }
+                return;
+            }
             if (key === 'back') {
                 state.content = state.content.slice(0, -1);
             } else if (key === 'clear') {
@@ -537,6 +622,7 @@
                 return;
             }
             if (state.type === 'FILL') {
+                renderAnswers();
                 if (blankCount() < 1) {
                     showModal('😯', '填空题至少要放一个 □ 哦～');
                     return;

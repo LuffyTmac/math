@@ -193,8 +193,18 @@ public class VariationAdminController {
             List<Map<String, Object>> dist = new ArrayList<>();
             List<Map<String, Object>> allDist;
             if (judge) {
-                dist.add(judgeBar("✓", correct, total));
-                dist.add(judgeBar("✗", total - correct, total));
+                int selectedTrue = 0;
+                int selectedFalse = 0;
+                for (VariationAnswer a : answers) {
+                    String choice = a.getAnswer() == null ? "" : a.getAnswer().trim();
+                    if ("TRUE".equalsIgnoreCase(choice)) {
+                        selectedTrue++;
+                    } else if ("FALSE".equalsIgnoreCase(choice)) {
+                        selectedFalse++;
+                    }
+                }
+                dist.add(judgeBar("✓", selectedTrue, total));
+                dist.add(judgeBar("✗", selectedFalse, total));
                 allDist = new ArrayList<>(dist);
             } else {
                 for (Map.Entry<String, Integer> e : counts.entrySet()) {
@@ -280,7 +290,9 @@ public class VariationAdminController {
     @ResponseBody
     public Map<String, Object> save(@RequestBody VariationQuestionForm form, Principal principal) {
         String type = form.getType();
-        String content = VariationValidator.normalize(form.getContent());
+        String content = "FILL".equals(type)
+                ? VariationValidator.normalizeFillContent(form.getContent())
+                : VariationValidator.normalize(form.getContent());
         List<String> answers = new ArrayList<>();
         if (form.getAnswers() != null) {
             for (String a : form.getAnswers()) {

@@ -17,6 +17,7 @@
     var maxId = Number(stage.getAttribute('data-max-id') || 0);
     var pollTimer = null;
     var streamTimer = null;
+    var streamStartTimer = null;
 
     var lanesEl = null;
     var laneBodies = [];
@@ -181,7 +182,35 @@
         }
     }
 
-    function appendToLane(el, targetLane, noRise) {
+    function scrollLaneToBottom(body) {
+        // 目标持续更新，动画循环只保留一个；新算式到来时不会重新开始，
+        // 而是让 scrollTop 按阻尼曲线连续追赶目标，避免一顿一顿。
+        body._laneScrollTarget = Math.max(0, body.scrollHeight - body.clientHeight);
+        if (body._laneScrollRaf) return;
+
+        function step() {
+            if (!body.isConnected) {
+                body._laneScrollRaf = null;
+                return;
+            }
+            var target = body._laneScrollTarget || 0;
+            var current = body.scrollTop;
+            var diff = target - current;
+            if (Math.abs(diff) < 0.6) {
+                body.scrollTop = target;
+                body._laneScrollRaf = null;
+                return;
+            }
+            var move = diff * 0.10;
+            var maxStep = 8;
+            if (move > maxStep) move = maxStep;
+            if (move < -maxStep) move = -maxStep;
+            body.scrollTop = current + move;
+            body._laneScrollRaf = requestAnimationFrame(step);
+        }
+        body._laneScrollRaf = requestAnimationFrame(step);
+    }
+    function appendToLane(el, targetLane, noRise, atBottom) {
         ensureLanes();
         var index;
         if (typeof targetLane === 'number') {
@@ -196,6 +225,14 @@
         el.classList.add('lane-bubble');
         el.style.left = '';
         el.style.top = '';
+
+        if (atBottom) {
+            body.appendChild(el);
+            requestAnimationFrame(function () { scrollLaneToBottom(body); });
+            updateLaneCounts();
+            renderTotal();
+            return;
+        }
 
         if (isGenerated) {
             body.insertBefore(el, body.firstChild);
@@ -234,12 +271,15 @@
         }
 
         var cursor = 0;
+        var dbCursor = 0;
         bubbles.forEach(function (b) {
             if (b.el.classList.contains('generated')) {
                 appendToLane(b.el, cursor % 3, true);
                 cursor++;
             } else {
-                appendToLane(b.el);
+                // 数据库中的算式不再按类型分甬道，平均分配到三条甬道
+                appendToLane(b.el, dbCursor % 3);
+                dbCursor++;
             }
         });
         bubbles = [];
@@ -463,56 +503,16 @@
         }, entries.length * step + 600);
     }
     function dealStreamBatch(items) {
-        var rect = stage.getBoundingClientRect();
-        var layer = document.createElement('div');
-        layer.className = 'eq-boom-layer';
-        stage.appendChild(layer);
+        // 生成流不再从顶部飞出/放大；直接追加到各甬道最底部，
+        // 通过甬道滚动让已有算式缓慢上移。
         var token = dealToken;
-
         items.forEach(function (item, i) {
             var lane = i % 3;
-            var el = document.createElement('div');
-            el.className = 'boom-chip';
-            if (typeof item.color === 'number') {
-                el.classList.add('gc-' + item.color);
-            }
-            el.textContent = item.expression;
-            el.style.transform = 'translate(-50%, -50%) scale(.55)';
-            el.style.opacity = '0';
-            layer.appendChild(el);
-
             setTimeout(function () {
                 if (token !== dealToken) return;
-                var body = laneBodies[lane];
-                if (!body) return;
-                var br = body.getBoundingClientRect();
-                var targetX = br.left - rect.left + br.width * (0.22 + Math.random() * 0.56);
-                var targetY = br.top - rect.top + 18 + Math.random() * 26;
-                var tdx = targetX - rect.width / 2;
-                var tdy = targetY - rect.height / 2;
-
-                el.animate([
-                    { transform: 'translate(-50%, -50%) scale(.55)', opacity: 0 },
-                    { transform: 'translate(calc(-50% + ' + tdx + 'px), calc(-50% + ' + tdy + 'px)) scale(.9)', opacity: 1 }
-                ], { duration: 430, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
-
-                setTimeout(function () {
-                    if (token !== dealToken) return;
-                    if (el.parentNode) el.parentNode.removeChild(el);
-                    appendItemToLane(item, lane, true);
-                }, 450);
-            }, i * 22);
+                appendItemToLane(item, lane, true, true);
+            }, i * 70);
         });
-
-        setTimeout(function () {
-            if (token !== dealToken) {
-                if (layer.parentNode) layer.parentNode.removeChild(layer);
-                return;
-            }
-            if (layer.parentNode) layer.parentNode.removeChild(layer);
-            updateLaneCounts();
-            renderTotal();
-        }, items.length * 22 + 700);
     }
     function fillLanes(entries) {
         // 整理模式下统一生成 a×(b+c) 类型，平均填满三条甬道
@@ -540,9 +540,9 @@
         flush();
     }
 
-    function appendItemToLane(item, laneIndex, noRise) {
+    function appendItemToLane(item, laneIndex, noRise, atBottom) {
         var el = createBubbleEl(item);
-        appendToLane(el, laneIndex, noRise);
+        appendToLane(el, laneIndex, noRise, atBottom);
         generatedCount++;
     }
 
@@ -557,6 +557,12 @@
     /* ==================== 生成控制 ==================== */
     function startStream() {
         if (streamTimer) return;
+        // 初始爆炸/发牌结束后，甬道先落到最底部；
+        // 后续只处理新增算式带来的小幅上移，避免从顶部长途追赶。
+        laneBodies.forEach(function (body) {
+            body.scrollTop = Math.max(0, body.scrollHeight - body.clientHeight);
+            body._laneScrollTarget = body.scrollTop;
+        });
         streamTimer = setInterval(function () {
             if (document.hidden) return;
             if (generatedCount >= MAX_GENERATED) {
@@ -584,6 +590,10 @@
         if (streamTimer) {
             clearInterval(streamTimer);
             streamTimer = null;
+        }
+        if (streamStartTimer) {
+            clearTimeout(streamStartTimer);
+            streamStartTimer = null;
         }
     }
 
@@ -758,7 +768,12 @@
             everGenerated = true;
             generating = true;
             startExplosion();
-            startStream();
+            if (streamStartTimer) clearTimeout(streamStartTimer);
+            streamStartTimer = setTimeout(function () {
+                streamStartTimer = null;
+                if (!generating || streamTimer) return;
+                startStream();
+            }, 3700);
             updateGenButton();
         });
         updateGenButton();

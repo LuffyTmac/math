@@ -44,7 +44,14 @@
                 <div id="builder" hidden>
                     <div class="var-field">
                         <label class="var-label">题干</label>
-                        <div id="qContent" class="var-content-preview" aria-label="题干"></div>
+                        <textarea id="qInput" class="var-content-input" rows="3"
+                                  placeholder="可输入多行。示例：
+19×101=19×100+19×1
+101个19等于（ ）个19加（ ）个19"></textarea>
+                        <div class="var-content-tools" id="qContentTools">
+                            <button type="button" class="var-btn ghost small" id="btnInsertBlank">＋ 插入填空（ ）</button>
+                            <span class="var-hint">空括号会变成可填写方框；旧题目里的 □ 继续兼容</span>
+                        </div>                        <div id="qContent" class="var-content-preview" aria-label="题干"></div>
                         <div class="var-keypad" id="keypad">
                             <div class="kp-block">
                                 <span class="kp-title">数字</span>
