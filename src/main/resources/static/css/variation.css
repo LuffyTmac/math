@@ -1494,3 +1494,9 @@
     flex: 1 1 auto;
     min-width: 0;
 }
+
+/* 填一填第一题：第二行关键文字标红 */
+.fill-red-key {
+    color: #e53935;
+    font-weight: 800;
+}

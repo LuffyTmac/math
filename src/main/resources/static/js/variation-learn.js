@@ -224,6 +224,46 @@
         });
     });
     /* ==================== 首次进入：引导点击输入框 ==================== */
+    // 填一填第一题：第二行的关键文字标红
+    (function highlightFirstFillKeywords() {
+        var panel = document.querySelector('.var-panel[data-panel="FILL"]');
+        if (!panel) return;
+        var firstCard = panel.querySelector('.var-card');
+        if (!firstCard) return;
+        var rows = firstCard.querySelectorAll('.fill-line-row');
+        if (rows.length < 2) return;
+        var row = rows[1];
+        if (!row.textContent || row.textContent.indexOf('101个19') === -1) return;
+
+        function wrapNode(node, regex) {
+            if (!node || node.nodeType !== 3) return;
+            var match = node.nodeValue.match(regex);
+            if (!match || match.index == null) return;
+            var text = node.nodeValue;
+            var before = text.slice(0, match.index);
+            var hit = match[0];
+            var after = text.slice(match.index + hit.length);
+            var parent = node.parentNode;
+            if (before) parent.insertBefore(document.createTextNode(before), node);
+            var mark = document.createElement('span');
+            mark.className = 'fill-red-key';
+            mark.textContent = hit;
+            parent.insertBefore(mark, node);
+            if (after) parent.insertBefore(document.createTextNode(after), node);
+            parent.removeChild(node);
+        }
+
+        var textNodes = Array.prototype.filter.call(row.childNodes, function (n) {
+            return n.nodeType === 3;
+        });
+        textNodes.forEach(function (node) {
+            if (node.nodeValue.indexOf('101个19') !== -1) {
+                wrapNode(node, /101个19/);
+            } else if (/个\s*19/.test(node.nodeValue)) {
+                wrapNode(node, /个\s*19/);
+            }
+        });
+    })();
     function initFillGuide() {
         var panel = document.querySelector('.var-panel[data-panel="FILL"]');
         if (!panel) return;
