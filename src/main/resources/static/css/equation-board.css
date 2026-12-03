@@ -830,3 +830,70 @@ body.bigscreen-mode.board-immersive .eq-board-count-text b {
 .eq-board-left .eq-board-back {
     order: 2;
 }
+
+/* 算式放大框：问号提示 */
+.eq-zoom-help {
+    position: absolute;
+    top: 10px;
+    right: 60px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #eef6ff;
+    color: #2f6fb5;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+}
+.eq-zoom-help:hover { background: #dceaff; }
+.eq-zoom-tip {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 104px;
+    max-width: 280px;
+    padding: 12px 16px;
+    border: 1px solid #f0c36d;
+    border-radius: 10px;
+    background: #fff8e1;
+    color: #7a5410;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: left;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+}
+.eq-zoom-tip.open { display: block; }
+.eq-zoom-tip::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 100%;
+    border: 8px solid transparent;
+    border-left-color: #fff8e1;
+}
+.eq-zoom-tip::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 100%;
+    border: 9px solid transparent;
+    border-left-color: #f0c36d;
+}
+
+/* 问号提示：单行、22px、较小内边距，固定在问号左侧 */
+.eq-zoom-tip {
+    max-width: none;
+    padding: 8px 12px;
+    font-size: 22px;
+    white-space: nowrap;
+}
+
+/* 停止生成：暂停板内所有动画 */
+body.gen-paused .eq-board-stage .eq-bubble,
+body.gen-paused .eq-board-stage .lane-bubble,
+body.gen-paused .eq-board-stage .boom-chip,
+body.gen-paused .eq-board-stage .eq-boom-layer {
+    animation-play-state: paused !important;
+}

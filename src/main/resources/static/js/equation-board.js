@@ -183,6 +183,7 @@
     }
 
     function scrollLaneToBottom(body) {
+        if (document.body.classList.contains('gen-paused')) return;
         // 目标持续更新，动画循环只保留一个；新算式到来时不会重新开始，
         // 而是让 scrollTop 按阻尼曲线连续追赶目标，避免一顿一顿。
         body._laneScrollTarget = Math.max(0, body.scrollHeight - body.clientHeight);
@@ -255,6 +256,18 @@
         renderTotal();
     }
 
+    function setSpecialLaneRow(laneIndex, rowIndex, expression) {
+        var body = laneBodies[laneIndex];
+        if (!body) return;
+        var el = createBubbleEl({ expression: expression, generated: true, correct: true });
+        el.className = 'lane-bubble ok';
+        el.setAttribute('data-expr', expression);
+        if (body.children[rowIndex]) {
+            body.replaceChild(el, body.children[rowIndex]);
+        } else {
+            body.appendChild(el);
+        }
+    }
     function organize() {
         organized = true;
         stop();
@@ -283,7 +296,10 @@
             }
         });
         bubbles = [];
+        setSpecialLaneRow(1, 2, '48×(4+6)=48×4+6');
+        setSpecialLaneRow(2, 3, '12×(4+3)=12×4+12×3');
         btn.textContent = '🧩 重新整理';
+        updateLaneCounts();
         renderTotal();
     }
 
@@ -596,6 +612,29 @@
             streamStartTimer = null;
         }
     }
+    function stopAllMotion() {
+        stopStream();
+        dealToken++;
+        if (activeBoom) {
+            activeBoom.cancelled = true;
+            if (activeBoom.layer && activeBoom.layer.parentNode) {
+                activeBoom.layer.parentNode.removeChild(activeBoom.layer);
+            }
+            activeBoom = null;
+        }
+        stage.classList.remove('boom-shake');
+        stage.querySelectorAll('.eq-boom-layer').forEach(function (layer) {
+            if (layer.parentNode) layer.parentNode.removeChild(layer);
+        });
+        laneBodies.forEach(function (body) {
+            if (body && body._laneScrollRaf) {
+                cancelAnimationFrame(body._laneScrollRaf);
+                body._laneScrollRaf = null;
+            }
+        });
+        stop();
+        document.body.classList.add('gen-paused');
+    }
 
     function updateGenButton() {
         if (!btnGen) return;
@@ -644,6 +683,7 @@
     }
 
     function startExplosion() {
+        document.body.classList.remove('gen-paused');
         stage.classList.add('has-generated');
         // 100 条先全部从屏幕中心炸开；整理状态会在爆炸后发牌进三条甬道
         boom(makeItems(EXPLODE_COUNT));
@@ -651,6 +691,7 @@
 
     function resetBoard() {
         stopStream();
+        document.body.classList.remove('gen-paused');
         generating = false;
         everGenerated = false;
         generatedCount = 0;
@@ -716,11 +757,15 @@
     var zoomMask = document.getElementById('eqZoom');
     var zoomExpr = document.getElementById('eqZoomExpr');
     var zoomClose = document.getElementById('eqZoomClose');
+    var zoomHelp = document.getElementById('eqZoomHelp');
+    var zoomTip = document.getElementById('eqZoomTip');
 
     function closeZoom() {
         if (!zoomMask) return;
         zoomMask.classList.remove('open');
         zoomMask.setAttribute('aria-hidden', 'true');
+        if (zoomTip) zoomTip.classList.remove('open');
+        if (zoomHelp) zoomHelp.setAttribute('aria-expanded', 'false');
     }
 
     if (stage) {
@@ -736,11 +781,19 @@
             }
             if (!expr) return;
             zoomExpr.textContent = expr;
+            if (zoomTip) zoomTip.classList.remove('open');
+            if (zoomHelp) zoomHelp.setAttribute('aria-expanded', 'false');
             zoomMask.classList.add('open');
             zoomMask.setAttribute('aria-hidden', 'false');
         });
     }
     if (zoomClose) zoomClose.addEventListener('click', closeZoom);
+    if (zoomHelp && zoomTip) {
+        zoomHelp.addEventListener('click', function () {
+            var open = zoomTip.classList.toggle('open');
+            zoomHelp.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    }
     if (zoomMask) {
         zoomMask.addEventListener('click', function (e) {
             if (e.target === zoomMask) closeZoom();
@@ -760,7 +813,7 @@
     if (btnGen) {
         btnGen.addEventListener('click', function () {
             if (generating) {
-                stopStream();
+                stopAllMotion();
                 generating = false;
                 updateGenButton();
                 return;
