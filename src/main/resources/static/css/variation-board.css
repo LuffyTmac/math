@@ -977,3 +977,24 @@ body.bigscreen-mode.board-immersive .vb-col-q .vb-stem-multi .vb-stem-sub .stem-
     margin: 1px 2px 0;
     vertical-align: middle;
 }
+
+/* 填一填 / 判一判看板：返回按钮与标题整体靠右 */
+.vb-toolbar {
+    justify-content: flex-end;
+}
+.vb-toolbar .vb-back {
+    margin-left: 0;
+}
+.vb-toolbar-title {
+    margin-left: 0;
+}
+
+/* 标题文字放在返回按钮左侧 */
+.vb-toolbar-title {
+    order: -1;
+}
+
+/* 标题与返回按钮之间留出间距 */
+.vb-toolbar-title {
+    margin-right: 16px;
+}

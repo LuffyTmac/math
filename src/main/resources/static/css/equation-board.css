@@ -810,3 +810,23 @@ body.bigscreen-mode.board-immersive .eq-board-count-text b {
     cursor: pointer;
 }
 .eq-zoom-close:hover { background: #e3eaf4; }
+
+/* 后台四个看板：顶部操作区统一靠右 */
+.eq-board-head {
+    justify-content: flex-end;
+}
+
+/* 文字信息放在按钮左侧，按钮保持最右 */
+.eq-board-left .eq-board-count-text {
+    order: -1;
+}
+
+/* 计数文字与右侧按钮留出间距 */
+.eq-board-left .eq-board-count-text {
+    margin-right: 14px;
+}
+
+/* 写一写顶部：返回首页放在最右侧 */
+.eq-board-left .eq-board-back {
+    order: 2;
+}

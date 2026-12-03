@@ -627,3 +627,24 @@ body.bigscreen-mode.board-immersive .sa-expr {
 body.bigscreen-mode.board-immersive .shelf-brace-count {
     font-size: 13px;
 }
+
+/* 改一改看板：返回按钮、标题、总数整体靠右 */
+.sa-toolbar {
+    justify-content: flex-end;
+}
+.sa-total {
+    margin-left: 0;
+}
+
+/* 标题/总数放在返回按钮左侧 */
+.sa-toolbar-title {
+    order: -2;
+}
+.sa-total {
+    order: -1;
+}
+
+/* 总数与返回按钮之间留出间距 */
+.sa-total {
+    margin-right: 16px;
+}
