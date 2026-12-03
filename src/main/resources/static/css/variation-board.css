@@ -427,7 +427,7 @@ body.board-immersive .vb-page {
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 60%;
+    width: 55%;
     max-width: 30px;
     min-height: 3px;
     border-radius: 6px 6px 2px 2px;
@@ -1025,8 +1025,13 @@ body.bigscreen-mode.board-immersive .vb-col-q .vb-stem-multi .vb-stem-sub .stem-
 /* 填一填第一题：图片题干 */
 .fill-question-image {
     display: block;
-    width: 48%;
-    max-width: 48%;
+    width: 60%;
+    max-width: 60%;
     height: auto;
     border-radius: 6px;
+}
+
+/* 填一填第二题：填空框改为实线 */
+.fill-cols > .vb-col:nth-child(2) .vb-stem .stem-blank {
+    border-style: solid;
 }

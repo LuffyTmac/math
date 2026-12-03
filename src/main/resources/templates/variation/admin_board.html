@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title th:text="${pageTitle} + ' - 数学乐园'">填一填 - 数学乐园</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}"/>
-    <link rel="stylesheet" th:href="@{/css/variation-board.css(v=20261214)}"/>
+    <link rel="stylesheet" th:href="@{/css/variation-board.css(v=20261219)}"/>
 </head>
 <body class="sidebar-collapsed board-immersive">
 <div class="layout">
@@ -32,7 +32,7 @@
                         <div class="vb-col-q no-link">
                             <img th:if="${st.index == 0}"
                                  class="fill-question-image"
-                                 src="https://bee-reg-ab.imagency.cn/mr/202612/03/6b1180fecacb2.png"
+                                 src="https://bee-reg-ab.imagency.cn/mr/202612/03/6b1190821f311.png"
                                  alt="第一题"/>
                             <span class="vb-stem" th:unless="${st.index == 0}"
                                   th:attr="data-stem=${r.content}">15×8+15×□=15×(8+2)</span>
@@ -153,7 +153,7 @@
         });
     })();
 </script>
-<script th:src="@{/js/variation-stem.js(v=20261214)}"></script>
+<script th:src="@{/js/variation-stem.js(v=20261219)}"></script>
 
 <!-- 柱状图弹框：展示全部答案分布 -->
 <div class="vb-modal-mask" id="vbModal" aria-hidden="true">

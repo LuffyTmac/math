@@ -86,8 +86,8 @@
     transform: none;
 }
 @keyframes editPulse {
-    0%, 100% { box-shadow: 0 6px 16px rgba(47, 126, 216, .38); }
-    50% { box-shadow: 0 6px 22px rgba(47, 126, 216, .65); }
+    0%, 100% { box-shadow: 0 6px 16px rgba(229, 57, 53, .38); }
+    50% { box-shadow: 0 6px 22px rgba(229, 57, 53, .6); }
 }
 
 /* ---------- 书架格子 ---------- */
@@ -488,11 +488,11 @@
 }
 @keyframes shelfEditPulse {
     0%, 100% {
-        box-shadow: 0 0 0 0 rgba(47, 126, 216, .15);
+        box-shadow: 0 0 0 0 rgba(229, 57, 53, .25);
         transform: scale(1);
     }
     50% {
-        box-shadow: 0 0 0 6px rgba(47, 126, 216, .12);
+        box-shadow: 0 0 0 10px rgba(229, 57, 53, .16);
         transform: scale(1.03);
     }
 }
