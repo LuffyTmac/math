@@ -33,7 +33,14 @@ public class ShelfController {
     @GetMapping("/learn/bookshelf")
     public String page(Principal principal, Model model) {
         SysUser me = currentUser(principal);
+        boolean alreadySubmitted = false;
+        if (me != null) {
+            Long count = answerMapper.selectCount(new LambdaQueryWrapper<ShelfAnswer>()
+                    .eq(ShelfAnswer::getStudentId, me.getId()));
+            alreadySubmitted = count != null && count > 0;
+        }
         model.addAttribute("me", me);
+        model.addAttribute("alreadySubmitted", alreadySubmitted);
         return "student/bookshelf";
     }
 

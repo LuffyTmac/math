@@ -47,6 +47,9 @@
         return Math.floor(min + Math.random() * (max - min + 1));
     }
 
+    function floatSpeedFactor() {
+        return document.body.classList.contains('bigscreen-mode') ? 2 : 1;
+    }
     function paint(b) {
         b.el.style.left = b.x.toFixed(2) + '%';
         b.el.style.top = b.y.toFixed(2) + '%';
@@ -114,8 +117,8 @@
             el: el,
             x: rand(8, 92),
             y: rand(12, 88),
-            vx: rand(-0.10, 0.10),
-            vy: rand(-0.08, 0.08)
+            vx: rand(-0.10, 0.10) * floatSpeedFactor(),
+            vy: rand(-0.08, 0.08) * floatSpeedFactor()
         };
         paint(b);
         bubbles.push(b);
@@ -211,6 +214,15 @@
         }
         body._laneScrollRaf = requestAnimationFrame(step);
     }
+    function snapLaneToBottom(body) {
+        if (!body) return;
+        if (body._laneScrollRaf) {
+            cancelAnimationFrame(body._laneScrollRaf);
+            body._laneScrollRaf = null;
+        }
+        body.scrollTop = Math.max(0, body.scrollHeight - body.clientHeight);
+        body._laneScrollTarget = body.scrollTop;
+    }
     function appendToLane(el, targetLane, noRise, atBottom) {
         ensureLanes();
         var index;
@@ -256,11 +268,11 @@
         renderTotal();
     }
 
-    function setSpecialLaneRow(laneIndex, rowIndex, expression) {
+    function setSpecialLaneRow(laneIndex, rowIndex, expression, correct) {
         var body = laneBodies[laneIndex];
         if (!body) return;
-        var el = createBubbleEl({ expression: expression, generated: true, correct: true });
-        el.className = 'lane-bubble ok';
+        var el = createBubbleEl({ expression: expression, generated: true, correct: correct });
+        el.className = 'lane-bubble ' + (correct ? 'ok' : 'bad');
         el.setAttribute('data-expr', expression);
         if (body.children[rowIndex]) {
             body.replaceChild(el, body.children[rowIndex]);
@@ -296,8 +308,8 @@
             }
         });
         bubbles = [];
-        setSpecialLaneRow(1, 2, '48×(4+6)=48×4+6');
-        setSpecialLaneRow(2, 3, '12×(4+3)=12×4+12×3');
+        setSpecialLaneRow(1, 2, '48×(4+6)=48×4+6', false);
+        setSpecialLaneRow(2, 3, '12×(4+3)=12×4+12×3', true);
         btn.textContent = '🧩 重新整理';
         updateLaneCounts();
         renderTotal();
@@ -324,8 +336,8 @@
                 el: el,
                 x: rand(8, 92),
                 y: rand(12, 88),
-                vx: rand(-0.10, 0.10),
-                vy: rand(-0.08, 0.08)
+                vx: rand(-0.10, 0.10) * floatSpeedFactor(),
+                vy: rand(-0.08, 0.08) * floatSpeedFactor()
             };
             paint(b);
             bubbles.push(b);
@@ -463,8 +475,8 @@
                 el: el,
                 x: x,
                 y: y,
-                vx: rand(-0.10, 0.10),
-                vy: rand(-0.08, 0.08)
+                vx: rand(-0.10, 0.10) * floatSpeedFactor(),
+                vy: rand(-0.08, 0.08) * floatSpeedFactor()
             });
             generatedCount++;
         });
@@ -495,7 +507,7 @@
 
                 var br = body.getBoundingClientRect();
                 var targetX = br.left - rect.left + br.width * (0.22 + Math.random() * 0.56);
-                var targetY = br.top - rect.top + 18 + Math.random() * 26;
+                var targetY = br.bottom - rect.top - 18 - Math.random() * 26;
                 var tdx = targetX - rect.width / 2;
                 var tdy = targetY - rect.height / 2;
 
@@ -507,7 +519,8 @@
                 setTimeout(function () {
                     if (token !== dealToken) return;
                     if (e.el.parentNode) e.el.parentNode.removeChild(e.el);
-                    appendItemToLane(e.item, e.targetLane, true);
+                    appendItemToLane(e.item, e.targetLane, true, true);
+                    snapLaneToBottom(laneBodies[e.targetLane]);
                 }, 400);
             }, i * step);
         });
@@ -639,7 +652,7 @@
     function updateGenButton() {
         if (!btnGen) return;
         if (generating) {
-            btnGen.textContent = '⏹ 火速生成中，停止生成';
+            btnGen.textContent = '停止生成';
         } else if (everGenerated) {
             btnGen.textContent = '▶ 继续生成';
         } else {

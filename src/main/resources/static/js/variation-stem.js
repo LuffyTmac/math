@@ -20,7 +20,6 @@
         el.textContent = '';
         var lines = content.split('\n');
         if (lines.length <= 1) {
-            // 单行题保持原布局，避免影响原本的字号和自适应
             el.classList.remove('vb-stem-multi');
             appendParts(el, content);
             return;

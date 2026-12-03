@@ -1332,3 +1332,26 @@ body.admin-bigscreen .screen-mode-switch button {
 .clean-msg:empty {
     display: none;
 }
+
+/* 学生端提示语后的倒计时（仅提醒，不限制操作） */
+.countdown-pill {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    padding: 3px 12px;
+    border: 1px solid #e53935;
+    border-radius: 999px;
+    background: #e53935;
+    color: #fff;
+    flex: 0 0 auto;
+    font-size: .9em;
+    font-weight: 800;
+    line-height: 1.5;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+.countdown-pill.done {
+    border-color: #c62828;
+    background: #c62828;
+    color: #fff;
+}

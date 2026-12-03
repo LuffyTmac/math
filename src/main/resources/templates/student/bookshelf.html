@@ -80,7 +80,7 @@
 
                 <!-- 算式 + 提交 -->
                 <div class="expr-card">
-                    <label class="expr-label" for="exprInput">先调整方案，再列式：图书角一共可以摆多少本书？（只列式不计算）</label>
+                    <label class="expr-label" for="exprInput"><span>先调整方案，再列式：图书角一共可以摆多少本书？（只列式不计算）</span><span class="countdown-pill" th:if="${!alreadySubmitted}" data-countdown-minutes="4"></span></label>
                     <div class="expr-row">
                         <input type="text" id="exprInput" class="expr-input"
                                autocomplete="off" readonly/>
@@ -134,6 +134,7 @@
     </div>
 </div>
 
+<script th:src="@{/js/countdown.js}"></script>
 <script th:src="@{/js/shelf.js}"></script>
 </body>
 </html>

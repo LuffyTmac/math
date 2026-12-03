@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title th:text="${pageTitle} + ' - 数学乐园'">填一填 - 数学乐园</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}"/>
-    <link rel="stylesheet" th:href="@{/css/variation-board.css}"/>
+    <link rel="stylesheet" th:href="@{/css/variation-board.css(v=20261213)}"/>
 </head>
 <body class="sidebar-collapsed board-immersive">
 <div class="layout">
@@ -29,9 +29,14 @@
                             <span class="vb-col-index" th:text="'第 ' + ${st.count} + ' 题'">第 1 题</span>
                             <span class="vb-col-type">填空</span>
                         </div>
-                        <a class="vb-col-q" th:href="@{/variation/admin/detail(id=${r.id})}">
-                            <span class="vb-stem" th:attr="data-stem=${r.content}">15×8+15×□=15×(8+2)</span>
-                        </a>
+                        <div class="vb-col-q no-link">
+                            <img th:if="${st.index == 0}"
+                                 class="fill-question-image"
+                                 src="https://bee-reg-ab.imagency.cn/mr/202612/03/6b117eee4f975.png"
+                                 alt="第一题"/>
+                            <span class="vb-stem" th:unless="${st.index == 0}"
+                                  th:attr="data-stem=${r.content}">15×8+15×□=15×(8+2)</span>
+                        </div>
 
 
                         <div class="vb-answer-kpis">
@@ -84,7 +89,7 @@
                 <div class="vb-columns judge-cols">
                     <article class="vb-col judge" th:each="r,st : ${judgeRows}">
                         <div class="vb-col-head">
-                            <span class="vb-col-index" th:text="'第 ' + ${st.count} + ' 题'">第 1 题</span>
+                            <span class="vb-col-index"><span th:text="'第 ' + ${st.count} + ' 题'">第 1 题</span><span class="vb-col-source">（人教版四年级下册P37做一做第1题）</span></span>
                             <span class="vb-col-type">判断</span>
                         </div>
                         <a class="vb-col-q" th:href="@{/variation/admin/detail(id=${r.id})}">
@@ -148,7 +153,7 @@
         });
     })();
 </script>
-<script th:src="@{/js/variation-stem.js}"></script>
+<script th:src="@{/js/variation-stem.js(v=20261213)}"></script>
 
 <!-- 柱状图弹框：展示全部答案分布 -->
 <div class="vb-modal-mask" id="vbModal" aria-hidden="true">
@@ -199,8 +204,11 @@
 
                 // 根据答案数量动态调整弹框宽度（全部展示，不出现横向滚动）
                 var count = modalChart.querySelectorAll('.vb-all-bar').length;
+                var big = document.body.classList.contains('bigscreen-mode');
+                var titleText = modalTitle.textContent || '';
                 var maxWidth = window.innerWidth * 0.96;
-                var wantWidth = Math.max(420, count * 72 + 80);
+                var textWidth = titleText.length * (big ? 32 : 15) + 140;
+                var wantWidth = Math.max(big ? 1400 : 720, count * 72 + 80, textWidth);
                 document.querySelector('.vb-modal').style.width =
                     Math.min(maxWidth, wantWidth) + 'px';
 

@@ -998,3 +998,35 @@ body.bigscreen-mode.board-immersive .vb-col-q .vb-stem-multi .vb-stem-sub .stem-
 .vb-toolbar-title {
     margin-right: 16px;
 }
+
+/* 填一填：两道题各占一半屏幕 */
+.fill-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 判一判：题号后的教材来源 */
+.vb-col-source {
+    margin-left: 6px;
+    color: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: normal;
+}
+
+.vb-col-q.no-link {
+    cursor: default;
+}
+.vb-col-q.no-link:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 填一填第一题：图片题干 */
+.fill-question-image {
+    display: block;
+    width: 48%;
+    max-width: 48%;
+    height: auto;
+    border-radius: 6px;
+}

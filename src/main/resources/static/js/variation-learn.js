@@ -234,9 +234,6 @@
             first = card.querySelector('.blank');
         });
         if (!first) return;
-        try {
-            if (localStorage.getItem('math-fill-guide-seen-v2') === '1') return;
-        } catch (e) { /* 忽略 */ }
 
         var firstLine = first.closest('.var-card') ? first.closest('.var-card').querySelector('.fill-line') : null;
         var multiLine = firstLine && firstLine.classList.contains('fill-line-multi');

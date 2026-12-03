@@ -496,3 +496,14 @@
         transform: scale(1.03);
     }
 }
+/* 改一改提示语：文字在左，倒计时固定在最右侧 */
+.expr-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.expr-label > span:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+}

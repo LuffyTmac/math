@@ -1483,3 +1483,14 @@
 .fill-guide-no-arrow {
     padding-bottom: 30px;
 }
+/* 提示语一行：文字在左，倒计时固定在最右侧 */
+.var-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.var-intro > span:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+}

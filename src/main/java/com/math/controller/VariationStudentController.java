@@ -110,6 +110,13 @@ public class VariationStudentController {
                 break;
             }
         }
+        boolean judgeAllDone = true;
+        for (VariationQuestion q : judge) {
+            if (!submittedIds.contains(q.getId())) {
+                judgeAllDone = false;
+                break;
+            }
+        }
 
         boolean judgeMode = "JUDGE".equalsIgnoreCase(tab);
         model.addAttribute("mode", judgeMode ? "JUDGE" : "FILL");
@@ -120,6 +127,7 @@ public class VariationStudentController {
         model.addAttribute("fillQuestions", fill);
         model.addAttribute("judgeQuestions", judge);
         model.addAttribute("judgeUnlocked", true);
+        model.addAttribute("pageDone", judgeMode ? judgeAllDone : fillAllDone);
 
         model.addAttribute("submittedIds", submittedIds);
         model.addAttribute("myAnswers", myAnswers);
