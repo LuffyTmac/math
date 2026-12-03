@@ -149,6 +149,43 @@
         }
         @media (max-width: 640px) {
             .home-grid { grid-template-columns: repeat(2, 1fr); }
+        }        /* 四个模块同一行：写一写 + 大闯关集合 */
+        .home-row {
+            display: grid;
+            grid-template-columns: minmax(190px, .85fr) minmax(0, 3fr);
+            gap: 16px;
+            align-items: stretch;
+            margin-top: 6px;
+        }
+        .home-write {
+            margin-top: 0;
+            display: flex;
+        }
+        .home-card.solo {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+        .home-challenge {
+            margin-top: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .home-challenge-grid {
+            flex: 1 1 auto;
+        }
+        .home-challenge-grid .home-card {
+            height: 100%;
+        }
+        @media (max-width: 760px) {
+            .home-row {
+                grid-template-columns: 1fr;
+            }
         }    </style>
 </head>
 <body>
@@ -161,6 +198,7 @@
         <div class="content">
             <div class="card">
                 <div class="card-title">功能入口</div>
+                <div class="home-row">
                 <div class="home-write">
                     <a th:href="@{/equation/admin/board}" class="home-card solo c1">
                         <div class="home-icon">✍️</div>
@@ -196,6 +234,7 @@
                     </a>
                     </div>
                 </section>
+                </div>
             </div>
         </div>
     </div>

@@ -90,11 +90,12 @@
     </div>
     <div class="clean-mask" id="cleanMask" aria-hidden="true" sec:authorize="hasRole('ADMIN')">
         <div class="clean-modal" role="dialog" aria-modal="true">
-            <h3>确认清理数据吗？</h3>
-            <div class="clean-actions">
+            <h3 id="cleanTitle">确认清理数据吗？</h3>
+            <div class="clean-actions" id="cleanActions">
                 <button type="button" class="clean-btn ghost" id="cleanCancel">取消</button>
                 <button type="button" class="clean-btn danger" id="cleanConfirm">确认清理</button>
             </div>
+            <button type="button" class="clean-btn clean-done" id="cleanDone" hidden>好的</button>
             <p class="clean-msg" id="cleanMsg"></p>
             <input type="hidden" id="cleanCsrf" th:value="${_csrf.token}"/>
         </div>
@@ -174,12 +175,19 @@
             if (document.querySelector('.sidebar-student')) {
                 document.body.classList.add('student-mode');
             } else {
+                var forceBig = /(?:\?|&)big=1(?:&|$)/.test(window.location.search);
                 var mode = null;
                 try { mode = localStorage.getItem('math-screen-mode'); } catch (e) { /* 忽略 */ }
-                if (mode !== 'big' && mode !== 'normal') {
-                    mode = window.innerWidth >= 1600 ? 'big' : 'normal';
+                if (forceBig) {
+                    mode = 'big';
+                } else if (mode !== 'big' && mode !== 'normal') {
+                    mode = 'big';
                 }
                 applyScreenMode(mode, false);
+                if (forceBig) {
+                    try { localStorage.setItem('math-screen-mode', 'big'); } catch (e) { /* 忽略 */ }
+                    try { window.history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (e) { /* 忽略 */ }
+                }
                 document.querySelectorAll('.screen-mode-switch button').forEach(function (btn) {
                     btn.addEventListener('click', function () {
                         applyScreenMode(btn.getAttribute('data-screen-mode'), true);
@@ -202,28 +210,62 @@
         if (!btn || !mask) return;
         var cancel = document.getElementById('cleanCancel');
         var confirmBtn = document.getElementById('cleanConfirm');
+        var doneBtn = document.getElementById('cleanDone');
+        var title = document.getElementById('cleanTitle');
+        var actions = document.getElementById('cleanActions');
         var msg = document.getElementById('cleanMsg');
         var csrf = document.getElementById('cleanCsrf');
+        var cleaning = false;
+        // 侧边栏收起时 nav 有 transform，会把 fixed 弹框一起移走；移到 body 保证居中可见
+        if (mask.parentNode && mask.parentNode !== document.body) {
+            document.body.appendChild(mask);
+        }
 
-        function openClean() {
+        function openConfirm() {
+            cleaning = false;
+            if (title) { title.textContent = '确认清理数据吗？'; title.className = ''; }
+            if (actions) actions.hidden = false;
+            if (doneBtn) { doneBtn.hidden = true; doneBtn.dataset.reload = '0'; }
+            if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = '确认清理'; }
+            if (msg) { msg.textContent = ''; msg.className = 'clean-msg'; }
             mask.classList.add('open');
             mask.setAttribute('aria-hidden', 'false');
-            if (msg) { msg.textContent = ''; msg.className = 'clean-msg'; }
-            if (confirmBtn) {
-                confirmBtn.disabled = false;
-                confirmBtn.textContent = '确认清理';
-                delete confirmBtn.dataset.done;
-            }
         }
         function closeClean() {
             mask.classList.remove('open');
             mask.setAttribute('aria-hidden', 'true');
         }
+        function showResult(ok) {
+            if (title) {
+                title.textContent = ok ? '操作成功' : '操作失败';
+                title.className = ok ? 'ok' : 'bad';
+            }
+            if (actions) actions.hidden = true;
+            if (doneBtn) {
+                doneBtn.hidden = false;
+                doneBtn.dataset.reload = ok ? '1' : '0';
+                doneBtn.textContent = '好的';
+            }
+            if (msg) {
+                msg.textContent = ok ? '' : '请稍后重试';
+                msg.className = 'clean-msg' + (ok ? ' ok' : '');
+            }
+            mask.classList.add('open');
+            mask.setAttribute('aria-hidden', 'false');
+        }
 
-        btn.addEventListener('click', openClean);
+        btn.addEventListener('click', openConfirm);
         if (cancel) cancel.addEventListener('click', closeClean);
+        if (doneBtn) {
+            doneBtn.addEventListener('click', function () {
+                closeClean();
+                if (doneBtn.dataset.reload === '1') {
+                    window.location.reload();
+                }
+            });
+        }
         mask.addEventListener('click', function (e) {
-            if (e.target === mask) closeClean();
+            if (e.target === mask && actions && !actions.hidden) closeClean();
         });
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && mask.classList.contains('open')) closeClean();
@@ -231,13 +273,9 @@
 
         if (confirmBtn) {
             confirmBtn.addEventListener('click', function () {
-                if (confirmBtn.dataset.done === '1') {
-                    window.location.reload();
-                    return;
-                }
-                confirmBtn.disabled = true;
-                confirmBtn.textContent = '清理中…';
-                if (msg) { msg.textContent = ''; msg.className = 'clean-msg'; }
+                if (cleaning) return;
+                cleaning = true;
+                closeClean();
 
                 var token = csrf ? csrf.value : '';
                 fetch('/admin/data/clean', {
@@ -252,21 +290,11 @@
                     return resp.json();
                 }).then(function (data) {
                     if (!data || !data.success) throw new Error('clean failed');
-                    if (msg) {
-                        msg.className = 'clean-msg ok';
-                        msg.textContent = '数据清理完成';
-                    }
-                    confirmBtn.disabled = false;
-                    confirmBtn.textContent = '完成';
-                    confirmBtn.dataset.done = '1';
-                    setTimeout(function () { window.location.reload(); }, 1600);
+                    cleaning = false;
+                    showResult(true);
                 }).catch(function () {
-                    if (msg) {
-                        msg.className = 'clean-msg';
-                        msg.textContent = '清理失败，请稍后重试。';
-                    }
-                    confirmBtn.disabled = false;
-                    confirmBtn.textContent = '确认清理';
+                    cleaning = false;
+                    showResult(false);
                 });
             });
         }

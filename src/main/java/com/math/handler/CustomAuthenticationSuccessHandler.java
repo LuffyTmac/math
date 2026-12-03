@@ -38,7 +38,7 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
         for (GrantedAuthority auth : authorities) {
             String role = auth.getAuthority();
             if ("ROLE_ADMIN".equals(role) || "ROLE_TEACHER".equals(role)) {
-                return ADMIN_HOME;
+                return ADMIN_HOME + "?big=1";
             }
         }
         // 学生（以及其它未匹配角色）→ 我的旅程

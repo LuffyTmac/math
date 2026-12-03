@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>精准辨析看板 - 数学乐园</title>
+    <title th:text="${pageTitle} + ' - 数学乐园'">填一填 - 数学乐园</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}"/>
     <link rel="stylesheet" th:href="@{/css/variation-board.css}"/>
 </head>
@@ -18,7 +18,7 @@
 
             <div class="vb-toolbar">
                 <a class="vb-back" th:href="@{/index}">🏠 返回首页</a>
-                <span class="vb-toolbar-title" th:text="${pageTitle}">填一填 · 作答看板</span>
+                <span class="vb-toolbar-title" th:text="${pageTitle}">填一填</span>
             </div>
 
             <!-- 填空：三道题 = 左中右三条甬道 -->

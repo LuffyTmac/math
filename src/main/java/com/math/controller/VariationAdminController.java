@@ -132,7 +132,7 @@ public class VariationAdminController {
                         .orderByDesc(VariationQuestion::getId));
 
         model.addAttribute("mode", judgeMode ? "JUDGE" : "FILL");
-        model.addAttribute("pageTitle", judgeMode ? "判一判 · 作答看板" : "填一填 · 作答看板");
+        model.addAttribute("pageTitle", judgeMode ? "判一判" : "填一填");
         model.addAttribute("fillRows", buildBoardRows(fill, false));
         model.addAttribute("judgeRows", buildBoardRows(judge, true));
         return "variation/admin_board";
