@@ -238,10 +238,13 @@
             if (localStorage.getItem('math-fill-guide-seen-v2') === '1') return;
         } catch (e) { /* 忽略 */ }
 
+        var firstLine = first.closest('.var-card') ? first.closest('.var-card').querySelector('.fill-line') : null;
+        var multiLine = firstLine && firstLine.classList.contains('fill-line-multi');
         var tip = document.createElement('div');
-        tip.className = 'fill-guide';
-        tip.innerHTML = '<div class="fill-guide-bubble">点一下框框<br>就可以输入啦！</div><div class="fill-guide-arrow">⬇</div>';
-        document.body.appendChild(tip);
+        tip.className = 'fill-guide' + (multiLine ? ' fill-guide-no-arrow' : '');
+        tip.innerHTML = '<div class="fill-guide-bubble">点一下框框<br>就可以输入啦！</div>' +
+            (multiLine ? '' : '<div class="fill-guide-arrow">⬇</div>');
+        document.body.appendChild(tip);;
 
         var current = null;
 

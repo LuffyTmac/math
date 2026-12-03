@@ -1478,3 +1478,8 @@
 .vb-stem-line {
     display: block;
 }
+
+/* 两行题：不显示箭头，保留透明间距避免气泡压住第一行 */
+.fill-guide-no-arrow {
+    padding-bottom: 30px;
+}

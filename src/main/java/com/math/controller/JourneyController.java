@@ -59,7 +59,7 @@ public class JourneyController {
         int judgeDone = 0;
 
         if (me != null) {
-            stepEquation = countEquation(me.getId()) >= 2;
+            stepEquation = countEquation(me.getId()) >= 1;
             stepShelf = countShelf(me.getId()) > 0;
 
             List<VariationQuestion> fillQuestions = variationQuestionMapper.selectList(

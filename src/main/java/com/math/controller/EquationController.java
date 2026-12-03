@@ -70,8 +70,8 @@ public class EquationController {
                     .eq(EquationAnswer::getStudentId, me.getId()));
             submitted = total == null ? 0 : total;
         }
-        if (submitted >= 2) {
-            return fail("最多只能提交两个算式啦～");
+        if (submitted >= 1) {
+            return fail("最多只能提交一个算式啦～");
         }
 
         EquationValidator.Result check = EquationValidator.validate(expression);

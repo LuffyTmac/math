@@ -51,7 +51,7 @@
     }
 
     function selectBox(index) {
-        if (submittedCount >= 2) return;
+        if (submittedCount >= 1) return;
         activeBox = index;
         boxes.forEach(function (box, i) {
             box.classList.toggle('active', i === index);
@@ -61,7 +61,7 @@
     }
 
     function appendDigit(digit) {
-        if (submittedCount >= 2) return;
+        if (submittedCount >= 1) return;
         if (!/^[0-9]$/.test(digit)) return;
         if ((boxValues[activeBox] || '').length >= MAX_VAR_LENGTH) return;
         boxValues[activeBox] += digit;
@@ -70,7 +70,7 @@
     }
 
     function backspace() {
-        if (submittedCount >= 2) return;
+        if (submittedCount >= 1) return;
         boxValues[activeBox] = (boxValues[activeBox] || '').slice(0, -1);
         syncBoxes();
         hideResult();
@@ -88,7 +88,7 @@
             boxValues[3] + '×' + boxValues[4] + '+' + boxValues[5] + '×' + boxValues[6];
     }
     function applyComposerLock() {
-        var locked = submittedCount >= 2;
+        var locked = submittedCount >= 1;
         if (composerCard) composerCard.classList.toggle('eq-composer-locked', locked);
         boxes.forEach(function (box) {
             box.disabled = locked;
@@ -103,7 +103,7 @@
         if (btnClear) btnClear.disabled = locked;
         if (btnSubmit) {
             btnSubmit.disabled = locked;
-            btnSubmit.textContent = locked ? '✅ 已完成两个算式' : '✅ 提交等式';
+            btnSubmit.textContent = locked ? '✅ 已完成算式' : '✅ 提交等式';
         }
     }
 
@@ -228,8 +228,8 @@
     function submit() {
         if (submitting) return;
 
-        if (submittedCount >= 2) {
-            showResult(false, '最多只能提交两个算式啦，去「我的旅程」看看其他关卡吧～');
+        if (submittedCount >= 1) {
+            showResult(false, '最多只能提交一个算式啦，去「我的旅程」看看其他关卡吧～');
             return;
         }
 
@@ -263,19 +263,15 @@
             addHistory(data.expression, data.id);
             clearAll();
             applyComposerLock();
-            if (submittedCount >= 2) {
-                showResult(true, '两个算式都提交成功！正在带你去「我的旅程」～');
-                setTimeout(function () {
-                    window.location.href = ctx + 'journey';
-                }, 1500);
-            } else {
-                showResult(true, '提交成功！还可以再写一个算式哦～');
-            }
+            showResult(true, '提交成功！正在带你去「我的旅程」～');
+            setTimeout(function () {
+                window.location.href = ctx + 'journey';
+            }, 1500);
         }).catch(function () {
             showResult(false, '提交没成功，检查一下网络再试试吧～');
         }).finally(function () {
             submitting = false;
-            btnSubmit.disabled = submittedCount >= 2;
+            btnSubmit.disabled = submittedCount >= 1;
         });
     }
     if (keypad) {
