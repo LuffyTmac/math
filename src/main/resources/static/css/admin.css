@@ -1355,3 +1355,83 @@ body.admin-bigscreen .screen-mode-switch button {
     background: #c62828;
     color: #fff;
 }
+
+/* 学生端空闲提醒：五分钟无操作后出现 */
+.student-idle-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(6, 18, 38, .74);
+    backdrop-filter: blur(2px);
+}
+.student-idle-mask.open {
+    display: flex;
+}
+.student-idle-card {
+    width: min(500px, 92vw);
+    padding: 30px 30px 26px;
+    border: 3px solid #cfe4ff;
+    border-radius: 24px;
+    background: #fffdf7;
+    box-shadow: 0 14px 0 rgba(0, 0, 0, .12);
+    text-align: center;
+}
+.student-idle-emoji {
+    font-size: 54px;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+.student-idle-title {
+    color: #1f4f82;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+.student-idle-text {
+    color: #5b6c80;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+.student-idle-btn {
+    width: 100%;
+    min-height: 60px;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 18px;
+    background: #ff8a3d;
+    color: #fff;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+    cursor: pointer;
+    animation: studentIdleNudge 1.8s ease-in-out infinite;
+}
+.student-idle-btn:hover {
+    background: #f57c2e;
+}
+.student-idle-btn:focus-visible {
+    outline: 3px solid rgba(255, 138, 61, .55);
+    outline-offset: 4px;
+}
+.student-idle-btn:active {
+    transform: translateY(2px);
+}
+@keyframes studentIdleNudge {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 138, 61, .55);
+    }
+    50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 14px rgba(255, 138, 61, 0);
+    }
+}

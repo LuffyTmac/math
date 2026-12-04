@@ -124,6 +124,7 @@
             });
         })();
     </script>
+<script sec:authorize="hasRole('STUDENT')" th:src="@{/js/student-idle.js}"></script>
 </nav>
 
 <!-- ========== 顶部栏：参数 title 为面包屑标题 ========== -->
