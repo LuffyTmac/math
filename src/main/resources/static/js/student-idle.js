@@ -1,8 +1,8 @@
 (function () {
     'use strict';
 
-    // 测试：1 分钟无操作后提醒
-    var IDLE_MS = window.STUDENT_IDLE_MS || (60 * 1000);
+    // 正式：2 小时无操作后提醒
+    var IDLE_MS = window.STUDENT_IDLE_MS || (2 * 60 * 60 * 1000);
     var lastActivity = Date.now();
     var shown = false;
     var mask = null;

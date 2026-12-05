@@ -1510,3 +1510,8 @@
 .countdown-pill.judge-countdown {
     font-size: 1.8em;
 }
+
+/* 判一判：提交按钮紧跟两个答案右侧，不再推到最右边 */
+.judge-row .judge-submit {
+    margin-left: 14px;
+}
