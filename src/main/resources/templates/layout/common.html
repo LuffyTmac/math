@@ -72,7 +72,7 @@
         </li>
         <li sec:authorize="hasRole('ADMIN')" class="menu-standalone">
             <button type="button" class="menu-item menu-danger" id="btnCleanData">
-                <span class="mi">🧹</span> 清理数据
+                <span class="mi">🧹</span> 重新开始
             </button>
         </li>    </ul>
     <!-- 侧边栏底部：当前用户角色标识（管理员/教师/学生 区分一目了然） -->
@@ -90,10 +90,10 @@
     </div>
     <div class="clean-mask" id="cleanMask" aria-hidden="true" sec:authorize="hasRole('ADMIN')">
         <div class="clean-modal" role="dialog" aria-modal="true">
-            <h3 id="cleanTitle">确认清理数据吗？</h3>
+            <h3 id="cleanTitle">确认重新开始吗？</h3>
             <div class="clean-actions" id="cleanActions">
                 <button type="button" class="clean-btn ghost" id="cleanCancel">取消</button>
-                <button type="button" class="clean-btn danger" id="cleanConfirm">确认清理</button>
+                <button type="button" class="clean-btn danger" id="cleanConfirm">确认重新开始</button>
             </div>
             <button type="button" class="clean-btn clean-done" id="cleanDone" hidden>好的</button>
             <p class="clean-msg" id="cleanMsg"></p>
@@ -224,10 +224,10 @@
 
         function openConfirm() {
             cleaning = false;
-            if (title) { title.textContent = '确认清理数据吗？'; title.className = ''; }
+            if (title) { title.textContent = '确认重新开始吗？'; title.className = ''; }
             if (actions) actions.hidden = false;
             if (doneBtn) { doneBtn.hidden = true; doneBtn.dataset.reload = '0'; }
-            if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = '确认清理'; }
+            if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.textContent = '确认重新开始'; }
             if (msg) { msg.textContent = ''; msg.className = 'clean-msg'; }
             mask.classList.add('open');
             mask.setAttribute('aria-hidden', 'false');

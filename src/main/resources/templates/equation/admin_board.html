@@ -46,8 +46,19 @@
     <div class="eq-zoom-card" role="dialog" aria-modal="true">
         <button type="button" class="eq-zoom-help" id="eqZoomHelp" aria-label="讨论提示" aria-expanded="false">?</button>
         <button type="button" class="eq-zoom-close" id="eqZoomClose" aria-label="关闭">✕</button>
-        <div class="eq-zoom-tip" id="eqZoomTip">左右两边的算式为什么相等？小组讨论。</div>
+        <div class="eq-zoom-tip" id="eqZoomTip">这个算式左右两边相等吗？为什么？</div>
         <div class="eq-zoom-expr" id="eqZoomExpr"></div>
+        <div class="eq-zoom-group" hidden>
+            <div class="eq-zoom-group-actions">
+                <div class="countdown-pill eq-zoom-countdown" id="eqZoomCountdown" hidden style="display:none">倒计时 03:00</div>
+                <button type="button" class="eq-zoom-discuss-btn" id="eqZoomStartDiscuss">开始讨论</button>
+            </div>
+            <div class="eq-zoom-group-content">
+                <div class="eq-zoom-group-title">小组合作要求：</div>
+                <div>1. 4人小组，人人参与小组交流；</div>
+                <div>2. 一人记录，一人做好分享准备。</div>
+            </div>
+        </div>
     </div>
 </div>
 <script th:src="@{/js/equation-board.js}"></script>

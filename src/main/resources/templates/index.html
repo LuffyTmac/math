@@ -152,7 +152,7 @@
         }        /* 四个模块同一行：写一写 + 大闯关集合 */
         .home-row {
             display: grid;
-            grid-template-columns: minmax(190px, .85fr) minmax(0, 3fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 16px;
             align-items: stretch;
             margin-top: 6px;
@@ -160,6 +160,10 @@
         .home-write {
             margin-top: 0;
             display: flex;
+        }
+        .home-row .home-card {
+            aspect-ratio: auto;
+            min-height: 190px;
         }
         .home-card.solo {
             width: 100%;
@@ -190,7 +194,48 @@
             .home-row {
                 grid-template-columns: 1fr;
             }
-        }    </style>
+        }        /* 后台首页：每个模块下方开始按钮 */
+        .home-module {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+        .home-module .home-card {
+            flex: 1 1 auto;
+            min-height: 170px;
+        }
+        .module-start-form {
+            margin: 0;
+        }
+        .module-start-btn {
+            width: 100%;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 12px;
+            background: #ff8a3d;
+            color: #fff;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background .15s ease;
+        }
+        .module-start-btn:hover {
+            background: #f57c2e;
+        }
+        .module-start-btn.started,
+        .module-start-btn:disabled {
+            background: #e8eef5;
+            color: #8a99aa;
+            cursor: default;
+        }
+        body.bigscreen-mode .module-start-btn {
+            padding: 14px 20px;
+            font-size: clamp(20px, .85vw, 30px);
+            border-radius: 16px;
+        }
+    </style>
 </head>
 <body>
 <div class="layout">
@@ -202,45 +247,51 @@
         <div class="content">
             <div class="card">
                 <div class="home-row">
-                <div class="home-write">
-                    <a th:href="@{/equation/admin/board}" class="home-card solo c1">
-                        <div class="home-icon">✍️</div>
-                        <div>
+                    <div class="home-module">
+                        <a th:href="@{/equation/admin/board}" class="home-card c1">
+                            <div class="home-icon">✍️</div>
                             <div class="home-title">写一写</div>
-                        </div>
-                    </a>
-                </div>
-
-                <section class="home-challenge">
-                    <div class="home-challenge-head">
-                        <span class="hc-icon">🏆</span>
-                        <strong>大闯关</strong>
+                        </a>
+                        <form sec:authorize="hasRole('ADMIN')" th:action="@{/admin/module/start}" method="post" class="module-start-form">
+                            <input type="hidden" name="code" value="EQUATION"/>
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="module-start-btn"
+                                    th:classappend="${moduleEnabled['EQUATION']} ? 'started' : ''"
+                                    th:disabled="${moduleEnabled['EQUATION']}"
+                                    th:text="${moduleEnabled['EQUATION']} ? '已开始' : '开始'">开始</button>
+                        </form>
                     </div>
-                    <div class="home-challenge-grid">
+                    <div class="home-module">
                         <a th:href="@{/variation/admin/board(tab='FILL')}" class="home-card c2">
-                        <span class="home-level">第一关</span><div class="home-icon">✏️</div>
-                        <div>
+                            <div class="home-icon">✏️</div>
                             <div class="home-title">填一填</div>
-                        </div>
-                    </a>
-                        <a th:href="@{/variation/admin/board(tab='JUDGE')}" class="home-card c3">
-                        <span class="home-level">第二关</span><div class="home-icon">✅</div>
-                        <div>
-                            <div class="home-title">判一判</div>
-                        </div>
-                    </a>
-                        <a th:href="@{/shelf/admin/list}" class="home-card c4">
-                        <span class="home-level">第三关</span><div class="home-icon">📚</div>
-                        <div>
-                            <div class="home-title">改一改</div>
-                        </div>
-                    </a>
+                        </a>
+                        <form sec:authorize="hasRole('ADMIN')" th:action="@{/admin/module/start}" method="post" class="module-start-form">
+                            <input type="hidden" name="code" value="FILL"/>
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="module-start-btn"
+                                    th:classappend="${moduleEnabled['FILL']} ? 'started' : ''"
+                                    th:disabled="${moduleEnabled['FILL']}"
+                                    th:text="${moduleEnabled['FILL']} ? '已开始' : '开始'">开始</button>
+                        </form>
                     </div>
-                </section>
+                    <div class="home-module">
+                        <a th:href="@{/variation/admin/board(tab='JUDGE')}" class="home-card c3">
+                            <div class="home-icon">✅</div>
+                            <div class="home-title">判一判</div>
+                        </a>
+                        <form sec:authorize="hasRole('ADMIN')" th:action="@{/admin/module/start}" method="post" class="module-start-form">
+                            <input type="hidden" name="code" value="JUDGE"/>
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="module-start-btn"
+                                    th:classappend="${moduleEnabled['JUDGE']} ? 'started' : ''"
+                                    th:disabled="${moduleEnabled['JUDGE']}"
+                                    th:text="${moduleEnabled['JUDGE']} ? '已开始' : '开始'">开始</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
-</body>
+</div></body>
 </html>

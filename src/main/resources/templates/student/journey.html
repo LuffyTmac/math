@@ -39,31 +39,17 @@
                         </div>
                     </div>
                 </article>
-                <section class="journey-challenge-group">
-                    <div class="journey-challenge-head">
-                        <span class="jc-icon">🏆</span>
-                        <div>
-                            <strong>大闯关</strong>
-                            
-                        </div>
-                    </div>
-
-                <!-- 第 2 站：判一判 -->
                 <article class="jstep" th:classappend="${stepFill} ? 'done' : ''"
                          th:attr="data-goto=@{/variation/learn(tab='FILL')}">
                     
                     <div class="jcard">
-                        <div class="jcard-head">
-                            <span class="jlevel">第一关</span> <span class="jemoji">✏️</span><h2>填一填</h2>
+                        <div class="jcard-head"> <span class="jemoji">✏️</span><h2>填一填</h2>
                             <span class="jtag done" th:if="${stepFill}">已完成</span>
                             <a class="jgo" th:if="${!stepFill and unlocked2}"
                                th:href="@{/variation/learn(tab='FILL')}">去练一练</a>
                             <button type="button" class="jgo locked" th:if="${!stepFill and !unlocked2}"
                                     data-need="先完成第 1 步「写一写」哦～">去练一练</button>
                         </div>
-                        <p class="jprogress" th:if="${!stepFill and fillTotal > 0}">
-                            已填 <b th:text="${fillDone}">0</b> / <b th:text="${fillTotal}">0</b> 题
-                        </p>
                     </div>
                 </article>
 
@@ -71,37 +57,18 @@
                          th:attr="data-goto=@{/variation/learn(tab='JUDGE')}">
                     
                     <div class="jcard">
-                        <div class="jcard-head">
-                            <span class="jlevel">第二关</span> <span class="jemoji">✅</span><h2>判一判</h2>
+                        <div class="jcard-head"> <span class="jemoji">✅</span><h2>判一判</h2>
                             <span class="jtag done" th:if="${stepJudge}">已完成</span>
                             <a class="jgo" th:if="${!stepJudge and unlocked3}"
                                th:href="@{/variation/learn(tab='JUDGE')}">去练一练</a>
                             <button type="button" class="jgo locked" th:if="${!stepJudge and !unlocked3}"
                                     data-need="先完成前面两步「写一写」「填一填」哦～">去练一练</button>
                         </div>
-                        <p class="jprogress" th:if="${!stepJudge and judgeTotal > 0}">
-                            已判 <b th:text="${judgeDone}">0</b> / <b th:text="${judgeTotal}">0</b> 题
-                        </p>
                     </div>
                 </article>
+                
 
-                <!-- 第 4 站：改一改 -->
-                <article class="jstep" th:classappend="${stepShelf} ? 'done' : ''"
-                         th:attr="data-goto=@{/learn/bookshelf}">
-                    
-                    <div class="jcard">
-                        <div class="jcard-head">
-                            <span class="jlevel">第三关</span> <span class="jemoji">📚</span><h2>改一改</h2>
-                            <span class="jtag done" th:if="${stepShelf}">已完成</span>
-                            <a class="jgo" th:if="${!stepShelf and unlocked4}"
-                               th:href="@{/learn/bookshelf}">去练一练</a>
-                            <button type="button" class="jgo locked" th:if="${!stepShelf and !unlocked4}"
-                                    data-need="先完成前面三步「写一写」「填一填」「判一判」哦～">去练一练</button>
-                        </div>
-                    </div>
-                </article>
-
-                            </section>
+                            
 </section>
 
             

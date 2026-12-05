@@ -1500,3 +1500,13 @@
     color: #e53935;
     font-weight: 800;
 }
+
+/* 填一填倒计时：字号比默认大一倍 */
+.countdown-pill.fill-countdown {
+    font-size: 1.8em;
+}
+
+/* 判一判倒计时：字号比默认大一倍 */
+.countdown-pill.judge-countdown {
+    font-size: 1.8em;
+}

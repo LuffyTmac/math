@@ -64,10 +64,16 @@ public class JourneyController {
 
             List<VariationQuestion> fillQuestions = variationQuestionMapper.selectList(
                     new LambdaQueryWrapper<VariationQuestion>()
-                            .eq(VariationQuestion::getType, "FILL"));
+                            .eq(VariationQuestion::getType, "FILL")
+                            .orderByAsc(VariationQuestion::getSortOrder)
+                            .orderByDesc(VariationQuestion::getId)
+                            .last("LIMIT 3"));
             List<VariationQuestion> judgeQuestions = variationQuestionMapper.selectList(
                     new LambdaQueryWrapper<VariationQuestion>()
-                            .eq(VariationQuestion::getType, "JUDGE"));
+                            .eq(VariationQuestion::getType, "JUDGE")
+                            .orderByAsc(VariationQuestion::getSortOrder)
+                            .orderByDesc(VariationQuestion::getId)
+                            .last("LIMIT 3"));
 
             Set<Long> fillIds = new HashSet<>();
             for (VariationQuestion q : fillQuestions) {
@@ -101,7 +107,7 @@ public class JourneyController {
         }
 
         int doneCount = (stepEquation ? 1 : 0) + (stepFill ? 1 : 0)
-                + (stepJudge ? 1 : 0) + (stepShelf ? 1 : 0);
+                + (stepJudge ? 1 : 0);
 
         model.addAttribute("me", me);
         model.addAttribute("stepEquation", stepEquation);
@@ -113,9 +119,9 @@ public class JourneyController {
         model.addAttribute("judgeTotal", judgeTotal);
         model.addAttribute("judgeDone", judgeDone);
         model.addAttribute("doneCount", doneCount);
-        model.addAttribute("allDone", doneCount == 4);
+        model.addAttribute("allDone", doneCount == 3);
 
-        // 顺序解锁：写一写 → 判一判 → 填一填 → 改一改
+        // 顺序解锁：写一写 → 填一填 → 判一判
         model.addAttribute("unlocked1", true);
         model.addAttribute("unlocked2", stepEquation);
         model.addAttribute("unlocked3", stepEquation && stepFill);

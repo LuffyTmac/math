@@ -5,11 +5,12 @@
         return n < 10 ? '0' + n : String(n);
     }
 
-    document.querySelectorAll('[data-countdown-minutes]').forEach(function (el) {
+    document.querySelectorAll('[data-countdown-minutes], [data-countdown-seconds]').forEach(function (el) {
         var minutes = parseInt(el.getAttribute('data-countdown-minutes'), 10);
-        if (!minutes || minutes <= 0) return;
+        var seconds = parseInt(el.getAttribute('data-countdown-seconds'), 10);
+        var remaining = seconds > 0 ? seconds : (minutes > 0 ? minutes * 60 : 0);
+        if (remaining <= 0) return;
 
-        var remaining = minutes * 60;
         var timer = null;
 
         function render() {

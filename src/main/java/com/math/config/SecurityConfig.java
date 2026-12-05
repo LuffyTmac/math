@@ -77,6 +77,7 @@ public class SecurityConfig {
                 .antMatchers("/index").hasAnyRole("ADMIN", "TEACHER")
                 .antMatchers("/user/**").hasRole("ADMIN")
                 .antMatchers("/admin/data/**").hasRole("ADMIN")
+                .antMatchers("/admin/module/**").hasRole("ADMIN")
                 // 悬赏管理（出题/评分/题目管理）：ADMIN + TEACHER
                 .antMatchers("/bounty/admin/**").hasAnyRole("ADMIN", "TEACHER")
                 // 乘法分配律管理（出题/编辑/删除）：ADMIN + TEACHER

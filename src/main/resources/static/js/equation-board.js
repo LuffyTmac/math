@@ -772,6 +772,60 @@
     var zoomClose = document.getElementById('eqZoomClose');
     var zoomHelp = document.getElementById('eqZoomHelp');
     var zoomTip = document.getElementById('eqZoomTip');
+    var zoomGroup = document.querySelector('.eq-zoom-group');
+    var zoomCountdown = document.getElementById('eqZoomCountdown');
+    var zoomStartBtn = document.getElementById('eqZoomStartDiscuss');
+    var zoomCountdownTimer = null;
+
+    function stopZoomCountdown() {
+        if (zoomCountdownTimer) {
+            clearInterval(zoomCountdownTimer);
+            zoomCountdownTimer = null;
+        }
+    }
+
+    function resetZoomCountdown() {
+        stopZoomCountdown();
+        if (zoomCountdown) {
+            zoomCountdown.textContent = '倒计时 03:00';
+            zoomCountdown.classList.remove('done');
+            zoomCountdown.hidden = true;
+            zoomCountdown.style.display = "none";
+        }
+        if (zoomStartBtn) {
+            zoomStartBtn.disabled = false;
+            zoomStartBtn.textContent = '开始讨论';
+        }
+    }
+
+    function startZoomCountdown() {
+        if (!zoomCountdown || zoomCountdownTimer) return;
+        if (zoomCountdown) { zoomCountdown.hidden = false; zoomCountdown.style.display = "inline-flex"; }
+        if (zoomStartBtn) {
+            zoomStartBtn.disabled = true;
+            zoomStartBtn.textContent = '讨论中…';
+        }
+        var remaining = 3 * 60;
+        function render() {
+            if (remaining <= 0) {
+                zoomCountdown.textContent = '时间到啦~';
+                zoomCountdown.classList.add('done');
+                stopZoomCountdown();
+                if (zoomStartBtn) {
+                    zoomStartBtn.disabled = false;
+                    zoomStartBtn.textContent = '重新开始讨论';
+                }
+                return;
+            }
+            var m = Math.floor(remaining / 60);
+            var sec = remaining % 60;
+            zoomCountdown.textContent = '倒计时 ' + (m < 10 ? '0' + m : m) + ':' + (sec < 10 ? '0' + sec : sec);
+            zoomCountdown.classList.remove('done');
+            remaining--;
+        }
+        render();
+        zoomCountdownTimer = setInterval(render, 1000);
+    }
 
     function closeZoom() {
         if (!zoomMask) return;
@@ -779,6 +833,8 @@
         zoomMask.setAttribute('aria-hidden', 'true');
         if (zoomTip) zoomTip.classList.remove('open');
         if (zoomHelp) zoomHelp.setAttribute('aria-expanded', 'false');
+        if (zoomGroup) zoomGroup.hidden = true;
+        stopZoomCountdown();
     }
 
     if (stage) {
@@ -796,15 +852,20 @@
             zoomExpr.textContent = expr;
             if (zoomTip) zoomTip.classList.remove('open');
             if (zoomHelp) zoomHelp.setAttribute('aria-expanded', 'false');
+            if (zoomGroup) zoomGroup.hidden = true;
+            resetZoomCountdown();
             zoomMask.classList.add('open');
             zoomMask.setAttribute('aria-hidden', 'false');
         });
     }
+    if (zoomStartBtn) zoomStartBtn.addEventListener('click', startZoomCountdown);
     if (zoomClose) zoomClose.addEventListener('click', closeZoom);
     if (zoomHelp && zoomTip) {
         zoomHelp.addEventListener('click', function () {
             var open = zoomTip.classList.toggle('open');
             zoomHelp.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (zoomGroup) zoomGroup.hidden = !open;
+            if (!open) resetZoomCountdown();
         });
     }
     if (zoomMask) {
@@ -846,6 +907,29 @@
     }
 
     // ---------- 自动拉取新提交 ----------
+    // 管理员停留在页面 10 秒后，自动生成 10 个 30 以内的正确等式（仅前端展示，不写数据库）
+    var autoFilled = false;
+    var AUTO_CORRECT_EXPRESSIONS = [
+        '18×(2+1)=18×2+18×1',
+        '21×(1+2)=21×1+21×2',
+        '24×(1+1)=24×1+24×1',
+        '17×(2+2)=17×2+17×2',
+        '16×(3+1)=16×3+16×1',
+        '14×(2+3)=14×2+14×3',
+        '13×(3+2)=13×3+13×2',
+        '12×(3+4)=12×3+12×4',
+        '27×(1+1)=27×1+27×1',
+        '23×(2+1)=23×2+23×1'
+    ];
+    setTimeout(function () {
+        if (autoFilled) return;
+        autoFilled = true;
+        AUTO_CORRECT_EXPRESSIONS.forEach(function (expr) {
+            var el = createBubbleEl({ expression: expr, generated: true, correct: true });
+            addBubble(el, true);
+        });
+        renderTotal();
+    }, 10000);
     function poll() {
         if (document.hidden) return;
         fetch(ctx + 'equation/admin/answers?sinceId=' + maxId, {

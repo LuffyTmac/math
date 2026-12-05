@@ -21,7 +21,8 @@
             <!-- 当前模式说明（替代页签） -->
             <div class="var-intro" th:classappend="${mode == 'JUDGE'} ? 'judge' : ''">
                 <span th:utext="${introText}">根据算式，运用分配律填空。</span>
-                <span class="countdown-pill" th:if="${!pageDone}" th:attr="data-countdown-minutes=${mode == 'JUDGE' ? 2 : 1}"></span>
+                <span class="countdown-pill fill-countdown" th:if="${!pageDone and mode == 'FILL'}" data-countdown-seconds="40"></span>
+                <span class="countdown-pill judge-countdown" th:if="${!pageDone and mode == 'JUDGE'}" data-countdown-seconds="60"></span>
             </div>
             <!-- 填空面板 -->
             <section class="var-panel" data-panel="FILL" th:if="${mode == 'FILL'}">

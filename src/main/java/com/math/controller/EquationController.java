@@ -5,6 +5,7 @@ import com.math.entity.EquationAnswer;
 import com.math.entity.SysUser;
 import com.math.mapper.EquationAnswerMapper;
 import com.math.mapper.SysUserMapper;
+import com.math.service.ModuleSwitchService;
 import com.math.util.EquationValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -39,6 +40,9 @@ public class EquationController {
     @Autowired
     private SysUserMapper sysUserMapper;
 
+    @Autowired
+    private ModuleSwitchService moduleSwitchService;
+
     @GetMapping("/learn/equation")
     public String page(Principal principal, Model model) {
         SysUser me = currentUser(principal);
@@ -63,6 +67,9 @@ public class EquationController {
     @ResponseBody
     public Map<String, Object> submit(@RequestParam(required = false) String expression,
                                       Principal principal) {
+        if (!moduleSwitchService.isEnabled(ModuleSwitchService.EQUATION)) {
+            return fail("等一会儿再开始答题哦");
+        }
         SysUser me = currentUser(principal);
         long submitted = 0;
         if (me != null) {

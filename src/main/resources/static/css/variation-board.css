@@ -1035,3 +1035,41 @@ body.bigscreen-mode.board-immersive .vb-col-q .vb-stem-multi .vb-stem-sub .stem-
 .fill-cols > .vb-col:nth-child(2) .vb-stem .stem-blank {
     border-style: solid;
 }
+
+/* 填一填：参与/正确/错误汇总 */
+.vb-answer-summary {
+    margin-top: 8px;
+    color: #3f4f5f;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+.vb-answer-summary b {
+    font-size: 18px;
+    font-weight: 900;
+}
+.vb-answer-summary b.ok { color: #2e9e5b; }
+.vb-answer-summary b.bad { color: #d9534f; }
+body.bigscreen-mode.board-immersive .vb-answer-summary {
+    font-size: 18px;
+}
+body.bigscreen-mode.board-immersive .vb-answer-summary b {
+    font-size: 24px;
+}
+
+/* 填一填：移除答题情况后，卡片按内容收紧，避免底部大块留白 */
+.fill-cols {
+    align-items: start;
+}
+.fill-cols > .vb-col {
+    min-height: 0;
+}
+body.bigscreen-mode.board-immersive .fill-cols > .vb-col {
+    min-height: 0;
+}
+.fill-cols .vb-answer-summary {
+    margin-top: 24px;
+}
+body.bigscreen-mode.board-immersive .fill-cols .vb-answer-summary {
+    margin-top: 32px;
+}

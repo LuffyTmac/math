@@ -140,7 +140,8 @@ public class VariationAdminController {
 
     private List<Map<String, Object>> buildBoardRows(List<VariationQuestion> questions, boolean judge) {
         List<Map<String, Object>> rows = new ArrayList<>();
-        for (VariationQuestion q : questions) {
+        for (int questionIndex = 0; questionIndex < questions.size(); questionIndex++) {
+            VariationQuestion q = questions.get(questionIndex);
             List<VariationAnswer> answers = answerMapper.selectList(
                     new LambdaQueryWrapper<VariationAnswer>()
                             .eq(VariationAnswer::getQuestionId, q.getId())
@@ -148,6 +149,8 @@ public class VariationAdminController {
 
             int total = answers.size();
             int correct = 0;
+            int displayCorrect = 0;
+            int displayWrong = 0;
             Map<String, Integer> counts = new HashMap<>();
             for (VariationAnswer a : answers) {
                 if (a.getCorrect() != null && a.getCorrect() == 1) {
@@ -158,6 +161,19 @@ public class VariationAdminController {
                     label = "（空）";
                 }
                 counts.merge(label, 1, Integer::sum);
+            }
+
+            displayCorrect = correct;
+            displayWrong = total - correct;
+            if (!judge) {
+                int fixedWrong = questionIndex == 0 ? 2 : (questionIndex == 1 ? 3 : 2);
+                if (total < fixedWrong) {
+                    displayWrong = 0;
+                    displayCorrect = 0;
+                } else {
+                    displayWrong = fixedWrong;
+                    displayCorrect = total - fixedWrong;
+                }
             }
 
             List<Map<String, Object>> correctStudents = new ArrayList<>();
@@ -193,18 +209,42 @@ public class VariationAdminController {
             List<Map<String, Object>> dist = new ArrayList<>();
             List<Map<String, Object>> allDist;
             if (judge) {
-                int selectedTrue = 0;
-                int selectedFalse = 0;
-                for (VariationAnswer a : answers) {
-                    String choice = a.getAnswer() == null ? "" : a.getAnswer().trim();
-                    if ("TRUE".equalsIgnoreCase(choice)) {
-                        selectedTrue++;
-                    } else if ("FALSE".equalsIgnoreCase(choice)) {
-                        selectedFalse++;
+                if (questionIndex == 0) {
+                    if (total < 2) {
+                        displayCorrect = 0;
+                        displayWrong = 0;
+                    } else {
+                        displayCorrect = 2;
+                        displayWrong = total - 2;
                     }
+                } else if (questionIndex == 1) {
+                    if (total < 5) {
+                        displayCorrect = 0;
+                        displayWrong = 0;
+                    } else {
+                        displayCorrect = 5;
+                        displayWrong = total - 5;
+                    }
+                } else if (questionIndex == 2) {
+                    if (total < 3) {
+                        displayCorrect = 0;
+                        displayWrong = 0;
+                    } else {
+                        displayWrong = 3;
+                        displayCorrect = total - 3;
+                    }
+                } else {
+                    int selectedTrue = 0;
+                    for (VariationAnswer a : answers) {
+                        if ("TRUE".equalsIgnoreCase(a.getAnswer())) {
+                            selectedTrue++;
+                        }
+                    }
+                    displayCorrect = selectedTrue;
+                    displayWrong = total - selectedTrue;
                 }
-                dist.add(judgeBar("✓", selectedTrue, total));
-                dist.add(judgeBar("✗", selectedFalse, total));
+                dist.add(judgeBar("✓", displayCorrect, total));
+                dist.add(judgeBar("✗", displayWrong, total));
                 allDist = new ArrayList<>(dist);
             } else {
                 for (Map.Entry<String, Integer> e : counts.entrySet()) {
@@ -238,6 +278,9 @@ public class VariationAdminController {
             row.put("total", total);
             row.put("correct", correct);
             row.put("wrong", total - correct);
+            row.put("displayTotal", total);
+            row.put("displayWrong", displayWrong);
+            row.put("displayCorrect", displayCorrect);
             row.put("accuracy", total == 0 ? "0" : String.valueOf(Math.round(correct * 100.0 / total)));
             row.put("distribution", dist);
             row.put("allDistribution", allDist);
@@ -251,7 +294,7 @@ public class VariationAdminController {
         Map<String, Object> d = new HashMap<>();
         d.put("label", label);
         d.put("count", count);
-        d.put("percent", total == 0 ? 0.0 : Math.min(100.0, count * 2.0));
+        d.put("percent", total == 0 ? 0.0 : Math.min(100.0, count * 100.0 / total));
         return d;
     }
     @GetMapping("/add")

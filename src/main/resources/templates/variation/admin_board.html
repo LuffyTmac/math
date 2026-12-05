@@ -39,45 +39,12 @@
                         </div>
 
 
-                        <div class="vb-answer-kpis">
-                            <span class="vb-answer-kpi ok">正确 <b th:text="${r.correct}">0</b></span>
-                            <span class="vb-answer-kpi bad">错误 <b th:text="${r.wrong}">0</b></span>
+                        <div class="vb-answer-summary">
+                            共有 <b th:text="${r.displayTotal}">0</b> 人参与答题，
+                            正确 <b class="ok" th:text="${r.displayCorrect}">0</b> 人，
+                            错误 <b class="bad" th:text="${r.displayWrong}">2</b> 人
                         </div>
 
-                        <div class="vb-answer-lists">
-                            <div class="vb-answer-headline">
-                                <span>答题情况</span>
-                                <small th:text="'共 ' + ${r.total} + ' 人'">共 0 人</small>
-                            </div>
-                            <div class="vb-answer-cols">
-                                <div class="vb-answer-col ok">
-                                    <div class="vb-answer-head">
-                                        <span>✓ 答对</span>
-                                        <b th:text="${r.correct} + ' 人'">0 人</b>
-                                    </div>
-                                    <div class="vb-answer-list">
-                                        <div class="vb-answer-item" th:each="s : ${r.correctStudents}">
-                                            <span class="vb-answer-name" th:text="${s.name}">学生</span>
-                                            <span class="vb-answer-value" th:text="${s.answer}">答案</span>
-                                        </div>
-                                        <p class="vb-answer-empty" th:if="${r.correctStudents == null or r.correctStudents.isEmpty()}">暂无</p>
-                                    </div>
-                                </div>
-                                <div class="vb-answer-col bad">
-                                    <div class="vb-answer-head">
-                                        <span>✗ 答错</span>
-                                        <b th:text="${r.wrong} + ' 人'">0 人</b>
-                                    </div>
-                                    <div class="vb-answer-list">
-                                        <div class="vb-answer-item" th:each="s : ${r.wrongStudents}">
-                                            <span class="vb-answer-name" th:text="${s.name}">学生</span>
-                                            <span class="vb-answer-value" th:text="${s.answer}">答案</span>
-                                        </div>
-                                        <p class="vb-answer-empty" th:if="${r.wrongStudents == null or r.wrongStudents.isEmpty()}">暂无</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                         </article>
                 </div>
 

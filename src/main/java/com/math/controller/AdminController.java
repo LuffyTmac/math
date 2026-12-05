@@ -1,10 +1,18 @@
 package com.math.controller;
 
+import com.math.entity.ModuleSwitch;
+import com.math.service.ModuleSwitchService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.security.Principal;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 后台控制器
@@ -12,6 +20,9 @@ import java.security.Principal;
  */
 @Controller
 public class AdminController {
+
+    @Autowired
+    private ModuleSwitchService moduleSwitchService;
 
     /**
      * 首页（需登录）
@@ -22,9 +33,19 @@ public class AdminController {
         String username = (principal != null) ? principal.getName() : "访客";
         model.addAttribute("username", username);
         model.addAttribute("title", "数学教学后台");
-        model.addAttribute("content",
-                "欢迎使用数学教学网站后台管理系统。当前为基础版本，" +
-                "后续将逐步添加题目管理、课程管理、用户管理、统计分析等功能模块。");
+
+        List<ModuleSwitch> switches = moduleSwitchService.listAll();
+        Map<String, Boolean> moduleEnabled = new HashMap<>();
+        for (ModuleSwitch item : switches) {
+            moduleEnabled.put(item.getModuleCode(),
+                    item.getEnabled() != null && item.getEnabled() == 1);
+        }
+        model.addAttribute("moduleEnabled", moduleEnabled);
         return "index";
     }
-}
+
+    @PostMapping("/admin/module/start")
+    public String startModule(@RequestParam("code") String code) {
+        moduleSwitchService.start(code);
+        return "redirect:/index?big=1";
+    }}

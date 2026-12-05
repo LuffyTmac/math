@@ -5,12 +5,15 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.math.dto.ChoiceAnswer;
 import com.math.dto.VariationAnswerForm;
+import com.math.entity.EquationAnswer;
 import com.math.entity.SysUser;
 import com.math.entity.VariationAnswer;
 import com.math.entity.VariationQuestion;
+import com.math.mapper.EquationAnswerMapper;
 import com.math.mapper.SysUserMapper;
 import com.math.mapper.VariationAnswerMapper;
 import com.math.mapper.VariationQuestionMapper;
+import com.math.service.ModuleSwitchService;
 import com.math.util.VariationChoiceCodec;
 import com.math.util.VariationFillAnswerCodec;
 import com.math.util.VariationValidator;
@@ -48,6 +51,12 @@ public class VariationStudentController {
 
     @Autowired
     private SysUserMapper sysUserMapper;
+
+    @Autowired
+    private EquationAnswerMapper equationAnswerMapper;
+
+    @Autowired
+    private ModuleSwitchService moduleSwitchService;
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -119,6 +128,16 @@ public class VariationStudentController {
         }
 
         boolean judgeMode = "JUDGE".equalsIgnoreCase(tab);
+        boolean writeDone = me != null && countEquation(me.getId()) >= 1;
+
+        // 顺序限制：写一写 → 填一填 → 判一判，直接输入地址也不能跳步
+        if (!writeDone) {
+            return "redirect:/journey";
+        }
+        if (judgeMode && !fillAllDone) {
+            return "redirect:/journey";
+        }
+
         model.addAttribute("mode", judgeMode ? "JUDGE" : "FILL");
         model.addAttribute("pageTitle", judgeMode ? "判一判" : "填一填");
         model.addAttribute("introText", judgeMode
@@ -126,7 +145,7 @@ public class VariationStudentController {
                 : "根据算式，运用分配律填空。");
         model.addAttribute("fillQuestions", fill);
         model.addAttribute("judgeQuestions", judge);
-        model.addAttribute("judgeUnlocked", true);
+        model.addAttribute("judgeUnlocked", fillAllDone);
         model.addAttribute("pageDone", judgeMode ? judgeAllDone : fillAllDone);
 
         model.addAttribute("submittedIds", submittedIds);
@@ -145,17 +164,32 @@ public class VariationStudentController {
             return fail("题目不存在，刷新后再试～");
         }
 
-        // 每道题只能提交一次
-        SysUser me = currentUser(principal);
-        if (me != null) {
-            Long done = answerMapper.selectCount(new LambdaQueryWrapper<VariationAnswer>()
-                    .eq(VariationAnswer::getStudentId, me.getId())
-                    .eq(VariationAnswer::getQuestionId, question.getId()));
-            if (done != null && done > 0) {
-                return fail("你已经提交过答案啦～");
-            }
+        // 后台「开始」开关未打开时，不允许提交
+        String moduleCode = "FILL".equals(question.getType())
+                ? ModuleSwitchService.FILL : ModuleSwitchService.JUDGE;
+        if (!moduleSwitchService.isEnabled(moduleCode)) {
+            return fail("等一会儿再开始答题哦");
         }
 
+        // 顺序限制：必须先写一写；判断题还必须先完成填一填
+        SysUser me = currentUser(principal);
+        if (me == null) {
+            return fail("请先登录后再提交～");
+        }
+        if (countEquation(me.getId()) < 1) {
+            return fail("请先完成「写一写」哦～");
+        }
+        if (!"FILL".equals(question.getType()) && !allFillQuestionsDone(me.getId())) {
+            return fail("请先完成「填一填」哦～");
+        }
+
+        // 每题只能提交一次
+        Long done = answerMapper.selectCount(new LambdaQueryWrapper<VariationAnswer>()
+                .eq(VariationAnswer::getStudentId, me.getId())
+                .eq(VariationAnswer::getQuestionId, question.getId()));
+        if (done != null && done > 0) {
+            return fail("你已经提交过答案啦～");
+        }
         boolean correct;
         String storedAnswer;
 
@@ -214,6 +248,37 @@ public class VariationStudentController {
         return studentAnswer == null ? "" : studentAnswer;
     }
 
+    private long countEquation(Long studentId) {
+        Long count = equationAnswerMapper.selectCount(
+                new LambdaQueryWrapper<EquationAnswer>()
+                        .eq(EquationAnswer::getStudentId, studentId));
+        return count == null ? 0L : count;
+    }
+
+    private boolean allFillQuestionsDone(Long studentId) {
+        List<VariationQuestion> fill = questionMapper.selectList(
+                new LambdaQueryWrapper<VariationQuestion>()
+                        .eq(VariationQuestion::getType, "FILL")
+                        .orderByAsc(VariationQuestion::getSortOrder)
+                        .orderByDesc(VariationQuestion::getId)
+                        .last("LIMIT " + COLUMN_SIZE));
+        if (fill.isEmpty()) {
+            return true;
+        }
+        List<VariationAnswer> answers = answerMapper.selectList(
+                new LambdaQueryWrapper<VariationAnswer>()
+                        .eq(VariationAnswer::getStudentId, studentId));
+        Set<Long> answered = new HashSet<>();
+        for (VariationAnswer a : answers) {
+            answered.add(a.getQuestionId());
+        }
+        for (VariationQuestion q : fill) {
+            if (!answered.contains(q.getId())) {
+                return false;
+            }
+        }
+        return true;
+    }
     private List<String> parseAnswers(String json) {
         return VariationFillAnswerCodec.flatDisplay(VariationFillAnswerCodec.decode(json));
     }

@@ -897,3 +897,152 @@ body.gen-paused .eq-board-stage .boom-chip,
 body.gen-paused .eq-board-stage .eq-boom-layer {
     animation-play-state: paused !important;
 }
+
+/* 算式弹框：小组合作要求 */
+.eq-zoom-group {
+    margin-top: 24px;
+    padding: 16px 22px;
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+    background: #f5f9ff;
+    color: #1f2d3d;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.75;
+    text-align: left;
+}
+.eq-zoom-group-title {
+    margin-bottom: 4px;
+    color: #2f6fb5;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+/* 算式弹框：靠近顶部，内容多时可滚动 */
+.eq-zoom-mask {
+    align-items: flex-start;
+    padding: 6vh 40px 40px;
+    overflow-y: auto;
+}
+.eq-zoom-card {
+    max-height: 86vh;
+    overflow-y: auto;
+}
+
+/* 算式弹框：3分钟倒计时 */
+.eq-zoom-countdown {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    margin: 0;
+    font-size: 22px;
+    z-index: 2;
+}
+
+/* 算式弹框：小组合作要求里的开始讨论按钮 */
+.eq-zoom-discuss-btn {
+    display: block;
+    margin: 14px auto 0;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 999px;
+    background: #2f7ed8;
+    color: #fff;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(47, 126, 216, .28);
+}
+.eq-zoom-discuss-btn:hover {
+    background: #2569bd;
+}
+.eq-zoom-discuss-btn:disabled {
+    background: #dfe7f1;
+    color: #7f8fa3;
+    box-shadow: none;
+    cursor: default;
+}
+
+/* 算式弹框提示：放大、红色 */
+.eq-zoom-tip {
+    border-color: #f3b6b6;
+    background: #fff1f1;
+    color: #e53935;
+    font-size: 28px;
+    font-weight: 900;
+}
+.eq-zoom-tip::after { border-left-color: #fff1f1; }
+.eq-zoom-tip::before { border-left-color: #f3b6b6; }
+
+/* 小组合作要求标题行：标题左，倒计时和按钮右 */
+.eq-zoom-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.eq-zoom-group-head .eq-zoom-group-title {
+    margin-bottom: 0;
+}
+.eq-zoom-group-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+.eq-zoom-countdown {
+    position: static;
+    margin: 0;
+    font-size: 20px;
+    flex: 0 0 auto;
+}
+.eq-zoom-countdown[hidden] {
+    display: none;
+}
+.eq-zoom-group-head .eq-zoom-discuss-btn {
+    display: inline-block;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* 弹框新增内容整体字号 +10px */
+.eq-zoom-group {
+    font-size: 28px;
+}
+.eq-zoom-group-title {
+    font-size: 30px;
+}
+.eq-zoom-group .eq-zoom-discuss-btn {
+    font-size: 28px;
+}
+.eq-zoom-group .eq-zoom-countdown {
+    font-size: 30px;
+}
+.eq-zoom-group-head {
+    flex-wrap: wrap;
+    row-gap: 10px;
+}
+
+.eq-zoom-group[hidden] {
+    display: none;
+}
+
+/* 算式弹框：操作区独立在内容上方并靠右 */
+.eq-zoom-group-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.eq-zoom-group-content {
+    text-align: left;
+}
+.eq-zoom-group-content .eq-zoom-group-title {
+    margin-bottom: 6px;
+}
+.eq-zoom-group-actions .eq-zoom-discuss-btn {
+    display: inline-block;
+    margin: 0;
+}

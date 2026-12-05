@@ -1,8 +1,8 @@
 (function () {
     'use strict';
 
-    // 正式：2 小时无操作后提醒
-    var IDLE_MS = window.STUDENT_IDLE_MS || (2 * 60 * 60 * 1000);
+    // 测试：1 分钟无操作后提醒
+    var IDLE_MS = window.STUDENT_IDLE_MS || (60 * 1000);
     var lastActivity = Date.now();
     var shown = false;
     var mask = null;
@@ -27,12 +27,12 @@
 
         var tip = document.createElement('div');
         tip.className = 'student-idle-text';
-        tip.textContent = '准备好了吗？开始我们今天的闯关之旅';
+        tip.textContent = '开始探索学习吧';
 
         button = document.createElement('button');
         button.type = 'button';
         button.className = 'student-idle-btn';
-        button.textContent = '点击我，开始闯关';
+        button.textContent = '点击我，开始学习';
         button.addEventListener('click', function () {
             var ctx = document.body.getAttribute('data-ctx') || '/';
             if (ctx.charAt(ctx.length - 1) !== '/') ctx += '/';
