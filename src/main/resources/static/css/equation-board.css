@@ -1046,3 +1046,29 @@ body.gen-paused .eq-board-stage .eq-boom-layer {
     display: inline-block;
     margin: 0;
 }
+
+/* 大屏写一写弹框：问号提示40px并占位下推算式；合作要求38px */
+body.bigscreen-mode .eq-zoom-tip.open {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: fit-content;
+    max-width: calc(100% - 120px);
+    margin: 0 auto 18px;
+    padding: 12px 20px;
+    font-size: 40px;
+    line-height: 1.35;
+    white-space: normal;
+    text-align: center;
+}
+body.bigscreen-mode .eq-zoom-tip.open::before,
+body.bigscreen-mode .eq-zoom-tip.open::after {
+    display: none;
+}
+body.bigscreen-mode .eq-zoom-group {
+    font-size: 38px;
+}
+body.bigscreen-mode .eq-zoom-group-title {
+    font-size: 38px;
+}

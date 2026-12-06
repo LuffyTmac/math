@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>填一填 · 我的学习</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+    <link rel="stylesheet" th:href="@{/css/student.css}"/>
+    <link rel="stylesheet" th:href="@{/css/variation.css}"/>
+    <link rel="stylesheet" th:href="@{/css/study.css}"/>
+</head>
+<body th:attr="data-ctx=@{/}" data-study-page="fill">
+<div class="layout">
+    <nav th:replace="layout/common :: sidebar('study')"></nav>
+    <div class="main">
+        <header th:replace="layout/common :: header('我的学习 · 填一填')"></header>
+
+        <div class="content var-learn">
+            <div class="var-intro">
+                <span>根据算式，运用运算律填空。</span>
+                <span class="countdown-pill study-timer" data-countdown-seconds="40"></span>
+            </div>
+
+            <div class="fill-guide" id="studyFillGuide" hidden><div class="fill-guide-bubble">点一下框框<br>就可以输入啦！</div><div class="fill-guide-arrow">⬇</div></div>
+
+            <section class="var-panel">
+                <div class="var-panel-body">
+                    <article class="var-card" data-fill-question>
+                        <span class="var-index">1</span>
+                        <div class="fill-line">(26+25)+75 = 26+(25+<input type="text" class="blank" data-blank data-length="2" readonly aria-label="填空1"/>)</div>
+                        <div class="var-card-foot">
+                            <button type="button" class="var-btn primary var-submit fill-submit" data-submit>提交本题</button>
+                        </div>
+                    </article>
+
+                    <article class="var-card" data-fill-question>
+                        <span class="var-index">2</span>
+                        <div class="fill-line">48×5×8 = 48×(<input type="text" class="blank" data-blank data-length="1" readonly aria-label="填空2"/>×<input type="text" class="blank" data-blank data-length="1" readonly aria-label="填空3"/>)</div>
+                        <div class="var-card-foot">
+                            <button type="button" class="var-btn primary var-submit fill-submit" data-submit>提交本题</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- 数字键盘：与我的旅程填一填一致的右侧抽屉 -->
+<div class="var-keypad-mask" id="studyKeypadMask" aria-hidden="true">
+    <div class="var-keypad-sheet" role="dialog" aria-modal="true">
+        <div class="kp-head">
+            <span>填写答案</span>
+            <button type="button" class="kp-close" id="studyKpClose">完成</button>
+        </div>
+        <div class="kp-display" id="studyKpDisplay"></div>
+        <div class="kp-grid" id="studyKeypad">
+            <button type="button" data-key="1">1</button>
+            <button type="button" data-key="2">2</button>
+            <button type="button" data-key="3">3</button>
+            <button type="button" class="fn" data-key="back">⌫</button>
+            <button type="button" data-key="4">4</button>
+            <button type="button" data-key="5">5</button>
+            <button type="button" data-key="6">6</button>
+            <button type="button" class="fn" data-key="clear">清空</button>
+            <button type="button" data-key="7">7</button>
+            <button type="button" data-key="8">8</button>
+            <button type="button" data-key="9">9</button>
+            <button type="button" data-key="0">0</button>
+        </div>
+        <button type="button" class="kp-dismiss" id="studyKpDismiss">关闭</button>
+    </div>
+</div>
+
+<div class="study-alert-mask" id="studyAlert" aria-hidden="true">
+    <div class="study-alert-card" role="alertdialog" aria-modal="true">
+        <div class="study-alert-icon">✏️</div>
+        <div class="study-alert-text" id="studyAlertText">还有空没有填写哦～</div>
+        <button type="button" class="study-alert-btn" id="studyAlertOk">好的</button>
+    </div>
+</div>
+
+<div class="study-success-mask" id="studySuccess" aria-hidden="true">
+    <div class="study-success-card" role="dialog" aria-modal="true">
+        <div class="study-success-icon">🎉</div>
+        <div class="study-success-text" id="studySuccessText">提交成功</div>
+    </div>
+</div>
+<div class="study-toast" id="studyToast" role="status"></div>
+<script th:src="@{/js/countdown.js}"></script>
+<script th:src="@{/js/study.js}"></script>
+</body>
+</html>

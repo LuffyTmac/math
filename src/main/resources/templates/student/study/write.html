@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>写一写 · 我的学习</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+    <link rel="stylesheet" th:href="@{/css/student.css}"/>
+    <link rel="stylesheet" th:href="@{/css/study.css}"/>
+</head>
+<body th:attr="data-ctx=@{/}" data-study-page="write">
+<div class="layout">
+    <nav th:replace="layout/common :: sidebar('study')"></nav>
+    <div class="main">
+        <header th:replace="layout/common :: header('我的学习 · 写一写')"></header>
+
+        <div class="content study-page">
+            <div class="study-page-head">
+                <a th:href="@{/study}" class="study-back">← 返回我的学习</a>
+                <span class="study-progress">第 1 步 / 共 3 步</span>
+            </div>
+
+            <section class="study-card">
+                <div class="study-prompt-row">
+                    <div>
+                        <h1>写一写</h1>
+                        <p class="study-sub">照着样子，仿写一个这样的等式。</p>
+                    </div>
+                    <span class="countdown-pill study-timer" data-countdown-seconds="40"></span>
+                </div>
+
+                <div class="study-examples">
+                    <span>25×(5+3)=25×5+25×3</span>
+                    <span>30×(4+6)=30×4+30×6</span>
+                </div>
+
+                <div class="study-builder" id="studyBuilder">
+                    <input type="text" class="study-box" data-box="0" readonly aria-label="第一个数"/>
+                    <span class="study-sym">×</span>
+                    <span class="study-sym">(</span>
+                    <input type="text" class="study-box" data-box="1" readonly aria-label="第二个数"/>
+                    <span class="study-sym">+</span>
+                    <input type="text" class="study-box" data-box="2" readonly aria-label="第三个数"/>
+                    <span class="study-sym">)</span>
+                    <span class="study-sym">=</span>
+                    <input type="text" class="study-box" data-box="3" readonly aria-label="第四个数"/>
+                    <span class="study-sym">×</span>
+                    <input type="text" class="study-box" data-box="4" readonly aria-label="第五个数"/>
+                    <span class="study-sym">+</span>
+                    <input type="text" class="study-box" data-box="5" readonly aria-label="第六个数"/>
+                    <span class="study-sym">×</span>
+                    <input type="text" class="study-box" data-box="6" readonly aria-label="第七个数"/>
+                </div>
+
+                <div class="study-keypad" id="studyKeypad">
+                    <button type="button" data-key="1">1</button>
+                    <button type="button" data-key="2">2</button>
+                    <button type="button" data-key="3">3</button>
+                    <button type="button" data-key="4">4</button>
+                    <button type="button" data-key="5">5</button>
+                    <button type="button" data-key="6">6</button>
+                    <button type="button" data-key="7">7</button>
+                    <button type="button" data-key="8">8</button>
+                    <button type="button" data-key="9">9</button>
+                    <button type="button" class="wide" data-key="clear">清空</button>
+                    <button type="button" data-key="0">0</button>
+                    <button type="button" data-key="back">⌫</button>
+                </div>
+
+                <div class="study-actions">
+                    <button type="button" class="study-btn ghost" id="studyClear">清空</button>
+                    <button type="button" class="study-btn primary" id="studySubmit">提交答案</button>
+                </div>
+                <p class="study-error" id="studyError"></p>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div class="study-success-mask" id="studySuccess" aria-hidden="true">
+    <div class="study-success-card" role="dialog" aria-modal="true">
+        <div class="study-success-icon">🎉</div>
+        <div class="study-success-text" id="studySuccessText">提交成功</div>
+    </div>
+</div>
+<div class="study-toast" id="studyToast" role="status"></div>
+<script th:src="@{/js/countdown.js}"></script>
+<script th:src="@{/js/study.js}"></script>
+</body>
+</html>

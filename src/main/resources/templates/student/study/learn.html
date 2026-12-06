@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>写一写 · 我的学习</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+    <link rel="stylesheet" th:href="@{/css/student.css}"/>
+    <link rel="stylesheet" th:href="@{/css/study.css}"/>
+</head>
+<body th:attr="data-ctx=@{/}" data-study-page="learn">
+<div class="layout">
+    <nav th:replace="layout/common :: sidebar('study')"></nav>
+    <div class="main">
+        <header th:replace="layout/common :: header('我的学习 · 写一写')"></header>
+
+        <div class="content study-page">
+            <div class="study-page-head">
+                <a th:href="@{/study}" class="study-back">← 返回我的学习</a>
+                <span class="study-progress" id="studyLearnProgress">第 1 小步 / 共 4 小步</span>
+            </div>
+
+            <section class="study-card">
+                <div class="study-prompt-row">
+                    <div>
+                        <h1>写一写</h1>
+                    </div>
+                    <span class="countdown-pill study-timer" data-countdown-seconds="90"></span>
+                </div>
+
+                <div class="study-learn-step" data-learn-step="0">
+                    <div class="study-law-title">1. 加法交换律</div>
+                    <p class="study-law-text">两个数相加，交换两个加数的位置，和不变，这叫做<span class="study-law-name">加法交换律</span>。</p>
+                    <div class="study-equation">
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母1"/>
+                        <span>+</span>
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母2"/>
+                        <span>=</span>
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母3"/>
+                        <span>+</span>
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母4"/>
+                    </div>
+                </div>
+
+                <div class="study-learn-step" data-learn-step="1" hidden>
+                    <div class="study-law-title">2. 加法结合律</div>
+                    <p class="study-law-text">三个数相加，先把前两个数相加，或者先把后两个数相加，和不变。这叫做<span class="study-law-name">加法结合律</span>。</p>
+                    <div class="study-equation">
+                        <span>(a+b)+c =</span>
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母1"/>
+                        <span>+ (</span>
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母2"/>
+                        <span>+</span>
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母3"/>
+                        <span>)</span>
+                    </div>
+                </div>
+
+                <div class="study-learn-step" data-learn-step="2" hidden>
+                    <div class="study-law-title">3. 乘法交换律</div>
+                    <p class="study-law-text">两个数相乘，交换两个乘数的位置，积不变。这叫做<span class="study-law-name">乘法交换律</span>。</p>
+                    <div class="study-equation">
+                        <span>a×b =</span>
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母1"/>
+                        <span>×</span>
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母2"/>
+                    </div>
+                </div>
+
+                <div class="study-learn-step" data-learn-step="3" hidden>
+                    <div class="study-law-title">4. 乘法结合律</div>
+                    <p class="study-law-text">三个数相乘，先乘前两个数，或者先乘后两个数，积不变。这叫做<span class="study-law-name">乘法结合律</span>。</p>
+                    <div class="study-equation">
+                        <span>(a×b)×c =</span>
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母1"/>
+                        <span>× (</span>
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母2"/>
+                        <span>×</span>
+                        <input type="text" class="study-letter" data-letter readonly aria-label="字母3"/>
+                        <span>)</span>
+                    </div>
+                </div>
+
+                <div class="study-keypad study-keypad-letters" id="studyKeypad">
+                    <button type="button" data-key="a">a</button>
+                    <button type="button" data-key="b">b</button>
+                    <button type="button" data-key="c">c</button>
+                    <button type="button" class="wide" data-key="clear">清空</button>
+                    <button type="button" data-key="back">⌫</button>
+                </div>
+
+                <div class="study-actions">
+                    <button type="button" class="study-btn primary" id="studyLearnNext">下一步</button>
+                </div>
+                <p class="study-error" id="studyError"></p>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div class="study-alert-mask" id="studyAlert" aria-hidden="true">
+    <div class="study-alert-card" role="alertdialog" aria-modal="true">
+        <div class="study-alert-icon">✏️</div>
+        <div class="study-alert-text" id="studyAlertText">还有内容没有完成哦～</div>
+        <button type="button" class="study-alert-btn" id="studyAlertOk">好的</button>
+    </div>
+</div>
+<div class="study-success-mask" id="studySuccess" aria-hidden="true">
+    <div class="study-success-card" role="dialog" aria-modal="true">
+        <div class="study-success-icon">🎉</div>
+        <div class="study-success-text" id="studySuccessText">提交成功</div>
+    </div>
+</div>
+<div class="study-toast" id="studyToast" role="status"></div>
+<script th:src="@{/js/countdown.js}"></script>
+<script th:src="@{/js/study.js}"></script>
+</body>
+</html>

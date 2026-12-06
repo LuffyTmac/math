@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title th:text="${pageTitle} + ' - 数学乐园'">填一填 - 数学乐园</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}"/>
-    <link rel="stylesheet" th:href="@{/css/variation-board.css(v=20261219)}"/>
+    <link rel="stylesheet" th:href="@{/css/variation-board.css(v=20261221)}"/>
 </head>
 <body class="sidebar-collapsed board-immersive">
 <div class="layout">
@@ -39,10 +39,44 @@
                         </div>
 
 
-                        <div class="vb-answer-summary">
-                            共有 <b th:text="${r.displayTotal}">0</b> 人参与答题，
-                            正确 <b class="ok" th:text="${r.displayCorrect}">0</b> 人，
-                            错误 <b class="bad" th:text="${r.displayWrong}">2</b> 人
+                        <div class="vb-answer-kpis">
+                            <span class="vb-answer-kpi ok">正确 <b th:text="${r.correct}">0</b></span>
+                            <span class="vb-answer-kpi bad">错误 <b th:text="${r.wrong}">0</b></span>
+                        </div>
+
+                        <div class="vb-answer-lists">
+                            <div class="vb-answer-headline">
+                                <span>答题情况</span>
+                                <small th:text="'共 ' + ${r.total} + ' 人'">共 0 人</small>
+                            </div>
+                            <div class="vb-answer-cols">
+                                <div class="vb-answer-col ok">
+                                    <div class="vb-answer-head">
+                                        <span>✓ 答对</span>
+                                        <b th:text="${r.correct} + ' 人'">0 人</b>
+                                    </div>
+                                    <div class="vb-answer-list">
+                                        <div class="vb-answer-item" th:each="s : ${r.correctStudents}">
+                                            <span class="vb-answer-name" th:text="${s.name}">学生</span>
+                                            <span class="vb-answer-value" th:text="${s.answer}">答案</span>
+                                        </div>
+                                        <p class="vb-answer-empty" th:if="${r.correctStudents == null or r.correctStudents.isEmpty()}">暂无</p>
+                                    </div>
+                                </div>
+                                <div class="vb-answer-col bad">
+                                    <div class="vb-answer-head">
+                                        <span>✗ 答错</span>
+                                        <b th:text="${r.wrong} + ' 人'">0 人</b>
+                                    </div>
+                                    <div class="vb-answer-list">
+                                        <div class="vb-answer-item" th:each="s : ${r.wrongStudents}">
+                                            <span class="vb-answer-name" th:text="${s.name}">学生</span>
+                                            <span class="vb-answer-value" th:text="${s.answer}">答案</span>
+                                        </div>
+                                        <p class="vb-answer-empty" th:if="${r.wrongStudents == null or r.wrongStudents.isEmpty()}">暂无</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         </article>
@@ -59,9 +93,9 @@
                             <span class="vb-col-index"><span th:text="'第 ' + ${st.count} + ' 题'">第 1 题</span><span class="vb-col-source">（人教版四年级下册P37做一做第1题）</span></span>
                             <span class="vb-col-type">判断</span>
                         </div>
-                        <a class="vb-col-q" th:href="@{/variation/admin/detail(id=${r.id})}">
+                        <div class="vb-col-q no-link">
                             <span class="vb-stem" th:attr="data-stem=${r.content}">3×(4+5)=3×4+3×5</span>
-                        </a>
+                        </div>
 
 
                         <div class="vb-chart">
@@ -120,7 +154,7 @@
         });
     })();
 </script>
-<script th:src="@{/js/variation-stem.js(v=20261219)}"></script>
+<script th:src="@{/js/variation-stem.js(v=20261221)}"></script>
 
 <!-- 柱状图弹框：展示全部答案分布 -->
 <div class="vb-modal-mask" id="vbModal" aria-hidden="true">
@@ -174,8 +208,8 @@
                 var big = document.body.classList.contains('bigscreen-mode');
                 var titleText = modalTitle.textContent || '';
                 var maxWidth = window.innerWidth * 0.96;
-                var textWidth = titleText.length * (big ? 32 : 15) + 140;
-                var wantWidth = Math.max(big ? 1400 : 720, count * 72 + 80, textWidth);
+                var textWidth = titleText.length * (big ? 44 : 15) + 180;
+                var wantWidth = Math.max(big ? 1800 : 720, count * 100 + 120, textWidth);
                 document.querySelector('.vb-modal').style.width =
                     Math.min(maxWidth, wantWidth) + 'px';
 
@@ -215,6 +249,22 @@
                 if (panel && panel.hidden) return;
                 var parent = stem.closest('.vb-col-q');
                 if (!parent) return;
+                var col = stem.closest('.vb-col');
+                var colWrap = col ? col.parentElement : null;
+                var exactSize = 0;
+                if (panel && colWrap && panel.getAttribute('data-panel') === 'FILL'
+                        && colWrap.classList.contains('fill-cols')) {
+                    var fillIndex = Array.prototype.indexOf.call(colWrap.children, col);
+                    if (fillIndex === 1) exactSize = 45;
+                } else if (panel && colWrap && panel.getAttribute('data-panel') === 'JUDGE'
+                        && colWrap.classList.contains('judge-cols')) {
+                    var judgeIndex = Array.prototype.indexOf.call(colWrap.children, col);
+                    exactSize = judgeIndex === 2 ? 25 : 30;
+                }
+                if (exactSize > 0) {
+                    stem.style.setProperty('font-size', exactSize + 'px', 'important');
+                    return;
+                }
                 var size = 30;
                 stem.style.setProperty('font-size', size + 'px', 'important');
                 var guard = 0;

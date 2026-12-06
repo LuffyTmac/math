@@ -1073,3 +1073,89 @@ body.bigscreen-mode.board-immersive .fill-cols > .vb-col {
 body.bigscreen-mode.board-immersive .fill-cols .vb-answer-summary {
     margin-top: 32px;
 }
+
+/* 判一判大屏：柱状图弹框整体放大 */
+body.bigscreen-mode.board-immersive .vb-modal {
+    padding: 28px 34px 26px;
+    max-height: 92vh;
+    border-radius: 24px;
+}
+body.bigscreen-mode.board-immersive .vb-modal-head span {
+    font-size: 32px;
+}
+body.bigscreen-mode.board-immersive .vb-modal-stem {
+    font-size: 48px !important;
+    line-height: 1.4;
+}
+body.bigscreen-mode.board-immersive .vb-modal-chart {
+    padding: 20px 12px 0;
+}
+body.bigscreen-mode.board-immersive .vb-all-bars {
+    height: 56vh;
+    min-height: 420px;
+    gap: 60px;
+    padding: 0 40px;
+}
+body.bigscreen-mode.board-immersive .vb-all-bar {
+    width: 140px;
+    flex: 0 0 140px;
+}
+body.bigscreen-mode.board-immersive .vb-all-value {
+    height: 40px;
+    font-size: 30px;
+}
+body.bigscreen-mode.board-immersive .vb-all-label {
+    margin-top: 10px;
+    font-size: 28px;
+}
+body.bigscreen-mode.board-immersive .vb-all-track i {
+    max-width: 80px;
+    width: 60%;
+    border-radius: 10px 10px 4px 4px;
+}
+body.bigscreen-mode.board-immersive .vb-modal-close {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+}
+
+/* 填一填大屏：第一题图片75%，第二题算式45px */
+body.bigscreen-mode.board-immersive .fill-question-image {
+    width: 75%;
+    max-width: 75%;
+}
+body.bigscreen-mode.board-immersive .fill-cols > .vb-col:nth-child(2) .vb-col-q,
+body.bigscreen-mode.board-immersive .fill-cols > .vb-col:nth-child(2) .vb-col-q .vb-stem {
+    font-size: 45px !important;
+    line-height: 1.4;
+}
+
+/* 判一判大屏：三题字号与人数分布图表字号 */
+body.bigscreen-mode.board-immersive .judge-cols > .vb-col:nth-child(1) .vb-col-q,
+body.bigscreen-mode.board-immersive .judge-cols > .vb-col:nth-child(1) .vb-col-q .vb-stem,
+body.bigscreen-mode.board-immersive .judge-cols > .vb-col:nth-child(2) .vb-col-q,
+body.bigscreen-mode.board-immersive .judge-cols > .vb-col:nth-child(2) .vb-col-q .vb-stem {
+    font-size: 30px !important;
+    line-height: 1.4;
+}
+body.bigscreen-mode.board-immersive .judge-cols > .vb-col:nth-child(3) .vb-col-q,
+body.bigscreen-mode.board-immersive .judge-cols > .vb-col:nth-child(3) .vb-col-q .vb-stem {
+    font-size: 25px !important;
+    line-height: 1.4;
+}
+body.bigscreen-mode.board-immersive .judge-cols .vb-chart-head,
+body.bigscreen-mode.board-immersive .judge-cols .vb-chart-head span,
+body.bigscreen-mode.board-immersive .judge-cols .vb-chart-head small,
+body.bigscreen-mode.board-immersive .judge-cols .vb-bar-value,
+body.bigscreen-mode.board-immersive .judge-cols .vb-bar-label {
+    font-size: 30px !important;
+}
+
+/* 判一判大屏：模块顶部题号/来源15px，人数分布标题25px */
+body.bigscreen-mode.board-immersive .judge-cols .vb-col-index,
+body.bigscreen-mode.board-immersive .judge-cols .vb-col-index .vb-col-source {
+    font-size: 15px !important;
+}
+body.bigscreen-mode.board-immersive .judge-cols .vb-chart-head > span:first-child {
+    font-size: 25px !important;
+}

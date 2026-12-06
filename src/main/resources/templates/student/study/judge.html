@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>判一判 · 我的学习</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+    <link rel="stylesheet" th:href="@{/css/student.css}"/>
+    <link rel="stylesheet" th:href="@{/css/variation.css}"/>
+    <link rel="stylesheet" th:href="@{/css/study.css}"/>
+</head>
+<body th:attr="data-ctx=@{/}" data-study-page="judge">
+<div class="layout">
+    <nav th:replace="layout/common :: sidebar('study')"></nav>
+    <div class="main">
+        <header th:replace="layout/common :: header('我的学习 · 判一判')"></header>
+
+        <div class="content var-learn">
+            <div class="var-intro judge">
+                <span>判断下面的等式是否成立，正确的选“✓”，错误的选“✗”。</span>
+                <span class="countdown-pill study-timer" data-countdown-seconds="60"></span>
+            </div>
+
+            <section class="var-panel">
+                <div class="var-panel-body">
+                    <article class="var-card" data-judge="0">
+                        <span class="var-index">1</span>
+                        <div class="judge-line">64×125 = 8×(8×125)</div>
+                        <div class="judge-row">
+                            <div class="judge-choices">
+                                <button type="button" class="judge-btn" data-answer="true">✓ 正确</button>
+                                <button type="button" class="judge-btn" data-answer="false">✗ 错误</button>
+                            </div>
+                            <button type="button" class="var-btn primary var-submit judge-submit" data-submit>提交本题</button>
+                        </div>
+                    </article>
+
+                    <article class="var-card" data-judge="1">
+                        <span class="var-index">2</span>
+                        <div class="judge-line">15×16 = 15×2×8</div>
+                        <div class="judge-row">
+                            <div class="judge-choices">
+                                <button type="button" class="judge-btn" data-answer="true">✓ 正确</button>
+                                <button type="button" class="judge-btn" data-answer="false">✗ 错误</button>
+                            </div>
+                            <button type="button" class="var-btn primary var-submit judge-submit" data-submit>提交本题</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div class="study-alert-mask" id="studyAlert" aria-hidden="true">
+    <div class="study-alert-card" role="alertdialog" aria-modal="true">
+        <div class="study-alert-icon">✏️</div>
+        <div class="study-alert-text" id="studyAlertText">还有内容没有完成哦～</div>
+        <button type="button" class="study-alert-btn" id="studyAlertOk">好的</button>
+    </div>
+</div>
+<div class="study-success-mask" id="studySuccess" aria-hidden="true">
+    <div class="study-success-card" role="dialog" aria-modal="true">
+        <div class="study-success-icon">🎉</div>
+        <div class="study-success-text" id="studySuccessText">提交成功</div>
+    </div>
+</div>
+<div class="study-toast" id="studyToast" role="status"></div>
+<script th:src="@{/js/countdown.js}"></script>
+<script th:src="@{/js/study.js}"></script>
+</body>
+</html>

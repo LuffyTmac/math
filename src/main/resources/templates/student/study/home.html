@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>我的学习 - 数学乐园</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+    <link rel="stylesheet" th:href="@{/css/student.css}"/>
+    <link rel="stylesheet" th:href="@{/css/study.css}"/>
+</head>
+<body th:attr="data-ctx=@{/}" data-study-page="home">
+<div class="layout">
+    <nav th:replace="layout/common :: sidebar('study')"></nav>
+    <div class="main">
+        <header th:replace="layout/common :: header('我的学习')"></header>
+
+        <div class="content study-content">
+
+
+            <div class="study-complete" id="studyComplete" hidden>
+                <span>🎉 全部完成啦！你已经熟悉了整个学习流程。</span>
+                <button type="button" class="study-redo-btn" id="studyRedo">我要重新练习一次</button>
+            </div>
+
+            <div class="study-steps">
+                <article class="study-step" data-step="learn">
+                    <div class="study-step-icon">✍️</div>
+                    <div class="study-step-main">
+                        <h2>写一写</h2>
+                    </div>
+                    <a th:href="@{/study/learn}" class="study-step-link">进入练习</a>
+                </article>
+
+                <article class="study-step locked" data-step="fill">
+                    <div class="study-step-icon">✏️</div>
+                    <div class="study-step-main">
+                        <h2>填一填</h2>
+                    </div>
+                    <a th:href="@{/study/fill}" class="study-step-link">进入练习</a>
+                </article>
+
+                <article class="study-step locked" data-step="judge">
+                    <div class="study-step-icon">✅</div>
+                    <div class="study-step-main">
+                        <h2>判一判</h2>
+                    </div>
+                    <a th:href="@{/study/judge}" class="study-step-link">进入练习</a>
+                </article>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="study-toast" id="studyToast" role="status"></div>
+<script th:src="@{/js/study.js}"></script>
+</body>
+</html>

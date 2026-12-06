@@ -1,0 +1,729 @@
+.study-content,
+.study-page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 22px 24px 36px;
+    box-sizing: border-box;
+}
+
+/* ---------- 我的学习首页 ---------- */
+.study-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 20px;
+    padding: 24px 28px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #eaf4ff, #f7fbff);
+    border: 1px solid #d7e9ff;
+}
+.study-hero h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    color: #1f4f82;
+}
+.study-hero p {
+    margin: 0;
+    color: #5b6c80;
+    font-size: 15px;
+    font-weight: 600;
+}
+.study-hero-badge {
+    flex: 0 0 auto;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #fff;
+    color: #2f7ed8;
+    font-size: 14px;
+    font-weight: 800;
+}
+.study-complete {
+    margin-bottom: 16px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: #eaf8ee;
+    border: 2px solid #bfe8cd;
+    color: #237a45;
+    font-size: 17px;
+    font-weight: 800;
+}
+.study-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+.study-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+    border: 2px solid #e4eefb;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(74, 144, 226, .09);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.study-step:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(74, 144, 226, .16);
+}
+.study-step-icon {
+    font-size: 38px;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+.study-step h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: #1f2d3d;
+}
+.study-step p {
+    flex: 1;
+    margin: 0 0 14px;
+    color: #5b6c80;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.study-step-status {
+    margin-bottom: 8px;
+    color: #2f7ed8;
+    font-size: 13px;
+    font-weight: 800;
+}
+.study-step-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 22px;
+    border-radius: 999px;
+    background: #2f7ed8;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+}
+.study-step.locked {
+    opacity: .55;
+}
+.study-step.locked .study-step-link {
+    background: #dce5ef;
+    color: #7f8fa3;
+}
+.study-step.done {
+    border-color: #bfe8cd;
+    background: #fbfffc;
+}
+.study-step.done .study-step-status {
+    color: #2e9e5b;
+}
+.study-note {
+    margin: 18px 0 0;
+    color: #8a99aa;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ---------- 练习页 ---------- */
+.study-page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.study-back {
+    color: #2f7ed8;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+}
+.study-progress {
+    color: #1f2d3d;
+    font-size: 13px;
+    font-weight: 700;
+}
+.study-card {
+    padding: 24px 28px 22px;
+    border: 2px solid #e9f0fa;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(74, 144, 226, .10);
+}
+.study-prompt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+.study-prompt-row h1 {
+    margin: 0 0 4px;
+    color: #1f2d3d;
+    font-size: 26px;
+}
+.study-sub {
+    margin: 0;
+    color: #5b6c80;
+    font-size: 15px;
+    font-weight: 600;
+}
+.study-timer {
+    margin-left: auto;
+    flex: 0 0 auto;
+    font-size: 20px;
+}
+.study-examples {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid #ffd6d6;
+    background: #fff7f7;
+    color: #e53935;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+.study-builder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 8px 0 16px;
+    padding: 18px 10px;
+    border: 2px solid #cfe4ff;
+    border-radius: 16px;
+    background: #f8fbff;
+    font-size: 24px;
+    font-weight: 700;
+}
+.study-box {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border: 2px solid #cfe4ff;
+    border-radius: 10px;
+    background: #fff;
+    color: #1f2d3d;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    text-align: center;
+    outline: none;
+}
+.study-box.active {
+    border-color: #2f7ed8;
+    box-shadow: 0 0 0 3px rgba(47, 126, 216, .15);
+}
+.study-sym {
+    color: #2f6fb5;
+    font-weight: 800;
+}
+.study-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 64px);
+    gap: 8px;
+    justify-content: center;
+    margin: 0 auto 18px;
+}
+.study-keypad button {
+    height: 48px;
+    border: 1px solid #dbe7f5;
+    border-radius: 12px;
+    background: #f7faff;
+    color: #1f2d3d;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.study-keypad button:hover {
+    background: #eaf4ff;
+}
+.study-keypad button.wide {
+    font-size: 14px;
+    color: #5b6c80;
+}
+.study-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+.study-btn {
+    min-width: 140px;
+    min-height: 48px;
+    padding: 10px 26px;
+    border: none;
+    border-radius: 999px;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.study-btn.primary {
+    background: #2f7ed8;
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(47, 126, 216, .25);
+}
+.study-btn.primary:hover {
+    background: #2569bd;
+}
+.study-btn.ghost {
+    background: #eef3fa;
+    color: #5b6c80;
+}
+.study-error {
+    min-height: 20px;
+    margin: 12px 0 0;
+    color: #e53935;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+.study-error:empty {
+    display: none;
+}
+.study-question {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 16px 18px;
+    border: 1px solid #e7eef8;
+    border-radius: 16px;
+    background: #fbfdff;
+}
+.study-question-no {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #eaf4ff;
+    color: #2f6fb5;
+    font-size: 14px;
+    font-weight: 900;
+}
+.study-question-body {
+    flex: 1;
+    min-width: 0;
+}
+.study-formula-line {
+    color: #1f2d3d;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.9;
+    word-break: break-word;
+}
+.study-formula-sub {
+    font-size: 17px;
+    color: #3f4f5f;
+}
+.study-blank {
+    width: 58px;
+    height: 34px;
+    margin: 0 4px;
+    padding: 0 4px;
+    border: 2px solid #4A90E2;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2d3d;
+    font-size: 17px;
+    font-weight: 800;
+    text-align: center;
+    outline: none;
+    vertical-align: middle;
+}
+.study-blank:focus {
+    box-shadow: 0 0 0 3px rgba(47, 126, 216, .15);
+}
+.study-judge-list {
+    margin-top: 4px;
+}
+.study-judge-options {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+.study-judge-btn {
+    padding: 8px 22px;
+    border: 2px solid #e1eaf6;
+    border-radius: 999px;
+    background: #fff;
+    color: #3f4f5f;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.study-judge-btn:hover {
+    border-color: #9cc6f0;
+}
+.study-judge-btn.active {
+    border-color: #2f7ed8;
+    background: #eaf4ff;
+    color: #2f6fb5;
+}
+
+/* ---------- 提示/结果 ---------- */
+.study-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    z-index: 20000;
+    max-width: 86vw;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(31, 45, 61, .9);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    transform: translateX(-50%) translateY(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+}
+.study-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+.study-success-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 21000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, .55);
+}
+.study-success-mask.open {
+    display: flex;
+}
+.study-success-card {
+    width: min(380px, 88vw);
+    padding: 30px 24px;
+    border-radius: 20px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+}
+.study-success-icon {
+    font-size: 46px;
+    line-height: 1;
+}
+.study-success-text {
+    margin-top: 10px;
+    color: #1f2d3d;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+@media (max-width: 760px) {
+    .study-steps {
+        grid-template-columns: 1fr;
+    }
+    .study-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .study-prompt-row {
+        align-items: flex-start;
+    }
+    .study-card {
+        padding: 20px 16px;
+    }
+    .study-builder {
+        font-size: 20px;
+    }
+    .study-box {
+        width: 44px;
+        height: 48px;
+        font-size: 20px;
+    }
+    .study-keypad {
+        grid-template-columns: repeat(3, 56px);
+    }
+}
+
+/* ---------- 学一学四小步 ---------- */
+.study-learn-step[hidden] {
+    display: none;
+}
+.study-law-title {
+    margin-bottom: 8px;
+    color: #1f4f82;
+    font-size: 21px;
+    font-weight: 900;
+}
+.study-law-text {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-left: 4px solid #4A90E2;
+    border-radius: 8px;
+    background: #f2f8ff;
+    color: #3f4f5f;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+.study-equation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 10px 0 18px;
+    padding: 18px 12px;
+    border: 2px solid #cfe4ff;
+    border-radius: 16px;
+    background: #f8fbff;
+    color: #2f6fb5;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+}
+.study-letter {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border: 2px solid #cfe4ff;
+    border-radius: 10px;
+    background: #fff;
+    color: #1f2d3d;
+    font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    text-align: center;
+    outline: none;
+}
+.study-letter.active {
+    border-color: #2f7ed8;
+    box-shadow: 0 0 0 3px rgba(47, 126, 216, .15);
+}
+.study-keypad-letters {
+    grid-template-columns: repeat(3, 64px);
+}
+.study-blank.active {
+    border-color: #2f7ed8;
+    box-shadow: 0 0 0 3px rgba(47, 126, 216, .15);
+}
+.study-fill-guide {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #fff7e1;
+    border: 1px solid #f0c36d;
+    color: #8a5a00;
+    font-size: 15px;
+    font-weight: 800;
+    animation: studyGuidePulse 1.8s ease-in-out infinite;
+}
+.study-fill-guide[hidden] {
+    display: none;
+}
+@keyframes studyGuidePulse {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* 全部完成：重做一遍 */
+.study-complete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.study-complete[hidden] {
+    display: none;
+}
+.study-redo-btn {
+    flex: 0 0 auto;
+    padding: 9px 22px;
+    border: none;
+    border-radius: 999px;
+    background: #2f7ed8;
+    color: #fff;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.study-redo-btn:hover {
+    background: #2569bd;
+}
+
+/* 填一填：未填写提示弹框 */
+.study-alert-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 22000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, .6);
+}
+.study-alert-mask.open {
+    display: flex;
+}
+.study-alert-card {
+    width: min(420px, 90vw);
+    padding: 28px 24px 24px;
+    border-radius: 20px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, .32);
+}
+.study-alert-icon {
+    font-size: 42px;
+    line-height: 1;
+}
+.study-alert-text {
+    margin: 12px 0 20px;
+    color: #1f2d3d;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+.study-alert-btn {
+    min-width: 140px;
+    padding: 10px 26px;
+    border: none;
+    border-radius: 999px;
+    background: #2f7ed8;
+    color: #fff;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.study-alert-btn:hover {
+    background: #2569bd;
+}
+
+/* 我的学习填一填/判一判：每题独立提交 */
+.study-question-submit {
+    display: inline-flex;
+    min-width: 120px;
+    min-height: 40px;
+    margin-top: 12px;
+    padding: 8px 20px;
+    font-size: 15px;
+}
+.study-question.submitted {
+    border-color: #bfe8cd;
+    background: #f8fffa;
+}
+.study-question-submit:disabled {
+    background: #dfe7f1;
+    color: #7f8fa3;
+    box-shadow: none;
+    cursor: default;
+}
+.study-judge-btn:disabled {
+    opacity: .7;
+    cursor: default;
+}
+
+/* 我的学习：复用真实练习布局后的补充状态 */
+.var-learn .study-timer {
+    font-size: 1.8em;
+}
+.var-card.submitted {
+    border-color: #bfe8cd;
+    background: #fbfffc;
+}
+.var-card.submitted .var-submit {
+    background: #e8eef5;
+    color: #7b8a9c;
+    box-shadow: none;
+}
+
+.study-step.done .study-step-link.disabled {
+    background: #e8eef5;
+    color: #8a99aa;
+    pointer-events: none;
+    cursor: default;
+}
+
+/* 我的学习：重新练习按钮光晕 */
+.study-redo-btn {
+    animation: studyRedoGlow 1.9s ease-in-out infinite;
+}
+@keyframes studyRedoGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(47, 126, 216, .5);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 12px rgba(47, 126, 216, 0);
+        transform: scale(1.03);
+    }
+}
+
+/* 我的学习：三个步骤与我的旅程一样竖向排列 */
+.study-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.study-step {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+}
+.study-step-icon {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+}
+.study-step-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.study-step h2 {
+    margin: 0 0 4px;
+}
+.study-step p {
+    flex: none;
+    margin: 0 0 6px;
+}
+.study-step-status {
+    margin-bottom: 0;
+}
+.study-step-link {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+@media (max-width: 760px) {
+    .study-step {
+        flex-wrap: wrap;
+    }
+    .study-step-link {
+        margin-left: 56px;
+    }
+}
+
+/* 我的学习填一填：算式明确靠左，避免遗留样式影响 */
+.var-learn .var-card {
+    text-align: left;
+}
+.var-learn .var-card .fill-line {
+    display: block;
+    text-align: left;
+}
+.fill-guide[hidden] {
+    display: none;
+}
+
+/* 写一写：四个运算律名称红色 */
+.study-law-name {
+    color: #e53935;
+    font-weight: 900;
+}
