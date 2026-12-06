@@ -1,5 +1,7 @@
 package com.math.handler;
 
+import com.math.service.StudentNavSwitchService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
@@ -25,6 +27,9 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
     /** 学生登录后进入「我的旅程」 */
     private static final String STUDENT_HOME = "/journey";
 
+    @Autowired
+    private StudentNavSwitchService studentNavSwitchService;
+
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
                                         Authentication authentication) throws IOException {
@@ -42,6 +47,10 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             }
         }
         // 学生（以及其它未匹配角色）→ 我的旅程
-        return STUDENT_HOME;
+        try {
+            return studentNavSwitchService.defaultStudentPath();
+        } catch (Exception e) {
+            return STUDENT_HOME;
+        }
     }
 }

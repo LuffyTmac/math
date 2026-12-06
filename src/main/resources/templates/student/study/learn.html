@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>写一写 · 我的学习</title>
+    <title>写一写 · 模拟练习</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}"/>
     <link rel="stylesheet" th:href="@{/css/student.css}"/>
     <link rel="stylesheet" th:href="@{/css/study.css}"/>
@@ -13,11 +13,11 @@
 <div class="layout">
     <nav th:replace="layout/common :: sidebar('study')"></nav>
     <div class="main">
-        <header th:replace="layout/common :: header('我的学习 · 写一写')"></header>
+        <header th:replace="layout/common :: header('模拟练习 · 写一写')"></header>
 
         <div class="content study-page">
             <div class="study-page-head">
-                <a th:href="@{/study}" class="study-back">← 返回我的学习</a>
+                <a th:href="@{/study}" class="study-back">← 返回模拟练习</a>
                 <span class="study-progress" id="studyLearnProgress">第 1 小步 / 共 4 小步</span>
             </div>
 

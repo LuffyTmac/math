@@ -11,6 +11,7 @@ import com.math.mapper.ShelfAnswerMapper;
 import com.math.mapper.SysUserMapper;
 import com.math.mapper.VariationAnswerMapper;
 import com.math.mapper.VariationQuestionMapper;
+import com.math.service.StudentNavSwitchService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -45,8 +46,21 @@ public class JourneyController {
     @Autowired
     private SysUserMapper sysUserMapper;
 
+    @Autowired
+    private StudentNavSwitchService studentNavSwitchService;
+
     @GetMapping("/journey")
     public String journey(Principal principal, Model model) {
+        try {
+            if (!studentNavSwitchService.isVisible(StudentNavSwitchService.JOURNEY)) {
+                if (studentNavSwitchService.isVisible(StudentNavSwitchService.STUDY)) {
+                    return "redirect:/study";
+                }
+                return "redirect:/waiting";
+            }
+        } catch (Exception ignored) {
+            // 数据异常时保持原流程
+        }
         SysUser me = currentUser(principal);
 
         boolean stepEquation = false;

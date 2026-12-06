@@ -34,14 +34,14 @@
             </a>        </li>
 
         <!-- 我的旅程：学生端唯一入口 -->
-        <li sec:authorize="hasRole('STUDENT')" class="menu-standalone">
+        <li sec:authorize="hasRole('STUDENT')" th:if="${studentNavVisible == null or studentNavVisible['JOURNEY']}" class="menu-standalone">
             <a th:href="@{/journey}" class="menu-item" th:classappend="${active == 'journey'} ? 'active' : ''">
                 <span class="mi">🧭</span> 我的旅程
             </a>
         </li>
-        <li sec:authorize="hasRole('STUDENT')" class="menu-standalone">
+        <li sec:authorize="hasRole('STUDENT')" th:if="${studentNavVisible == null or studentNavVisible['STUDY']}" class="menu-standalone">
             <a th:href="@{/study}" class="menu-item" th:classappend="${active == 'study'} ? 'active' : ''">
-                <span class="mi">📘</span> 我的学习
+                <span class="mi">📘</span> 模拟练习
             </a>
         </li>
         <!-- 管理后台分组：ADMIN + TEACHER 可见 -->
@@ -79,6 +79,24 @@
             <button type="button" class="menu-item menu-danger" id="btnCleanData">
                 <span class="mi">🧹</span> 重新开始
             </button>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')" class="menu-standalone student-nav-switches">
+            <form th:action="@{/admin/student-nav/toggle}" method="post" class="student-nav-toggle-form">
+                <input type="hidden" name="code" value="JOURNEY"/>
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" class="menu-item student-nav-toggle">
+                    <span class="mi">🧭</span>
+                    <span th:text="${studentNavVisible != null and studentNavVisible['JOURNEY']} ? '隐藏「我的旅程」' : '展示「我的旅程」'">隐藏「我的旅程」</span>
+                </button>
+            </form>
+            <form th:action="@{/admin/student-nav/toggle}" method="post" class="student-nav-toggle-form">
+                <input type="hidden" name="code" value="STUDY"/>
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" class="menu-item student-nav-toggle">
+                    <span class="mi">📘</span>
+                    <span th:text="${studentNavVisible != null and studentNavVisible['STUDY']} ? '隐藏「模拟练习」' : '展示「模拟练习」'">隐藏「模拟练习」</span>
+                </button>
+            </form>
         </li>    </ul>
     <!-- 侧边栏底部：当前用户角色标识（管理员/教师/学生 区分一目了然） -->
     <div class="screen-mode-switch" sec:authorize="hasAnyRole('ADMIN','TEACHER')">

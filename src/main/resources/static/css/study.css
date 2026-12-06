@@ -727,3 +727,44 @@
     color: #e53935;
     font-weight: 900;
 }
+
+/* 两个学生导航都隐藏时的等待页 */
+.waiting-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    padding: 24px;
+    box-sizing: border-box;
+}
+.waiting-card {
+    width: min(560px, 92vw);
+    padding: 40px 30px;
+    border-radius: 24px;
+    background: #fff;
+    border: 2px solid #dbeafe;
+    box-shadow: 0 16px 36px rgba(74, 144, 226, .12);
+    text-align: center;
+}
+.waiting-icon {
+    font-size: 58px;
+    line-height: 1;
+}
+.waiting-card h1 {
+    margin: 14px 0 10px;
+    color: #1f4f82;
+    font-size: 32px;
+}
+.waiting-card p {
+    margin: 0;
+    color: #5b6c80;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+.waiting-card .waiting-tip {
+    margin-top: 8px;
+    color: #8a99aa;
+    font-size: 14px;
+    font-weight: 500;
+}

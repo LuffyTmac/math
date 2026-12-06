@@ -2,6 +2,7 @@ package com.math.controller;
 
 import com.math.entity.ModuleSwitch;
 import com.math.service.ModuleSwitchService;
+import com.math.service.StudentNavSwitchService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,6 +24,9 @@ public class AdminController {
 
     @Autowired
     private ModuleSwitchService moduleSwitchService;
+
+    @Autowired
+    private StudentNavSwitchService studentNavSwitchService;
 
     /**
      * 首页（需登录）
@@ -47,5 +51,11 @@ public class AdminController {
     @PostMapping("/admin/module/start")
     public String startModule(@RequestParam("code") String code) {
         moduleSwitchService.start(code);
+        return "redirect:/index?big=1";
+    }
+
+    @PostMapping("/admin/student-nav/toggle")
+    public String toggleStudentNav(@RequestParam("code") String code) {
+        studentNavSwitchService.toggle(code);
         return "redirect:/index?big=1";
     }}

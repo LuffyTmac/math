@@ -67,7 +67,7 @@ public class SecurityConfig {
                 .antMatchers("/distributive/learn", "/distributive/submit").authenticated()
                 // 变式练习：学生页/提交需登录；后台仅 ADMIN + TEACHER
                 .antMatchers("/variation/learn", "/variation/submit").authenticated()
-                .antMatchers("/study", "/study/**").hasRole("STUDENT")
+                .antMatchers("/study", "/study/**", "/waiting").hasRole("STUDENT")
                 .antMatchers("/variation/admin/**").hasAnyRole("ADMIN", "TEACHER")
                 // 自定义等式看板：ADMIN + TEACHER
                 .antMatchers("/equation/admin/**").hasAnyRole("ADMIN", "TEACHER")
@@ -79,6 +79,7 @@ public class SecurityConfig {
                 .antMatchers("/user/**").hasRole("ADMIN")
                 .antMatchers("/admin/data/**").hasRole("ADMIN")
                 .antMatchers("/admin/module/**").hasRole("ADMIN")
+                .antMatchers("/admin/student-nav/**").hasRole("ADMIN")
                 // 悬赏管理（出题/评分/题目管理）：ADMIN + TEACHER
                 .antMatchers("/bounty/admin/**").hasAnyRole("ADMIN", "TEACHER")
                 // 乘法分配律管理（出题/编辑/删除）：ADMIN + TEACHER
