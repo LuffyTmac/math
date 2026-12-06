@@ -1159,3 +1159,9 @@ body.bigscreen-mode.board-immersive .judge-cols .vb-col-index .vb-col-source {
 body.bigscreen-mode.board-immersive .judge-cols .vb-chart-head > span:first-child {
     font-size: 25px !important;
 }
+
+/* 判一判大屏：数值与柱顶留出空间，避免叠在一起 */
+body.bigscreen-mode.board-immersive .judge-cols .vb-bar-value {
+    height: 42px;
+    line-height: 42px;
+}

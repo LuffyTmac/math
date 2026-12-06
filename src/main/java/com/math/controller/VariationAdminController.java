@@ -294,7 +294,7 @@ public class VariationAdminController {
         Map<String, Object> d = new HashMap<>();
         d.put("label", label);
         d.put("count", count);
-        d.put("percent", total == 0 ? 0.0 : Math.min(100.0, count * 100.0 / total));
+        d.put("percent", total == 0 ? 0.0 : Math.min(82.0, count * 100.0 / total * 0.82));
         return d;
     }
     @GetMapping("/add")
