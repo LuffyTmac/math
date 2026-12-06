@@ -67,7 +67,7 @@ public class SecurityConfig {
                 .antMatchers("/distributive/learn", "/distributive/submit").authenticated()
                 // 变式练习：学生页/提交需登录；后台仅 ADMIN + TEACHER
                 .antMatchers("/variation/learn", "/variation/submit").authenticated()
-                .antMatchers("/study", "/study/**", "/waiting").hasRole("STUDENT")
+                .antMatchers("/study", "/study/**", "/waiting", "/student-nav/status").hasRole("STUDENT")
                 .antMatchers("/variation/admin/**").hasAnyRole("ADMIN", "TEACHER")
                 // 自定义等式看板：ADMIN + TEACHER
                 .antMatchers("/equation/admin/**").hasAnyRole("ADMIN", "TEACHER")

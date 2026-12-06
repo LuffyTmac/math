@@ -6,6 +6,7 @@ import com.math.entity.SysUser;
 import com.math.mapper.EquationAnswerMapper;
 import com.math.mapper.SysUserMapper;
 import com.math.service.ModuleSwitchService;
+import com.math.service.StudentNavSwitchService;
 import com.math.util.EquationValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -43,8 +44,13 @@ public class EquationController {
     @Autowired
     private ModuleSwitchService moduleSwitchService;
 
+    @Autowired
+    private StudentNavSwitchService studentNavSwitchService;
+
     @GetMapping("/learn/equation")
     public String page(Principal principal, Model model) {
+        String navRedirect = studentNavSwitchService.journeyHiddenRedirect();
+        if (navRedirect != null) return navRedirect;
         SysUser me = currentUser(principal);
         List<EquationAnswer> recent = new ArrayList<>();
         long submittedCount = 0;

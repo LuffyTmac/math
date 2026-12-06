@@ -41,6 +41,19 @@ public class StudentNavSwitchService {
         return result;
     }
 
+    /** 我的旅程被隐藏时，返回应跳转的地址；仍展示时返回 null。 */
+    public String journeyHiddenRedirect() {
+        try {
+            Map<String, Boolean> map = visibleMap();
+            if (Boolean.TRUE.equals(map.get(JOURNEY))) {
+                return null;
+            }
+            return Boolean.TRUE.equals(map.get(STUDY)) ? "redirect:/study" : "redirect:/waiting";
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     public boolean isVisible(String code) {
         Map<String, Boolean> map = visibleMap();
         return Boolean.TRUE.equals(map.get(code));

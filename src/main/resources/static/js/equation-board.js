@@ -924,11 +924,24 @@
     setTimeout(function () {
         if (autoFilled) return;
         autoFilled = true;
-        AUTO_CORRECT_EXPRESSIONS.forEach(function (expr) {
+        var autoIndex = 0;
+
+        function emitOne() {
+            if (autoIndex >= AUTO_CORRECT_EXPRESSIONS.length) {
+                renderTotal();
+                return;
+            }
+            var expr = AUTO_CORRECT_EXPRESSIONS[autoIndex++];
             var el = createBubbleEl({ expression: expr, generated: true, correct: true });
             addBubble(el, true);
-        });
-        renderTotal();
+            renderTotal();
+            if (autoIndex < AUTO_CORRECT_EXPRESSIONS.length) {
+                // 每条间隔 1~2 秒，带一点随机性
+                setTimeout(emitOne, 1000 + Math.random() * 1000);
+            }
+        }
+
+        emitOne();
     }, 10000);
     function poll() {
         if (document.hidden) return;

@@ -14,6 +14,7 @@ import com.math.mapper.SysUserMapper;
 import com.math.mapper.VariationAnswerMapper;
 import com.math.mapper.VariationQuestionMapper;
 import com.math.service.ModuleSwitchService;
+import com.math.service.StudentNavSwitchService;
 import com.math.util.VariationChoiceCodec;
 import com.math.util.VariationFillAnswerCodec;
 import com.math.util.VariationValidator;
@@ -59,11 +60,16 @@ public class VariationStudentController {
     private ModuleSwitchService moduleSwitchService;
 
     @Autowired
+    private StudentNavSwitchService studentNavSwitchService;
+
+    @Autowired
     private ObjectMapper objectMapper;
 
     @GetMapping("/learn")
     public String learn(@RequestParam(value = "tab", required = false, defaultValue = "FILL") String tab,
                         Model model, Principal principal) {
+        String navRedirect = studentNavSwitchService.journeyHiddenRedirect();
+        if (navRedirect != null) return navRedirect;
         List<VariationQuestion> fill = questionMapper.selectList(
                 new LambdaQueryWrapper<VariationQuestion>()
                         .eq(VariationQuestion::getType, "FILL")

@@ -128,7 +128,22 @@
             if (link && !unlocked) {
                 link.addEventListener('click', function (e) {
                     e.preventDefault();
-                    toast('先完成前一步哦～');
+                    fetch(ctx + 'student-nav/status', {
+                        credentials: 'same-origin',
+                        headers: { 'Accept': 'application/json' }
+                    }).then(function (r) {
+                        return r.json();
+                    }).then(function (data) {
+                        if (data && data.studyVisible) {
+                            toast('先完成前一步哦～');
+                            return;
+                        }
+                        window.location.href = data && data.journeyVisible
+                            ? ctx + 'journey'
+                            : ctx + 'waiting';
+                    }).catch(function () {
+                        toast('请稍后再试～');
+                    });
                 });
             }
         });
