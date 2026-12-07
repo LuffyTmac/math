@@ -18,6 +18,7 @@
     var pollTimer = null;
     var streamTimer = null;
     var streamStartTimer = null;
+    var genAutoStopTimer = null;
 
     var lanesEl = null;
     var laneBodies = [];
@@ -624,6 +625,10 @@
             clearTimeout(streamStartTimer);
             streamStartTimer = null;
         }
+        if (genAutoStopTimer) {
+            clearTimeout(genAutoStopTimer);
+            genAutoStopTimer = null;
+        }
     }
     function stopAllMotion() {
         stopStream();
@@ -899,6 +904,16 @@
             streamStartTimer = setTimeout(function () {
                 streamStartTimer = null;
                 if (!generating || streamTimer) return;
+                if (organized) {
+                    if (genAutoStopTimer) clearTimeout(genAutoStopTimer);
+                    genAutoStopTimer = setTimeout(function () {
+                        genAutoStopTimer = null;
+                        if (!generating) return;
+                        stopAllMotion();
+                        generating = false;
+                        updateGenButton();
+                    }, 5000);
+                }
                 startStream();
             }, 3700);
             updateGenButton();
