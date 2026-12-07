@@ -252,42 +252,42 @@
                             <div class="home-icon">✍️</div>
                             <div class="home-title">写一写</div>
                         </a>
-                        <form sec:authorize="hasRole('ADMIN')" th:action="@{/admin/module/start}" method="post" class="module-start-form">
-                            <input type="hidden" name="code" value="EQUATION"/>
-                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                            <button type="submit" class="module-start-btn"
-                                    th:classappend="${moduleEnabled['EQUATION']} ? 'started' : ''"
-                                    th:disabled="${moduleEnabled['EQUATION']}"
-                                    th:text="${moduleEnabled['EQUATION']} ? '已开始' : '开始'">开始</button>
-                        </form>
+<!--                        <form sec:authorize="hasRole('ADMIN')" th:action="@{/admin/module/start}" method="post" class="module-start-form">-->
+<!--                            <input type="hidden" name="code" value="EQUATION"/>-->
+<!--                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>-->
+<!--                            <button type="submit" class="module-start-btn"-->
+<!--                                    th:classappend="${moduleEnabled['EQUATION']} ? 'started' : ''"-->
+<!--                                    th:disabled="${moduleEnabled['EQUATION']}"-->
+<!--                                    th:text="${moduleEnabled['EQUATION']} ? '已开始' : '开始'">开始</button>-->
+<!--                        </form>-->
                     </div>
                     <div class="home-module">
                         <a th:href="@{/variation/admin/board(tab='FILL')}" class="home-card c2">
                             <div class="home-icon">✏️</div>
                             <div class="home-title">填一填</div>
                         </a>
-                        <form sec:authorize="hasRole('ADMIN')" th:action="@{/admin/module/start}" method="post" class="module-start-form">
-                            <input type="hidden" name="code" value="FILL"/>
-                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                            <button type="submit" class="module-start-btn"
-                                    th:classappend="${moduleEnabled['FILL']} ? 'started' : ''"
-                                    th:disabled="${moduleEnabled['FILL']}"
-                                    th:text="${moduleEnabled['FILL']} ? '已开始' : '开始'">开始</button>
-                        </form>
+<!--                        <form sec:authorize="hasRole('ADMIN')" th:action="@{/admin/module/start}" method="post" class="module-start-form">-->
+<!--                            <input type="hidden" name="code" value="FILL"/>-->
+<!--                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>-->
+<!--                            <button type="submit" class="module-start-btn"-->
+<!--                                    th:classappend="${moduleEnabled['FILL']} ? 'started' : ''"-->
+<!--                                    th:disabled="${moduleEnabled['FILL']}"-->
+<!--                                    th:text="${moduleEnabled['FILL']} ? '已开始' : '开始'">开始</button>-->
+<!--                        </form>-->
                     </div>
                     <div class="home-module">
                         <a th:href="@{/variation/admin/board(tab='JUDGE')}" class="home-card c3">
                             <div class="home-icon">✅</div>
                             <div class="home-title">判一判</div>
                         </a>
-                        <form sec:authorize="hasRole('ADMIN')" th:action="@{/admin/module/start}" method="post" class="module-start-form">
-                            <input type="hidden" name="code" value="JUDGE"/>
-                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                            <button type="submit" class="module-start-btn"
-                                    th:classappend="${moduleEnabled['JUDGE']} ? 'started' : ''"
-                                    th:disabled="${moduleEnabled['JUDGE']}"
-                                    th:text="${moduleEnabled['JUDGE']} ? '已开始' : '开始'">开始</button>
-                        </form>
+<!--                        <form sec:authorize="hasRole('ADMIN')" th:action="@{/admin/module/start}" method="post" class="module-start-form">-->
+<!--                            <input type="hidden" name="code" value="JUDGE"/>-->
+<!--                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>-->
+<!--                            <button type="submit" class="module-start-btn"-->
+<!--                                    th:classappend="${moduleEnabled['JUDGE']} ? 'started' : ''"-->
+<!--                                    th:disabled="${moduleEnabled['JUDGE']}"-->
+<!--                                    th:text="${moduleEnabled['JUDGE']} ? '已开始' : '开始'">开始</button>-->
+<!--                        </form>-->
                     </div>
                 </div>
             </div>

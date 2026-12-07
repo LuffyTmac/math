@@ -29,7 +29,7 @@ public class AdminDataController {
         int shelfNew = jdbcTemplate.update("DELETE FROM shelf_new_answer WHERE id > 0");
         int equation = jdbcTemplate.update("DELETE FROM equation_answer WHERE id > 0");
         int variation = jdbcTemplate.update("DELETE FROM variation_answer WHERE id > 0");
-        int modules = jdbcTemplate.update("UPDATE module_switch SET enabled = 0");
+        //int modules = jdbcTemplate.update("UPDATE module_switch SET enabled = 0");
 
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("success", true);
@@ -37,7 +37,7 @@ public class AdminDataController {
         result.put("shelfNew", shelfNew);
         result.put("equation", equation);
         result.put("variation", variation);
-        result.put("modules", modules);
+        //result.put("modules", modules);
         result.put("message", "数据清理完成");
         return result;
     }

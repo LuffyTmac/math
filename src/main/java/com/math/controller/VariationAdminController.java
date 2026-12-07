@@ -209,31 +209,7 @@ public class VariationAdminController {
             List<Map<String, Object>> dist = new ArrayList<>();
             List<Map<String, Object>> allDist;
             if (judge) {
-                if (questionIndex == 0) {
-                    if (total < 2) {
-                        displayCorrect = 0;
-                        displayWrong = 0;
-                    } else {
-                        displayCorrect = 2;
-                        displayWrong = total - 2;
-                    }
-                } else if (questionIndex == 1) {
-                    if (total < 5) {
-                        displayCorrect = 0;
-                        displayWrong = 0;
-                    } else {
-                        displayCorrect = 5;
-                        displayWrong = total - 5;
-                    }
-                } else if (questionIndex == 2) {
-                    if (total < 3) {
-                        displayCorrect = 0;
-                        displayWrong = 0;
-                    } else {
-                        displayWrong = 3;
-                        displayCorrect = total - 3;
-                    }
-                } else {
+
                     int selectedTrue = 0;
                     for (VariationAnswer a : answers) {
                         if ("TRUE".equalsIgnoreCase(a.getAnswer())) {
@@ -242,7 +218,8 @@ public class VariationAdminController {
                     }
                     displayCorrect = selectedTrue;
                     displayWrong = total - selectedTrue;
-                }
+
+
                 dist.add(judgeBar("✓", displayCorrect, total));
                 dist.add(judgeBar("✗", displayWrong, total));
                 allDist = new ArrayList<>(dist);
